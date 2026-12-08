@@ -22,7 +22,7 @@
 
   <!-- Header -->
   <text x="36" y="40" class="title">COLOR SCRIPT 70–20–10, ARAH CAHAYA, &amp; KURVA GERAK (LINTAS GAYA)</text>
-  <text x="36" y="60" class="sub">Standar kanonik v2.2 · Kunci rasio warna figur-latar, Light Direction Anchor seragam, dan ritme kurva GSAP anti-robot</text>
+  <text x="36" y="60" class="sub">Standar kanonik v3.0 · Kunci rasio warna figur-latar, Light Direction Anchor seragam, dan ritme kurva GSAP anti-robot</text>
   <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-SHARED-LIGHT</text>
 

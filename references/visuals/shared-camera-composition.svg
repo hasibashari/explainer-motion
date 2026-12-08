@@ -182,7 +182,7 @@
 
     <!-- Bottom tip -->
     <rect x="20" y="502" width="388" height="80" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
-    <text x="32" y="522" class="mono">VERIFIKASI OTOMATIS v2.2 (?debug=1):</text>
+    <text x="32" y="522" class="mono">VERIFIKASI OTOMATIS v3.0 (?debug=1):</text>
     <text x="32" y="540" class="note">• Aktifkan tombol "Safe" &amp; klik "Audit" (cek bbox zona 9:16).</text>
     <text x="32" y="556" class="note">• Latar belakang tetap 100% penuh tanpa tepi hitam.</text>
     <text x="32" y="572" class="note">• Skala #stage via translate(-50%,-50%) scale(s), BUKAN Grid.</text>

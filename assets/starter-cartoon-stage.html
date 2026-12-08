@@ -191,7 +191,7 @@
     integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
-    if(typeof gsap==='undefined'){const st=document.getElementById('stage');if(st){st.textContent='';const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;padding:48px;text-align:center;background:#0f172a;color:#f8fafc;font:600 28px/1.5 system-ui,-apple-system,sans-serif';d.textContent='GSAP 3.12.5 gagal dimuat dari CDN. Buka berkas ini dengan koneksi internet saat pertama kali agar library animasi termuat di cache browser.';st.appendChild(d);}throw new Error('GSAP 3.12.5 tidak tersedia (offline atau diblokir CDN).');}
+    if(typeof gsap==='undefined'){const st=document.getElementById('stage');if(st){st.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;left:0;top:0;transform:none';st.textContent='';const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;padding:48px;text-align:center;background:#0f172a;color:#f8fafc;font:600 clamp(18px,2.4vw,28px)/1.5 system-ui,-apple-system,sans-serif';d.textContent='GSAP 3.12.5 gagal dimuat dari CDN. Buka berkas ini dengan koneksi internet saat pertama kali agar library animasi termuat di cache browser.';st.appendChild(d);}throw new Error('GSAP 3.12.5 tidak tersedia (offline atau diblokir CDN).');}
     /* [KANVAS — Ubah DEFAULT_RATIO ke '9:16' untuk Reels/Shorts (1080×1920), atau '16:9' (1920×1080)] */
 const DEFAULT_RATIO='16:9';
 const q=new URLSearchParams(location.search);
@@ -566,7 +566,7 @@ const drift=(j,at,{x=0,y=-220,s0=.55,s1=1.45,dur=3.4,peak=.85}={})=>{
 };
 function flowAlong(drops,pathD,at,period){
   const p=N('path',{d:pathD},defsS),L=p.getTotalLength();
-  drops.forEach((d,i)=>{const q0=i/drops.length,o={q:q0};tl.set(d,{opacity:1},at);
+  drops.forEach((d,i)=>{const q0=i/drops.length,o={q:q0,el:d};tl.set(d,{opacity:1},at);
     tl.fromTo(o,{q:q0},{q:q0+1,duration:period,ease:'none',repeat:-1,immediateRender:false,
       onUpdate(){const pt=p.getPointAtLength((o.q%1)*L);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);}},at);});
 }
@@ -1067,7 +1067,17 @@ function runAudit(){
   S.querySelectorAll('text').forEach(el=>{const sz=effectiveFontPx(el);
     if(sz<34)issues.push(`Teks "${el.textContent.trim()}" berukuran efektif ${sz.toFixed(1)}px (< 34px diegetik pasca-transform/.safe, F-09)`);});
   if($('#stage').querySelector('section'))issues.push('Terdeteksi elemen <section> di dalam #stage (F-01: larangan pola slide)');
-  if(tl.getChildren(true,true,false).length<10)issues.push('Jumlah animasi di timeline < 10 (F-03: panggung berisiko terasa sepi)');
+  const perScene=new Map(scenes.map(sc=>[sc,new Set()]));
+  tl.getChildren(true,true,false).forEach(tw=>{
+    if(tw.duration()<=0)return;
+    const tgts=tw.targets?tw.targets():[];
+    tgts.forEach(t=>{
+      const el=t&&(t.nodeType===1?t:(t.el&&t.el.nodeType===1?t.el:null));
+      if(!el)return;
+      for(const sc of scenes){if(el!==sc.g&&sc.g.contains(el)){perScene.get(sc).add(el);break;}}
+    });
+  });
+  perScene.forEach((set,sc)=>{if(set.size<10)issues.push(`Panggung "${sc.name}" hanya memiliki ${set.size} elemen bergerak (< 10, F-03: panggung berisiko terasa sepi)`);});
   chars.forEach(c=>{if(!c.sdJ||!c.sdJ.el||!c.sdJ.el.isConnected)issues.push(`Tokoh "${c.who}" tidak memiliki bayangan kaki sdJ aktif (F-06)`);});
   [...$('#stage').children,...$('#world').children].forEach(el=>{
     if(['world','scene','safeGuide','dbg','dBeat'].includes(el.id))return;

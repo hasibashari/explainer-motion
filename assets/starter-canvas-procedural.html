@@ -420,11 +420,13 @@ function runAudit(){
   return issues;
 }
 
+let drag=false;
 function onKey(e){if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();playing?pause():play(false);}}
+function onPtrUp(){drag=false;}
 addEventListener('keydown',onKey);
 function dispose(){
   disposed=true;pause();cancelAnimationFrame(rafId);
-  removeEventListener('resize',fit);removeEventListener('keydown',onKey);
+  removeEventListener('resize',fit);removeEventListener('keydown',onKey);removeEventListener('pointerup',onPtrUp);
   ctx.clearRect(0,0,W,H);
 }
 window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,ready:false,seek(t){pause();renderAt(t);},play:start,pause,audit:runAudit,dispose};
@@ -433,7 +435,7 @@ if(q.has('debug')){
   const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide'),beatEl=$('#dBeat');
   const beatLbl=document.createElement('strong'),beatTxt=document.createTextNode('');
   beatEl.textContent='';beatEl.append(beatLbl,beatTxt);let lastBeat=null;
-  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';let drag=false;
+  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';
   onTickCbs.push(t=>{
     if(!drag)sc.value=String(t/DUR*1000);
     ck.textContent=t.toFixed(2)+'s';
@@ -442,7 +444,7 @@ if(q.has('debug')){
     const b=beatAt(t);if(b&&b!==lastBeat){lastBeat=b;beatLbl.textContent=b.label;beatTxt.nodeValue=b.vo;}
   });
   sc.addEventListener('pointerdown',()=>{drag=true;pause();});
-  addEventListener('pointerup',()=>drag=false);
+  addEventListener('pointerup',onPtrUp);
   sc.addEventListener('input',()=>{window.OPENER.seek(sc.value/1000*DUR);});
   $('#dPlay').onclick=()=>playing?pause():play(false);
   $('#dSafe').onclick=()=>{safe.style.display=safe.style.display==='block'?'none':'block';};

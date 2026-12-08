@@ -20,7 +20,7 @@
 
   <!-- Header -->
   <text x="36" y="40" class="title">CARTOON STAGE — ANATOMI PANGGUNG HIDUP &amp; 3 LAPIS KEDALAMAN</text>
-  <text x="36" y="60" class="sub">Standar kanonik v2.2 · Palet flat cerah tanpa tekstur, ≥10 benda bergerak bermakna, nol caption, zoom 1.08×–1.95×</text>
+  <text x="36" y="60" class="sub">Standar kanonik v3.0 · Palet flat cerah tanpa tekstur, ≥10 benda bergerak bermakna, nol caption, zoom 1.08×–1.95×</text>
   <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
   <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-STAGE-ANAT</text>
 

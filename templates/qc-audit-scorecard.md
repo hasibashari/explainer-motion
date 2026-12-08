@@ -69,7 +69,7 @@ Gunakan kartu skor ini **sebelum menyerahkan output** (`index.html` single-file 
 - **Canvas 2D Procedural (0-Dep):**
   - [ ] Nol alokasi objek/array besar di dalam fungsi `drawScene(ctx, t)`; DPR clamp `≤ 2`; partikel/gelombang pure-function dari waktu `t` + `createRng(seed)`
 - **WebGL2 / GLSL / Three.js (Modular — `references/webgl-three-standards.md`):**
-  - [ ] `SRGBColorSpace` + tone mapping konsisten; `InstancedMesh` untuk repetisi `> 30`; `renderer.compile()` sebelum frame 0; handler `webglcontextlost`; anti-`NaN` di GLSL
+  - [ ] `SRGBColorSpace` + tone mapping konsisten; `InstancedMesh` untuk repetisi `> 20`; `renderer.compile()` sebelum frame 0; handler `webglcontextlost`; anti-`NaN` di GLSL
 
 ---
 

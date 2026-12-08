@@ -79,7 +79,7 @@
     <text x="30" y="450" class="note">idle() pakai kanal *Idle · aksi pakai kanal x/y/r</text>
 
     <!-- Safe angle bounds & pose/hand options -->
-    <text x="20" y="484" class="lbl" fill="#f59e0b">BATAS SUDUT &amp; OPSI RIG v2.2:</text>
+    <text x="20" y="484" class="lbl" fill="#f59e0b">BATAS SUDUT &amp; OPSI RIG v3.0:</text>
     <text x="20" y="504" class="note">• Kepala: ±22° · Badan: -16°..+18° · Bahu: -155°..+45°</text>
     <text x="20" y="524" class="note">• Siku (fore.r): 0° s.d. -130° (satu arah tekuk)</text>
     <text x="20" y="544" class="note">• Sudut badan: pose '3/4' (default) | 'front' | 'side' | 'back'</text>

@@ -40,6 +40,7 @@ Audit setiap referensi visual/spesifikasi eksternal user **sebelum dipakai di Fa
 | `DOC-CORE` | Semua · Fase 1, 2 | Pacing VO & durasi bebas, skala tunggal `1 H = 342 px`, pseudo-2.5D, 9:16, `createRng`/`dispose`/`reduced-motion` (`F-09`, `F-10`) | `references/explainer-core.md` |
 | `DOC-ANTIPPT` | Semua · QC / Revisi | **Sumber tunggal `F-01..F-10`**, perbaikan wajib, & pemeriksaan `?debug=1` | `references/anti-ppt.md` |
 | `DOC-CONSIST` | Semua · Langkah 3 | ≥1 tokoh, *Object Identity Lock*, mekanika kipas/pohon/furnitur, *Wind Anchor*, & LOD (`F-08`, `Ref-01..Ref-05`) | `references/asset-consistency.md` |
+| `DOC-VDIGEST` | Semua · Fase 2 *(Default Agent)* | Ringkasan semantik 10 diagram `VIS-*` tanpa hex/koordinat `<path>` (hemat >95% token & anti-*Copy Bias*) | `references/visuals-digest.md` |
 | `DOC-STAGE` | Stage · Fase 1, 2 | 7 hukum Stage, `J()` aditif, `sit/stand/lean`, zoom `1,08–1,95×` (`F-02`, `F-03`, `F-04`, `F-06`) | `references/cartoon-stage.md` |
 | `DOC-CONT` | Action · Fase 1, 2 | 7 prinsip, 7 viewpoints, `VK → D(t)`, `whip()`, `#deepObjs`, anti-`visibility` leak (`F-07`, `F-08`) | `references/continuous-action.md` |
 | `VIS-SHARED-CAM` | Semua · Fase 1, 2 | Shot grammar (`WS/MS/MCU/CU`), Lead Room, reframing & safe-area `9:16` (`F-09`) | `references/visuals/shared-camera-composition.svg` |
@@ -56,29 +57,33 @@ Audit setiap referensi visual/spesifikasi eksternal user **sebelum dipakai di Fa
 | `EX-BA` | Semua · QC / Revisi | 2 studi transformasi perbaikan nyata (*Before → After*) | `examples/before-after.md` |
 | `EX-STAGE` · `EX-CONT` | Per Gaya · Fase 1 | Studi kasus ujung-ke-ujung (*Input → Brief → Beat → Gate → Code Map → QC*) | `examples/case-cartoon-stage.md` · `examples/case-continuous-action.md` |
 | `TPL-BRIEF` | Semua · Fase 1 | Template `production-brief.md` + `vo-script.md` (termasuk opsi Brief Ringkas `≤ 30 dtk`) | `templates/production-brief.md` |
-| `TPL-QC` | Semua · QC / Revisi | Kartu skor validasi 2 lapis (`?debug=1` + `F-01..F-10` + `Ref-01..Ref-05`) | `templates/qc-audit-scorecard.md` |
+| `TPL-QC` | Semua · QC / Revisi | Kartu skor **3 Audit Independen** (`Code`, `Visual F-01..F-10 + Ref-01..Ref-05`, & `Kejujuran Status Verifikasi`) | `templates/qc-audit-scorecard.md` |
 
 ---
 
-## 3. Resep Pemuatan Bertahap (*≤ 4 Berkas Tambahan per Fase · Maks. 5 pada Fase 2 Hibrida*)
+## 3. Resep Pemuatan Bertahap (*Ketat ≤ 4 Berkas Tambahan/Fase · Anti-Copy Bias*)
 
-- **Cartoon Stage (SVG + GSAP):**
-  - *Fase 1:* `DOC-CORE` + `DOC-STAGE` + `TPL-BRIEF` + (`DOC-CONSIST` atau `DOC-TECH`)
-  - *Fase 2 (Bangun):* `assets/starter-cartoon-stage.html` + `VIS-STAGE-ANAT` + 1–2 SVG kondisional (`VIS-STAGE-ENV` / `VIS-STAGE-POSE` / `VIS-STAGE-CHAR` / `VIS-STAGE-INT`) + (`VIS-SHARED-SCALE` atau `VIS-SHARED-CAM`)
-  - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC` + (`EX-GVB` atau `EX-BA`)
-- **Continuous Action (SVG + GSAP):**
-  - *Fase 1:* `DOC-CORE` + `DOC-CONT` + `TPL-BRIEF` + (`VIS-CONT-VIEW` atau `DOC-CONSIST`)
-  - *Fase 2 (Bangun):* `assets/starter-continuous-action.html` + `VIS-CONT-VIEW` + `VIS-SHARED-CAM` + `EX-CONT`
-  - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC` + (`EX-GVB` atau `EX-BA`)
-- **CSS / WAAPI Motion (0 Dependensi):**
-  - *Fase 1:* `DOC-TECH` + `DOC-CORE` + `TPL-BRIEF`
-  - *Fase 2 (Bangun):* `assets/starter-css-motion.html` + `VIS-SHARED-CAM` + `VIS-SHARED-LIGHT`
+> **Catatan Anggaran Konteks & Anti-Copy Bias:**
+> 1. `SKILL.md` sudah memuat ringkasan *Tech Selection Gate* Tier 1–6 — pada Fase 1 Tier 2A/2B agent tidak perlu memuat `DOC-TECH` maupun indeks ini kecuali ada konflik teknologi.
+> 2. Pada **Fase 2**, agent berbasis teks **wajib mengutamakan `DOC-VDIGEST` (`references/visuals-digest.md`)** alih-alih memuat 2–3 berkas `references/visuals/*.svg` mentah (`2.600+` baris koordinat & hex). Muat maks. **1 berkas `.svg` mentah** hanya bila agent memiliki kapabilitas *vision* dan butuh inspeksi spasial khusus.
+
+- **Tier 1 · CSS / WAAPI Motion (0 Dependensi · Single-File):**
+  - *Fase 1 (3 berkas):* `DOC-TECH` + `DOC-CORE` + `TPL-BRIEF`
+  - *Fase 2 (Bangun · 2 berkas):* `assets/starter-css-motion.html` + `DOC-VDIGEST`
   - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC`
-- **Canvas 2D Procedural (0 Dependensi):**
-  - *Fase 1:* `DOC-TECH` + `DOC-CORE` + `TPL-BRIEF`
-  - *Fase 2 (Bangun):* `assets/starter-canvas-procedural.html` + `VIS-SHARED-LIGHT` + `VIS-SHARED-CAM`
+- **Tier 2A · Cartoon Stage (SVG + GSAP · Single-File):**
+  - *Fase 1 (3–4 berkas):* `DOC-CORE` + `DOC-STAGE` + `TPL-BRIEF` + *(opsional `DOC-CONSIST` bila ada multi-tokoh atau referensi eksternal)*
+  - *Fase 2 (Bangun · 2–3 berkas):* `assets/starter-cartoon-stage.html` + `DOC-VDIGEST` + *(opsional maks. 1 SVG vision on-demand)*
+  - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC` + (`EX-GVB` atau `EX-BA`)
+- **Tier 2B · Continuous Action (SVG + GSAP · Single-File):**
+  - *Fase 1 (3–4 berkas):* `DOC-CORE` + `DOC-CONT` + `TPL-BRIEF` + *(opsional `DOC-CONSIST`)*
+  - *Fase 2 (Bangun · 2–3 berkas):* `assets/starter-continuous-action.html` + `DOC-VDIGEST` + *(opsional `EX-CONT`)*
+  - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC` + (`EX-GVB` atau `EX-BA`)
+- **Tier 3 · Canvas 2D Procedural (0 Dependensi · Single-File):**
+  - *Fase 1 (3 berkas):* `DOC-TECH` + `DOC-CORE` + `TPL-BRIEF`
+  - *Fase 2 (Bangun · 2 berkas):* `assets/starter-canvas-procedural.html` + `DOC-VDIGEST`
   - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC`
-- **WebGL / GLSL / Three.js / React (Modular):**
-  - *Fase 1:* `DOC-TECH` + `DOC-WEBGL` + `DOC-CORE` + `TPL-BRIEF`
-  - *Fase 2 (Bangun):* `DOC-WEBGL` + `DOC-CONSIST` + (`VIS-SHARED-CAM` atau `VIS-SHARED-LIGHT`)
+- **Tier 4–6 · WebGL2 / GLSL / Three.js / React (Modular Project):**
+  - *Fase 1 (4 berkas):* `DOC-TECH` + `DOC-WEBGL` + `DOC-CORE` + `TPL-BRIEF`
+  - *Fase 2 (Bangun · 3 berkas):* `DOC-WEBGL` + `DOC-CONSIST` + `DOC-VDIGEST`
   - *3 Audit / Revisi:* `DOC-ANTIPPT` + `TPL-QC`

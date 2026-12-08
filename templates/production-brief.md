@@ -47,7 +47,7 @@
 ## 2. Target Pacing VO
 
 Patokan Bahasa Indonesia: **2,2–2,5 kata/detik** + jeda antar babak **0,8–1,2 detik**.
-Rumus universal untuk durasi bebas (`T` detik, `N` babak): **`Total Kata ≈ (T − N × 1,0) × 2,3`** *(contoh: 30 dtk ≈ 55–65 kata · 60 dtk ≈ 115–135 kata · 90 dtk ≈ 175–200 kata · 120 dtk ≈ 240–275 kata — lihat tabel tunggal di `references/explainer-core.md` §2)*.
+Rumus universal untuk durasi bebas (`T` detik, `N` babak/adegan): **`Total Kata ≈ (T − (N − 1) × 1,0) × 2,35`** *(contoh: 30 dtk ≈ 55–65 kata · 60 dtk ≈ 115–135 kata · 90 dtk ≈ 175–200 kata · 120 dtk ≈ 240–275 kata — lihat tabel tunggal di `references/explainer-core.md` §2)*.
 
 - **Estimasi total kata:** `___` kata
 - **Jumlah paragraf / babak:** `___` paragraf

@@ -21,7 +21,7 @@
 
   <!-- Header -->
   <text x="36" y="40" class="title">CARTOON STAGE — ARSITEKTUR 2.5D, INTERIOR 3-BIDANG, &amp; ALAM 2-TONE</text>
-  <text x="36" y="60" class="sub">Standar kanonik v2.2 · Perspektif atap pelana sejati, panel duduk rata di atap, interior Window-Depth, dan pohon organik anti-primitif</text>
+  <text x="36" y="60" class="sub">Standar kanonik v3.0 · Perspektif atap pelana sejati, panel duduk rata di atap, interior Window-Depth, dan pohon organik anti-primitif</text>
   <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
   <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-STAGE-ENV</text>
 
