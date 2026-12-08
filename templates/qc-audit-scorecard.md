@@ -1,69 +1,93 @@
-# QC Audit Scorecard — Validasi Dua Lapis (Langkah 5 & Mode Revisi)
+# QC Audit Scorecard — 3 Audit Independen & Verifikasi Jujur (v3.0)
 
-Gunakan kartu skor ini **sebelum menyerahkan `index.html`** kepada pengguna (baik pada proyek baru maupun **Mode Revisi / Upgrade**). Sebuah output hanya layak diserahkan bila **Lapis 1 (Teknis `?debug=1`)** DAN **Lapis 2 (Kualitatif & Anti-Kegagalan `F-01..F-12` — sumber tunggal `references/anti-ppt.md`)** seluruhnya berstatus **LOLOS**. Jika ada 1 poin gagal, rujuk resep perbaikan di `examples/before-after.md`.
+Gunakan kartu skor ini **sebelum menyerahkan output** (`index.html` single-file atau proyek modular) kepada pengguna — baik pada proyek baru maupun **Mode Revisi / Upgrade**. Sebuah output hanya layak diserahkan bila **Audit 1 (Code Correctness)**, **Audit 2 (Visual Correctness & `F-01..F-10` + `Ref-01..Ref-05`)**, dan **Audit 3 (Integration, Regression, & Kejujuran Status Verifikasi)** seluruhnya terisi akurat. Jika ada kegagalan visual, rujuk resep perbaikan di `examples/before-after.md`.
+
+> **Hukum Kejujuran Verifikasi (*Zero-Fabrication Telemetry*):** Dilarang keras menandai `VERIFIED_IN_BROWSER` atau mengklaim ekspor video selesai bila agent **tidak** benar-benar mengeksekusi browser nyata / encoder. Pada lingkungan tanpa browser runner otomatis, selesaikan seluruh audit statis (`VERIFIED_STATIC`), tandai `MANUAL_BROWSER_CHECK_REQUIRED`, dan berikan panduan uji singkat `?debug=1` untuk pengguna.
 
 ---
 
 ## Informasi Proyek
 - **Topik:** `[isi topik]`
-- **Gaya Terpilih:** `[ ] Cartoon Stage` · `[ ] Continuous Action` · `[ ] Cartoon Collage`
+- **Jalur / Engine Terpilih:** `[ ] Cartoon Stage (SVG+GSAP)` · `[ ] Continuous Action (SVG+GSAP)` · `[ ] CSS / WAAPI Motion (0-dep)` · `[ ] Canvas 2D Procedural (0-dep)` · `[ ] WebGL2 / GLSL / Three.js (Modular)`
+- **Profil Output:** `[ ] Single-File Standalone` · `[ ] Modular Project`
 - **Rasio & Durasi:** `[16:9 / 9:16]` · `[__ detik]` · **Total Kata VO:** `[__ kata]` *(patokan 2,2–2,5 kata/dtk)*
-- **Status Gerbang Fase 1:** `[ ] Proyek Baru: ACC user` · `[ ] Proyek Baru: Bypass eksplisit` · `[ ] Mode Revisi / Upgrade (tanpa Fase 1)`
+- **Status Gerbang Fase 1:** `[ ] Proyek Baru: ACC user` · `[ ] Proyek Baru: Bypass eksplisit` · `[ ] Mode Revisi / Upgrade`
 
 ---
 
-## Lapis 1 — Audit Teknis Deterministik (`?debug=1` QC HUD)
+## Audit 1 — Code Correctness Audit (Statis, Arsitektur, & Lifecycle)
 
-| # | Pemeriksaan Teknis | Cara Uji | Status | Catatan / Perbaikan |
+| # | Pemeriksaan Teknis | Kriteria Lolos | Status | Catatan / Perbaikan |
 |---|---|---|---|---|
-| 1 | **Starter Resmi & Standalone** | Dibangun dari `assets/starter-*.html`, satu file `index.html`, jalan langsung via `file://` tanpa server/player *(butuh internet saat pertama dibuka untuk GSAP 3.12.5 ber-SRI & Google Fonts Collage/Action; guard offline aktif)* | `[ ] LOLOS` | |
-| 2 | **Tombol Audit (`window.OPENER.audit()`)** | Buka `?debug=1` → klik **Audit** → nol error & nol warning merah | `[ ] LOLOS` | |
-| 3 | **Determinisme 100%** | Nol `Date.now()`, `performance.now()`, atau `Math.random()` di jalur render; scrub maju-mundur di tiap transisi persis sama | `[ ] LOLOS` | |
-| 4 | **Keterbacaan Efektif & Safe Area 9:16** | Semua teks berukuran **efektif** `≥ 30 px` (`≥ 34 px` diegetik Cartoon Stage) **setelah transform `.safe`** (`≥ 39 px` / `≥ 44 px` pra-scale di dalam `.safe { scale(.78) }`); jika `9:16`, aktifkan overlay **Safe** & klik **Audit** (cek `effectiveFontPx()` + bbox atas `9.9%`, bawah `12.1%`, & strip UI kanan `16%`) | `[ ] LOLOS` | |
-| 5 | **Mode Putar & Rekam (`?clean=1`)** | Mode normal tanpa player & tanpa strip `BEATS`, autoplay + loop; `?clean=1` menahan bersih di frame 0 dan tombol `R`/`Space` memutar/menjeda dengan akurat | `[ ] LOLOS` | |
-| 6 | **Sinkronisasi Fase 1 (`vo-script.md` & `BEATS`)** | Total durasi `DUR`, timestamp adegan, dan array `BEATS` (HUD `?debug=1`) di `index.html` 100% sinkron dengan `production-brief.md` dan `vo-script.md` yang telah disetujui | `[ ] LOLOS` | |
-
-**Fallback Audit Statis *(Wajib jika lingkungan agent tidak memiliki browser runner)*:**
-- [ ] Sintaks seluruh blok `<script>` inline lolos validasi parser (`node -e` / `vm.Script`) tanpa galat
-- [ ] Nol pemakaian `Date.now()`, `performance.now()`, maupun `Math.random()` di jalur render/timeline
-- [ ] Konstanta `W`/`H` & `#stage` konsisten dengan rasio; seluruh teks berukuran **efektif** `≥ 30 px` (`≥ 34 px` diegetik Stage) pasca-`.safe` (`≥ 39 px` / `≥ 44 px` pra-scale di dalam `.safe`, `F-11`); nol `<section>` slide (`F-01`)
-- [ ] Sesuai gaya: seluruh `cam()`/`setCam()` Stage `≥ 1.08` (`F-04`); nol `visibility="visible"` pada anak `.view` Action & `VK` tidak `<= 0` (`F-08`); setiap `say()` Collage dijadwalkan `≥ +0,1 dtk` setelah `home()` selesai (`F-10`) & setiap `.cut` membungkus `.cut-body` (`F-09`)
+| 1 | **Right-Sizing & Versi Library** | Stack sesuai `references/tech-selection-matrix.md` (tidak overkill); versi library & API resmi terverifikasi (`GSAP 3.12.5` ber-SRI + guard offline, `Three.js r160+` tanpa API deprecated, atau 0-dep offline murni) | `[ ] LOLOS` | |
+| 2 | **Validasi Sintaks & Kompilasi** | Seluruh blok `<script>` inline lolos parser (`vm.Script` / TypeScript / kompilasi GLSL `gl.getShaderParameter`) tanpa galat | `[ ] LOLOS` | |
+| 3 | **Determinisme 100%** | Nol `Date.now()`, `performance.now()`, atau `Math.random()` di jalur render/timeline; keacakan memakai PRNG ber-seed `createRng(seed)` dan `seek(t)` selalu menghasilkan frame identik | `[ ] LOLOS` | |
+| 4 | **Lifecycle: `resize()`, `dispose()`, & Memori** | Resize kanvas/renderer aman (DPR clamp `≤ 2` pada Canvas/WebGL); `window.OPENER.dispose()` melepas listener, ticker/rAF, serta geometry/material/texture/shader GPU tanpa leak | `[ ] LOLOS` | |
+| 5 | **Aksesibilitas (`prefers-reduced-motion`)** | Gerak berlebih/blur/kamera diredam saat `prefers-reduced-motion: reduce`, dan otomatis nonaktif ketika mode rekam `?clean=1` | `[ ] LOLOS` | |
+| 6 | **Paritas Runtime & Mode Putar** | `DEFAULT_RATIO`, `window.OPENER` (`seek`, `play`, `pause`, `audit`, `dispose`), `BEATS`, `?debug=1`, dan `?clean=1` utuh; mode normal autoplay + loop bersih tanpa player | `[ ] LOLOS` | |
 
 ---
 
-## Lapis 2 — Audit Kualitatif & 12 Pola Kegagalan Kanonik (`references/anti-ppt.md`)
+## Audit 2 — Visual Correctness Audit (`F-01..F-10` & `Ref-01..Ref-05`)
+
+### A. 10 Pola Kegagalan Kanonik (`references/anti-ppt.md`)
 
 | Kode | Pola Kegagalan yang Dicek | Kriteria Lolos | Status |
 |---|---|---|---|
-| **F-01** | *Slide Section Cross-Fade* | Tidak ada `<section>` yang diganti via `autoAlpha`/`opacity`; transisi memakai `cut`/`slide`, `whip`, atau `into/settle` | `[ ] LOLOS` |
+| **F-01** | *Slide Section Cross-Fade* | Tidak ada `<section>` yang diganti via `autoAlpha`/`opacity`; transisi memakai `cut`/`slide`, `whip`, atau koreografi kontinu | `[ ] LOLOS` |
 | **F-02** | *Text Overload / Caption Leak* | Maksimum 2 tingkat teks per layar; khusus Cartoon Stage **nol caption** (hanya teks diegetik) | `[ ] LOLOS` |
-| **F-03** | *Sparse Scene / Slideshow* | Cartoon Collage akresi **3–5 elemen/area** (bukan 1 gambar + 1 kalimat); Cartoon Stage **≥ 10 benda bergerak** bermakna per panggung | `[ ] LOLOS / N/A` |
+| **F-03** | *Sparse Scene / Slideshow* *(Stage)* | Cartoon Stage memiliki **≥ 10 benda bergerak** bermakna per panggung (*Action-over-Chart*) | `[ ] LOLOS / N/A` |
 | **F-04** | *Miniature Zoom Violation* *(Stage)* | Rentang zoom logaritmik seluruh panggung `1,08× – 1,95×` (nol frame miniatur `< 1,08`) | `[ ] LOLOS / N/A` |
-| **F-05** | *Ken Burns / Static World* | Bukan sekadar zoom/pan halus `1.0 → 1.05`; ada aksi dunia nyata berlangsung tiap detik | `[ ] LOLOS` |
+| **F-05** | *Ken Burns / Static World* | Bukan sekadar zoom/pan halus `1.0 → 1.05`; ada aksi dunia nyata atau perubahan visual bermakna tiap detik | `[ ] LOLOS` |
 | **F-06** | *Floating / Detached Rig* *(Stage)* | Telapak kaki menyentuh `y=0`, `ch.sdJ` ikut gerak, semua sendi pakai `J()` aditif (nol `transformOrigin` GSAP) | `[ ] LOLOS / N/A` |
 | **F-07** | *Dashboard Inset Violation* *(Action)* | Nol kartu mini-map/gauge mengambang atau panel split kiri-kanan di atas `#side`; tiap sudut pandang 100% full-frame via `whip()`; angka di `#deepObjs` | `[ ] LOLOS / N/A` |
 | **F-08** | *Continuity Break / Frozen World* | Tidak ada 3+ sudut sama berurutan; arah gerak konsisten kiri→kanan; 3 *Subject Anchor* terjaga; kecepatan tidak pernah `0` saat baca (~35–45%) | `[ ] LOLOS / N/A` |
-| **F-09** | *Flat Collage / Lost Shadow* *(Collage)* | Setiap `.cut` (motion blur) memisahkan `.cut-body` (drop-shadow utuh pasca-`fly()`); cutout bergoyang hidup dengan fase berbeda | `[ ] LOLOS / N/A` |
-| **F-10** | *Camera-Text Timing Clash* *(Collage)* | Setiap `say()`, `draw()`, dan `label()` dimulai minimal `+0,1 dtk` **setelah** `home()` selesai (`z = 1.00`) | `[ ] LOLOS / N/A` |
-| **F-11** | *Micro-Text / Spatial Leak / 9:16 Crop* | Teks efektif pasca-`.safe` `≥ 30 px` (`≥ 34 px` diegetik Stage); jarak area cukup (nol bocor); `sizeWorld()` menutup penuh (nol tepi hitam); bebas zona UI `9:16` | `[ ] LOLOS` |
-| **F-12** | *Broken Scale / Flat Horizon* *(Stage/Action)* | Proporsi mengikuti jangkar `1 H` (pintu `≥ 1,2 H`, mobil `~0,87 H`, *Architectural Cropping*); sudut kamera, cakrawala, *Color Script 70–20–10*, & arah cahaya/*2-tone shading* konsisten | `[ ] LOLOS / N/A` |
+| **F-09** | *Micro-Text / 9:16 Edge Crop* | Teks efektif pasca-`.safe` `≥ 30 px` (`≥ 34 px` diegetik Stage); latar penuh tanpa tepi hitam; bebas zona UI `9:16` (atas `9.9%`, bawah `12.1%`, kanan `16%`) | `[ ] LOLOS` |
+| **F-10** | *Broken Scale / Flat Horizon* *(Stage/Action)* | Proporsi mengikuti jangkar tunggal `1 H = 342 px` (dudukan kursi `0,27 H`, meja `0,44 H`, pintu `1,16–1,24 H`, mobil `~0,87 H`, *Architectural Cropping*); sudut kamera, cakrawala, *Color Script 70–20–10*, & arah cahaya/*2-tone shading* konsisten | `[ ] LOLOS / N/A` |
+
+### B. Validasi Referensi Visual, Pseudo-2.5D, & Fisika Objek (`Ref-01..Ref-05`)
+
+| Kode | Pemeriksaan Referensi & Objek | Kriteria Lolos | Status |
+|---|---|---|---|
+| **Ref-01** | *Validasi Referensi Pra-Pakai* | Seluruh referensi eksternal telah diverifikasi di §1B; nol status `[MISSING]` / `[CONFLICTING]` / `[INVALID/INSUFFICIENT]` yang lolos ke produksi tanpa klarifikasi user | `[ ] LOLOS` |
+| **Ref-02** | *Identitas Inti Objek Utuh* | Setiap objek (kipas, pohon, furnitur, bangunan, properti) mempertahankan siluet & anatomi fungsional aslinya (terbaca `≤ 0,5 dtk`), bukan simbol primitif polos | `[ ] LOLOS` |
+| **Ref-03** | *Pseudo-2.5D Berbasis Vektor 2D* | Untuk ilustrasi/explainer 2D, referensi objek 3D diterjemahkan lewat perspektif visual 2D (`sh()`, ketebalan tepi, *foreshortening*, oklusi lapis) — **bukan** render 3D realistis/PBR (kecuali jalur 3D WebGL/Three.js dipilih eksplisit di §1C) | `[ ] LOLOS` |
+| **Ref-04** | *Fisika, Cahaya, & Angin Konsisten* | Sisi gelap, bayangan jatuh, & pantulan kaca searah *Light Direction Anchor*; awan, daun/cabang ber-fase, asap (`drift` x+y), & hembusan kipas searah *Wind/Airflow Anchor*; pivot putar/engsel akurat | `[ ] LOLOS` |
+| **Ref-05** | *Konsistensi LOD & Gaya Lintas-Objek* | Kepadatan detail setara antarobjek di bidang kedalaman sama; tidak mencampur kepala vektor `character()` dengan kepala raster `HEADS` dalam satu video | `[ ] LOLOS` |
+
+### C. Cek Spesifik Stack / Gaya (Centang Hanya yang Dipilih)
+
+- **Cartoon Stage:**
+  - [ ] *Color Script 70–20–10*, *Light Direction Anchor*, *Wind Anchor*, & *2-tone split shading* konsisten; pose kunci lolos uji *Silhouette-First*
+  - [ ] Palet *lineless flat* bersih tanpa tekstur kertas/grain; `idle()` aktif tanpa bentrok dengan aksi lengan/kepala
+- **Continuous Action:**
+  - [ ] Pemisahan kedalaman *Color Script* antar lapis parallax, *technical vector stroke* seragam (`4–6 px`), & arah cahaya/pantulan kaca konsisten lintas sudut pandang
+  - [ ] Tidak ada `setAttribute('visibility', 'visible')` pada anak `.view` (pakai `removeAttribute`); angka berubah memakai `font-variant-numeric: tabular-nums`
+- **CSS / WAAPI Motion (0-Dep):**
+  - [ ] Hanya menganimasikan properti compositor-friendly (`transform`, `opacity`, `clip-path`); nol layout thrashing (`top`/`left`/`width`/`height`)
+  - [ ] Semua animasi WAAPI disinkronkan via `currentTime = t * 1000` sehingga scrub deterministik 100%
+- **Canvas 2D Procedural (0-Dep):**
+  - [ ] Nol alokasi objek/array besar di dalam fungsi `drawScene(ctx, t)`; DPR clamp `≤ 2`; partikel/gelombang pure-function dari waktu `t` + `createRng(seed)`
+- **WebGL2 / GLSL / Three.js (Modular — `references/webgl-three-standards.md`):**
+  - [ ] `SRGBColorSpace` + tone mapping konsisten; `InstancedMesh` untuk repetisi `> 30`; `renderer.compile()` sebelum frame 0; handler `webglcontextlost`; anti-`NaN` di GLSL
 
 ---
 
-## Lapis 3 — Cek Spesifik Gaya (Centang Hanya Gaya yang Dipilih)
+## Audit 3 — Integration, Regression, & Status Verifikasi Jujur
 
-- **Jika Cartoon Stage:**
-  - [ ] *Color Script 70–20–10*, *Light Direction Anchor*, & *2-tone split shading* konsisten; pose kunci lolos uji *Silhouette-First*
-  - [ ] Palet flat bersih tanpa tekstur kertas/grain; `idle()` aktif tanpa bentrok dengan aksi lengan/kepala
-- **Jika Continuous Action:**
-  - [ ] Pemisahan kedalaman *Color Script* antar lapis parallax & arah cahaya/pantulan kaca konsisten lintas sudut pandang
-  - [ ] Tidak ada pemakaian `setAttribute('visibility', 'visible')` pada anak view (pakai `removeAttribute`); angka berubah memakai `font-variant-numeric: tabular-nums`
-- **Jika Cartoon Collage:**
-  - [ ] Koreografi kamera mengikuti urutan kanonik `CU/into → look → home → (+0,1s) say → into`
-  - [ ] Teks hantu `.ghost` terbaca jelas (`opacity 0,18–0,25`) dan variasi anotasi SVG terjaga
+### A. Integrasi & Regresi
+- [ ] **Sinkronisasi Fase 1:** Total durasi `DUR`, timestamp adegan, dan array `BEATS` 100% sinkron dengan `production-brief.md` dan `vo-script.md`
+- [ ] **Uji Regresi Pasca-Revisi:** Setiap perbaikan bug diverifikasi ulang tidak memecah determinisme `seek(t)`, transisi, atau rasio `9:16`
+- [ ] **Panduan Uji Manual Browser User:** Cantumkan instruksi membuka `?debug=1` → klik **Audit**, uji toggle **Safe** (jika `9:16`), scrub di titik transisi, dan uji `?clean=1` sebelum rekam
+
+### B. Status Verifikasi Jujur (Wajib Pilih Sesuai Fakta Eksekusi)
+- [ ] **`VERIFIED_STATIC`** — Validasi sintaks (`vm.Script`/compiler), paritas runtime, determinisme, dan audit kode selesai tanpa galat.
+- [ ] **`MANUAL_BROWSER_CHECK_REQUIRED`** — Lingkungan agent tidak menjalankan browser nyata; verifikasi render visual & tombol **Audit** di `?debug=1` diserahkan ke browser user.
+- [ ] **`VERIFIED_IN_BROWSER`** — *(Hanya boleh dicentang jika agent benar-benar membuka dan memeriksa render di browser nyata + `window.OPENER.audit()` nol warning.)*
+- [ ] **`EXPORT_NOT_RUN`** — Pipeline ekspor video/FFmpeg tidak dijalankan pada sesi ini; output berupa kode siap putar/rekam di browser (`?clean=1`).
 
 ---
 
 ## Keputusan Final
-- [ ] **SIAP DISERAHKAN:** Kirim `index.html` (visual murni siap rekam) + tuliskan naskah VO lengkap & ringkasan Beat Sheet ber-timestamp langsung di pesan penutup & simpan `vo-script.md`.
-- [ ] **PERLU REVISI:** Catat kode kegagalan (`F-__`), terapkan perbaikan struktural dari `examples/before-after.md`, lalu ulangi audit.
+- [ ] **SIAP DISERAHKAN:** Kirim output kode siap putar + naskah VO lengkap & ringkasan Beat Sheet ber-timestamp + status verifikasi jujur di pesan penutup.
+- [ ] **PERLU REVISI:** Catat kode kegagalan (`F-__` / `Ref-__` / Audit 1), terapkan perbaikan struktural, lalu ulangi audit & uji regresi.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id">
-<!-- Dibuat dengan Explainer Motion Skill v2.2.0 · MIT -->
+<!-- Dibuat dengan Explainer Motion Skill v3.0.0 · MIT -->
 
 <head>
   <meta charset="utf-8">
@@ -13,7 +13,7 @@
     - GANTI 100% blok [CONTOH PLACEHOLDER] (palet C, DUR, P1/P2, koreografi) dengan topik user.
   ATURAN INTI:
     - Satu panggung per adegan seukuran frame; zoom logaritmik 1,08–1,95 (tidak pernah wide).
-    - Skala semi-realistis 1 H (dewasa ≈ 330 px / scale 0.60): pintu 1,24 H, sedan 0,87 H × 2,52 H, bangunan besar pakai Architectural Cropping + Low-Angle Tilt.
+    - Skala semi-realistis kanonik 1 H = 342 px (dewasa scale 0.60, rig unscaled ~570 px): dudukan kursi 0,27 H, meja 0,44 H, pintu 1,16–1,24 H, sedan 0,87 H × 2,52 H, bangunan besar pakai Architectural Cropping + Low-Angle Tilt.
     - Kontinu di dalam panggung (≥10 benda bergerak bermakna), cut() atau slide() 96/72 px + blur ≤ 10 px.
     - Rig sendi J() aditif: kanal aksi (x,y,r) terpisah dari idle (xIdle,yIdle,rIdle) → nol konflik tween.
     - Nol caption overlay; teks hanya diegetik dengan ukuran efektif ≥ 34 px (≥ 44 px pra-scale di dalam .safe). Palet flat cerah tanpa tekstur kertas/grain.
@@ -205,6 +205,8 @@ document.documentElement.dataset.ratio=RATIO;
    ============================================================================ */
 const $=(s,r=document)=>r.querySelector(s);
 const CX=W/2,CY=H/2,NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink';
+const REDUCED_MOTION=!q.has('clean')&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function createRng(seed=1337){let a=seed>>>0;return()=>{a|=0;a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
 function fit(){const st=$('#stage');st.style.width=W+'px';st.style.height=H+'px';const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 
@@ -552,10 +554,14 @@ function character(p,x,ground,scale,{who='tokoh',facing=1,pose='3/4',outfit='jac
 const tl=gsap.timeline({paused:true}),world=$('#world'),worldBlur={v:0};
 const facingAt=(ch,at)=>{let f=ch.facing;for(const e of ch._facings)if(e.t<=at)f=e.f;return f;};
 const rot=(j,at,v,dur,ease='power2.inOut')=>tl.to(j,{r:v,duration:dur,ease,onUpdate:j.apply},at);
-const sway=(j,at,v,dur,idleCh=false)=>tl.to(j,{[idleCh?'rIdle':'r']:v,duration:dur,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:j.apply},at);
-const spin=(j,at,period)=>tl.fromTo(j,{r:0},{r:360,duration:period,ease:'none',repeat:-1,onUpdate:j.apply,immediateRender:false},at);
-const drift=(j,at,{y=-220,s0=.55,s1=1.45,dur=3.4,peak=.85}={})=>{
-  tl.fromTo(j,{y:0,sx:s0,sy:s0},{y,sx:s1,sy:s1,duration:dur,ease:'sine.out',repeat:-1,onUpdate:j.apply,immediateRender:false},at);
+const sway=(j,at,v,dur,idleCh=false,{from=null,phase=0}={})=>{
+  const prop=idleCh?'rIdle':'r',amp=idleCh&&REDUCED_MOTION?.25:1;
+  if(from!==null)return tl.fromTo(j,{[prop]:from*amp},{[prop]:v*amp,duration:dur,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:j.apply,immediateRender:false},at+phase);
+  return tl.to(j,{[prop]:v*amp,duration:dur,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:j.apply},at+phase);
+};
+const spin=(j,at,period,{dir=1}={})=>tl.fromTo(j,{r:0},{r:360*dir,duration:period,ease:'none',repeat:-1,onUpdate:j.apply,immediateRender:false},at);
+const drift=(j,at,{x=0,y=-220,s0=.55,s1=1.45,dur=3.4,peak=.85}={})=>{
+  tl.fromTo(j,{x:0,y:0,sx:s0,sy:s0},{x,y,sx:s1,sy:s1,duration:dur,ease:'sine.out',repeat:-1,onUpdate:j.apply,immediateRender:false},at);
   tl.to(j.el,{keyframes:{opacity:[0,peak,peak,0],easeEach:'none'},duration:dur,repeat:-1,ease:'none',immediateRender:false},at);
 };
 function flowAlong(drops,pathD,at,period){
@@ -568,13 +574,13 @@ const setCam=(sc,at,x,y,z)=>tl.set(sc.cam,{x,y,lz:Math.log(z),ox:0,oy:0,onUpdate
 const cam=(sc,at,x,y,z,dur=1.6,ease='sine.inOut')=>tl.to(sc.cam,{x,y,lz:Math.log(z),duration:dur,ease,onUpdate:sc.apply},at);
 function cut(at,from,to){tl.set(from.g,{display:'none'},at);tl.set(to.g,{display:'block'},at);}
 function slide(at,from,to,axis='x',dist=96){
-  const o=axis==='x'?'ox':'oy';
-  tl.to(from.cam,{[o]:-dist,duration:.28,ease:'power2.in',onUpdate:from.apply},at);
-  tl.set(to.cam,{[o]:dist,onUpdate:to.apply},at+.28);cut(at+.28,from,to);
+  const o=axis==='x'?'ox':'oy',d=REDUCED_MOTION?dist*.35:dist,bMax=REDUCED_MOTION?0:10;
+  tl.to(from.cam,{[o]:-d,duration:.28,ease:'power2.in',onUpdate:from.apply},at);
+  tl.set(to.cam,{[o]:d,onUpdate:to.apply},at+.28);cut(at+.28,from,to);
   tl.set(from.cam,{[o]:0,onUpdate:from.apply},at+.28);
   tl.to(to.cam,{[o]:0,duration:.42,ease:'power3.out',onUpdate:to.apply},at+.28);
-  tl.fromTo(worldBlur,{v:0},{v:10,duration:.28,ease:'power2.in',immediateRender:false},at);
-  tl.fromTo(worldBlur,{v:10},{v:0,duration:.42,ease:'power3.out',immediateRender:false},at+.28);
+  tl.fromTo(worldBlur,{v:0},{v:bMax,duration:.28,ease:'power2.in',immediateRender:false},at);
+  tl.fromTo(worldBlur,{v:bMax},{v:0,duration:.42,ease:'power3.out',immediateRender:false},at+.28);
 }
 function idle(ch,from){
   sway(ch.torso,from,1.1,1.7,true);sway(ch.head,from+.3,-1.7,2.3,true);sway(ch.Rarm,from+.5,-1.5,1.9,true);sway(ch.Larm,from+.7,1.2,2.1,true);
@@ -738,10 +744,10 @@ const groundOf=(p,hy,gy)=>{
   R(-600,gy-52,3200,56,C.grass2,0,p);
   R(-600,gy,3200,gH,C.sand,0,p);
 };
-// Helper pohon asimetris 2-tone (anti-primitif 3 lingkaran polos; cahaya dari kiri-atas)
+// Helper pohon asimetris 2-tone + rantai gerak hierarkis angin (tajuk utama → lapis daun atas ber-fase)
 const drawTree=(p,x,y,sc=1)=>{
   const tr=G({transform:`translate(${x},${y}) scale(${sc})`},p);
-  shadow(12,4,108,tr);
+  shadow(16,4,108,tr);
   PA('M -22 0 L -18 -410 L 18 -410 L 26 0 Z','#76533D',tr);
   PA('M 4 -405 L 18 -405 L 26 0 L 8 0 Z','#5E402E',tr); // sisi kanan batang teredup
   LN('M 0 -290 L -54 -355 M 2 -325 L 58 -382','#76533D',16,tr);
@@ -750,14 +756,16 @@ const drawTree=(p,x,y,sc=1)=>{
   PA('M -148 -24 C -164 -118 -84 -234 20 -244 C 122 -252 192 -156 172 -58 C 156 18 68 38 -36 30 C -104 26 -140 12 -148 -24 Z',sh(C.leaf,.84),crown);
   // Lapis utama tengah
   PA('M -154 -44 C -166 -136 -82 -246 14 -252 C 98 -258 156 -184 140 -98 C 122 -26 42 4 -48 2 C -112 0 -148 -14 -154 -44 Z',C.leaf,crown);
-  // Lapis terang sisi kiri-atas (Light Direction Anchor)
-  PA('M -138 -74 C -144 -154 -70 -238 14 -244 C 66 -246 98 -206 84 -154 C 68 -100 -18 -54 -94 -52 C -122 -52 -136 -60 -138 -74 Z',C.leafHi,crown);
+  // Lapis terang sisi kiri-atas (Light Direction Anchor) sebagai sub-sendi ber-fase angin
+  const hiG=G({},crown),hiJ=J(hiG,0,-80);
+  PA('M -138 6 C -144 -74 -70 -158 14 -164 C 66 -166 98 -126 84 -74 C 68 -20 -18 26 -94 28 C -122 28 -136 20 -138 6 Z',C.leafHi,hiG);
   // Aksen ranting dalam tipis
   LN('M -12 8 L -10 -72 M -10 -46 L -48 -84 M -10 -56 L 34 -94','#5E402E',8,crown,{opacity:.55});
+  j.hi=hiJ;
   return j;
 };
 
-/* PANGGUNG 1 — Halaman Rumah Panel Surya (Eye-Level horizon y=680, skala 1 H = 336 px, ≥13 gerak) */
+/* PANGGUNG 1 — Halaman Rumah Panel Surya (Eye-Level horizon y=680, skala kanonik 1 H = 342 px, Wind Anchor: kiri→kanan, ≥13 gerak) */
 const P1=scene('halaman');{
   const p=P1.g,hy=680,gy=960;skyOf(p);
   // BG atmosferik: matahari berdenyut di kiri-atas (Light Direction Anchor) + awan rim-lit + burung
@@ -786,8 +794,10 @@ const P1=scene('halaman');{
   // Rumah modern 2.5D: dinding 1,58 H (540 px) + atap miring (puncak 2,12 H / 720 px utuh dalam frame), pintu 1,16 H (396 px) > tinggi Raka!
   const h=G({transform:`translate(-20,${gy})`},p);
   shadow(430,10,480,h);
-  // Semak taman 2-tone di sudut belakang-kanan rumah agar menyatu alami ke halaman
-  CI(834,-66,34,C.leaf,h);CI(856,-54,24,sh(C.leaf,.85),h);CI(824,-74,20,C.leafHi,h);
+  // Semak taman organik 2-tone di sudut belakang-kanan rumah (anti-primitif lingkaran polos)
+  PA('M 796 -42 C 796 -86 824 -106 854 -92 C 874 -82 886 -62 880 -42 Z',sh(C.leaf,.85),h);
+  PA('M 796 -42 C 798 -78 820 -98 846 -88 C 858 -82 862 -64 854 -42 Z',C.leaf,h);
+  PA('M 804 -54 C 806 -76 822 -90 838 -84 C 844 -76 840 -60 822 -54 Z',C.leafHi,h);
   // Fasad depan (krem) + sisi kanan 2.5D dengan puncak gable yang presisi perspektif (horizon y = -280)
   R(20,-540,680,540,C.wall,0,h);
   PA('M 700 -540 L 772 -680 L 842 -496 L 842 -46 L 700 0 Z',C.wallSide,h);
@@ -833,8 +843,9 @@ const P1=scene('halaman');{
   PA('M 274 -362 L 294 -362 L 244 -218 L 224 -218 Z',C.white,h,{opacity:.34});
   LN('M 266 -362 L 266 -218 M 198 -290 L 334 -290',C.navy,7,h);
   R(170,-200,192,16,C.wall2,4,h); // ambang jendela
-  // Bak bunga terakota mungil di bawah jendela
-  CI(218,-192,16,C.leaf,h);CI(248,-196,19,C.leafHi,h);CI(282,-195,18,C.leaf,h);CI(312,-191,15,C.leafHi,h);
+  // Bak bunga terakota mungil dengan dedaunan organik 2-tone di bawah jendela
+  PA('M 198 -184 C 202 -208 228 -216 248 -208 C 266 -220 294 -216 306 -202 C 322 -208 336 -196 334 -184 Z',C.leaf,h);
+  PA('M 204 -184 C 208 -204 230 -212 248 -204 C 262 -214 282 -210 292 -196 C 270 -190 228 -184 204 -184 Z',C.leafHi,h);
   CI(242,-200,4.5,C.gold,h);CI(288,-201,4.5,C.coral,h);
   PA('M 192 -184 L 340 -184 L 332 -156 L 200 -156 Z',C.coral,h);
   R(188,-188,156,9,sh(C.coral,.84),3,h);
@@ -930,8 +941,13 @@ const P2=scene('gardu');{
   for(let r=0;r<3;r++){
     const bx=254+r*212;R(bx,-730,174,648,C.navy,12,P2.racks);R(bx+14,-712,146,612,C.deep,6,P2.racks);
     for(let i=0;i<10;i++)P2.lights.push(R(bx+28,-690+i*46,44,15,i%3?C.mint:C.gold,6,P2.racks,{opacity:0}));
-    const fg=G({transform:`translate(${bx+87},-162)`},P2.racks);CI(0,0,30,'#0F2530',fg);
-    const bl=G({},fg);for(let k=0;k<4;k++)R(-24,-4,48,8,C.mint,4,bl,{transform:`rotate(${k*45})`});P2.fans.push(J(bl));
+    const fg=G({transform:`translate(${bx+87},-162)`},P2.racks);
+    CI(0,0,30,'#0F2530',fg,{stroke:'#33536B','stroke-width':2.5});
+    const bl=G({},fg);
+    for(let k=0;k<4;k++)PA('M -2 -4 C -10 -15 -8 -25 2 -25 C 10 -25 9 -13 3 -4 Z',k%2?sh(C.mint,.85):C.mint,bl,{transform:`rotate(${k*90})`});
+    CI(0,0,7.5,C.metal,bl);CI(0,0,3.5,C.deep,bl);
+    CI(0,0,21,'none',fg,{stroke:'#7AD7C6','stroke-width':1.2,opacity:.35});
+    P2.fans.push(J(bl));
   }
   const mg=G({transform:'translate(1010,-430)'},P2.racks);
   R(-112,-172,224,344,C.navy,14,mg);CI(0,-24,78,C.cream,mg);
@@ -944,11 +960,15 @@ const P2=scene('gardu');{
   [.28,.50,.72].forEach(f=>R(240,-796*f,900,12,C.wall2,6,wallG));
   R(490,-450,400,82,C.navy,14,wallG);TX(690,-396,'GARDU ENERGI',36,C.gold,wallG,{'letter-spacing':2.5});
 
-  // Pipa aliran daya + kipas turbin atap 2.5D + kepulan uap tinggi
+  // Pipa aliran daya + kipas turbin atap pseudo-2.5D (hub + 4 bilah aerodinamis + kisi pelindung) + uap searah angin
   P2.feedPath='M120 40 L120 -930 L560 -930';LN(P2.feedPath,C.navy,28,b);LN(P2.feedPath,C.blue,13,b);
   P2.drops=[];for(let i=0;i<9;i++)P2.drops.push(CI(0,0,9,C.gold,b,{opacity:0}));
-  const u=G({transform:'translate(560,-948)'},b);R(0,0,156,108,C.metal,14,u);R(132,0,24,108,sh(C.metal,.82),8,u);CI(74,54,36,C.deep,u);
-  const bl=G({},u);P2.roofFan=J(bl,74,54);for(let k=0;k<4;k++)R(-30,-5,60,10,C.cream,5,bl,{transform:`rotate(${k*45})`});
+  const u=G({transform:'translate(560,-948)'},b);R(0,0,156,108,C.metal,14,u);R(132,0,24,108,sh(C.metal,.82),8,u);
+  CI(74,54,36,C.deep,u,{stroke:'#475569','stroke-width':3});
+  const bl=G({},u);P2.roofFan=J(bl,74,54);
+  for(let k=0;k<4;k++)PA('M -3 -5 C -13 -18 -10 -31 3 -31 C 12 -31 11 -16 4 -5 Z',k%2?sh(C.cream,.88):C.cream,bl,{transform:`rotate(${k*90})`});
+  CI(0,0,9,C.metal,bl);CI(0,0,4,C.deep,bl);
+  CI(74,54,24,'none',u,{stroke:C.cream,'stroke-width':1.4,opacity:.32});
   P2.puffs=[];for(let i=0;i<14;i++){const pg=G({opacity:0},b);CI(0,0,28+((i*29)%28),C.steam,pg);P2.puffs.push(J(pg,638+((i*67)%110)-55,-970));}
 
   // Referensi skala manusia (Raka scale 0.42 ≈ 235 px di depan gardu raksasa) + light shaft + FG sudut
@@ -972,9 +992,11 @@ tl.set(P1.w.Lfore,{r:-6,onUpdate:P1.w.Lfore.apply},0);tl.set(P1.w.Lhand,{r:-3,on
 tl.to(P1.sun,{sx:1.08,sy:1.08,duration:2.4,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:P1.sun.apply},0);
 P1.clouds.forEach((cl,i)=>tl.to(cl,{x:160-i*55,duration:DUR,ease:'none',onUpdate:cl.apply},0));
 P1.birds.forEach((bd,i)=>{tl.to(bd,{x:260,y:-40,duration:6,ease:'none',onUpdate:bd.apply},i*.8);tl.to(bd,{yIdle:-10,duration:.45,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:bd.apply},0);});
-P1.smokes.forEach((sm,i)=>drift(sm,i*.55,{y:-220,s0:.45,s1:1.6,dur:3.2,peak:.72}));
+P1.smokes.forEach((sm,i)=>drift(sm,i*.55,{x:75,y:-220,s0:.45,s1:1.6,dur:3.2,peak:.72}));
 tl.to(P1.glint,{keyframes:{opacity:[0,.55,0]},duration:2.4,repeat:-1,ease:'sine.inOut'},.4);
-sway(P1.tree,0,2.2,2.2);sway(P1.fgLeft,0,1.6,2.8);sway(P1.fgRight,0,-1.6,3.1);
+// Wind Direction Anchor seragam (kiri → kanan): tajuk utama + sub-daun ber-fase + FG kiri & kanan condong searah angin
+sway(P1.tree,0,2.6,2.2,false,{from:.4});sway(P1.tree.hi,0,1.8,2.2,false,{from:-.3,phase:.35});
+sway(P1.fgLeft,0,2.2,2.8,false,{from:.4});sway(P1.fgRight,0,1.9,3.1,false,{from:.3,phase:.4});
 flowAlong(P1.chargeDots,P1.chargePath,0,1.8);
 tl.to(P1.evGlow,{opacity:.35,duration:.75,yoyo:true,repeat:-1,ease:'sine.inOut'},0);
 tl.to(P1.chick,{x:150,duration:4.2,ease:'none',yoyo:true,repeat:-1,onUpdate:P1.chick.apply},0);
@@ -987,8 +1009,8 @@ walk(P1.w,3.0,1.56,195);face(P1.w,'kaget',4.65);jump(P1.w,4.72,46,.68);face(P1.w
 
 slide(5.8,P1,P2,'x',96);
 rot(P2.w.head,6.2,-18,.7,'power2.out');point(P2.w,6.35,.85);setHand(P2.w,'R','present',7.6);
-spin(P2.roofFan,5.8,1.0);flowAlong(P2.drops,P2.feedPath,5.8,2.1);
-P2.puffs.forEach((pj,i)=>drift(pj,5.8+((i*.31)%1)*3.6,{y:-390,s0:.55,s1:1.5,dur:3.6,peak:.85}));
+spin(P2.roofFan,5.8,1.0,{dir:1});flowAlong(P2.drops,P2.feedPath,5.8,2.1);
+P2.puffs.forEach((pj,i)=>drift(pj,5.8+((i*.31)%1)*3.6,{x:95,y:-390,s0:.55,s1:1.5,dur:3.6,peak:.85}));
 cam(P2,6.4,990,460,1.24,2.1,'power2.inOut');
 tl.set(P2.racks,{opacity:1},7.1);tl.to(P2.wall,{y:-770,duration:.95,ease:'power3.inOut',onUpdate:P2.wall.apply},7.1);
 rot(P2.needle,7.6,136,1.6,'elastic.out(1,0.6)');
@@ -1006,7 +1028,8 @@ function activeScene(){return scenes.find(s=>s.g.style.display!=='none')||scenes
 function beatAt(t){let b=BEATS[0];for(const x of BEATS)if(t>=x.t)b=x;return b;}
 function start(){tl.play(0);}
 tl.eventCallback('onComplete',()=>start());
-gsap.ticker.add(()=>{if(!tl.paused()&&tl.time()>=DUR)start();});
+const loopGuard=()=>{if(!tl.paused()&&tl.time()>=DUR)start();};
+gsap.ticker.add(loopGuard);
 
 function effectiveFontPx(el){
   const raw=parseFloat(el.getAttribute('font-size')||getComputedStyle(el).fontSize);
@@ -1036,13 +1059,13 @@ function runAudit(){
         const topP=(r.top-stR.top)/stR.height,botP=(r.bottom-stR.top)/stR.height,rightP=(r.right-stR.left)/stR.width;
         const lbl=el.textContent.trim().slice(0,18),k=`${sc.name}:${lbl}`;
         if((topP<0.099||botP>0.879||rightP>0.84)&&!seenSafe.has(k)){
-          seenSafe.add(k);issues.push(`9:16 Safe Area [${sc.name} t=${t.toFixed(2)}s]: teks "${lbl}" masuk zona UI (F-11)`);
+          seenSafe.add(k);issues.push(`9:16 Safe Area [${sc.name} t=${t.toFixed(2)}s]: teks "${lbl}" masuk zona UI (F-09)`);
         }
       });
     }
   }
   S.querySelectorAll('text').forEach(el=>{const sz=effectiveFontPx(el);
-    if(sz<34)issues.push(`Teks "${el.textContent.trim()}" berukuran efektif ${sz.toFixed(1)}px (< 34px diegetik pasca-transform/.safe, F-11)`);});
+    if(sz<34)issues.push(`Teks "${el.textContent.trim()}" berukuran efektif ${sz.toFixed(1)}px (< 34px diegetik pasca-transform/.safe, F-09)`);});
   if($('#stage').querySelector('section'))issues.push('Terdeteksi elemen <section> di dalam #stage (F-01: larangan pola slide)');
   if(tl.getChildren(true,true,false).length<10)issues.push('Jumlah animasi di timeline < 10 (F-03: panggung berisiko terasa sepi)');
   chars.forEach(c=>{if(!c.sdJ||!c.sdJ.el||!c.sdJ.el.isConnected)issues.push(`Tokoh "${c.who}" tidak memiliki bayangan kaki sdJ aktif (F-06)`);});
@@ -1051,21 +1074,33 @@ function runAudit(){
     const txt=el.textContent.trim();if(txt)issues.push(`Teks HTML overlay di luar #scene: "${txt.slice(0,24)}" (F-02: wajib nol caption)`);
   });
   window.OPENER.seek(prevT);if(!wasPaused)tl.play();
-  console.group('[Explainer Motion Audit — Cartoon Stage v2.2]');
+  console.group('[Explainer Motion Audit — Cartoon Stage v3.0]');
   if(!issues.length)console.log(`LOLOS (${RATIO}): semua panggung zoom ≥ 1.08, nol caption/<section>, rig & sdJ utuh, dan teks diegetik efektif ≥ 34px.`);
   else issues.forEach(m=>console.warn(m));
   console.groupEnd();
   return issues;
 }
-window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,tl,ready:false,seek(t){tl.pause(t,false);applyAll();},play:start,audit:runAudit};
 
-addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+let dbgTicker=null,drag=false;
+function onKey(e){if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}}
+function onPtrUp(){drag=false;}
+function dispose(){
+  tl.pause();tl.kill();
+  gsap.ticker.remove(loopGuard);
+  if(dbgTicker)gsap.ticker.remove(dbgTicker);
+  removeEventListener('resize',fit);
+  removeEventListener('keydown',onKey);
+  removeEventListener('pointerup',onPtrUp);
+}
+window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,tl,ready:false,seek(t){tl.pause(t,false);applyAll();},play:start,pause:()=>tl.pause(),audit:runAudit,dispose};
+
+addEventListener('keydown',onKey);
 if(q.has('debug')){
   const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide'),beatEl=$('#dBeat');
   const beatLbl=document.createElement('strong'),beatTxt=document.createTextNode('');
   beatEl.textContent='';beatEl.append(beatLbl,beatTxt);let lastBeat=null;
-  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';let drag=false;
-  gsap.ticker.add(()=>{
+  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';
+  dbgTicker=()=>{
     if(!drag)sc.value=String(tl.time()/DUR*1000);
     ck.textContent=tl.time().toFixed(2)+'s';
     $('#dPlay').textContent=tl.paused()?'Putar':'Jeda';
@@ -1073,9 +1108,10 @@ if(q.has('debug')){
     info.textContent=`${ac.name} · z=${z.toFixed(2)} · ${RATIO}`;
     info.className='badge '+(z<1.08?'warn':'ok');
     const b=beatAt(tl.time());if(b&&b!==lastBeat){lastBeat=b;beatLbl.textContent=b.label;beatTxt.nodeValue=b.vo;}
-  });
+  };
+  gsap.ticker.add(dbgTicker);
   sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});
-  addEventListener('pointerup',()=>drag=false);
+  addEventListener('pointerup',onPtrUp);
   sc.addEventListener('input',()=>{window.OPENER.seek(sc.value/1000*DUR);});
   $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
   $('#dSafe').onclick=()=>{safe.style.display=safe.style.display==='block'?'none':'block';};

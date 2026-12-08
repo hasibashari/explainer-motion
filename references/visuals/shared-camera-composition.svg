@@ -29,7 +29,7 @@
   <!-- Header -->
   <g id="header">
     <text x="36" y="42" class="title">LEMBAR REFERENSI KAMERA, FRAMING, &amp; SAFE AREA (LINTAS GAYA)</text>
-    <text x="36" y="64" class="sub">Prinsip universal untuk Cartoon Stage, Continuous Action, dan Cartoon Collage · Gunakan untuk Langkah 2 (Beat Sheet) &amp; Langkah 4 (Kamera)</text>
+    <text x="36" y="64" class="sub">Prinsip universal untuk Cartoon Stage dan Continuous Action · Gunakan untuk Langkah 2 (Beat Sheet) &amp; Langkah 4 (Kamera)</text>
     <rect x="1030" y="24" width="214" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
     <text x="1137" y="44" text-anchor="middle" class="mono">ID: VIS-SHARED-CAM</text>
   </g>
@@ -106,7 +106,7 @@
       <text x="8" y="16" class="mono">CU · z 1.75–1.95</text>
       <text x="0" y="124" class="lbl">Close-Up (Detail)</text>
       <text x="0" y="140" class="note">Jarum, ekspresi, atau</text>
-      <text x="0" y="154" class="note">aset pembuka Collage.</text>
+      <text x="0" y="154" class="note">detail objek kunci.</text>
     </g>
 
     <!-- Lead Room Rule Bar -->
@@ -184,7 +184,7 @@
     <rect x="20" y="502" width="388" height="80" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1"/>
     <text x="32" y="522" class="mono">VERIFIKASI OTOMATIS v2.2 (?debug=1):</text>
     <text x="32" y="540" class="note">• Aktifkan tombol "Safe" &amp; klik "Audit" (cek bbox zona 9:16).</text>
-    <text x="32" y="556" class="note">• Latar belakang / kertas tetap 100% penuh tanpa tepi hitam.</text>
+    <text x="32" y="556" class="note">• Latar belakang tetap 100% penuh tanpa tepi hitam.</text>
     <text x="32" y="572" class="note">• Skala #stage via translate(-50%,-50%) scale(s), BUKAN Grid.</text>
   </g>
 
@@ -195,59 +195,39 @@
 
     <!-- Stage camera -->
     <g transform="translate(20, 48)">
-      <rect width="228" height="220" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-      <text x="14" y="24" class="lbl" fill="#38bdf8">CARTOON STAGE</text>
-      <text x="14" y="42" class="mono">cam() Zoom Logaritmik</text>
-      <rect x="14" y="58" width="200" height="72" rx="6" fill="#1e293b"/>
-      <path d="M26 116 L58 116 C82 116 96 76 132 76 L198 76" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-      <circle cx="58" cy="116" r="4" fill="#f59e0b"/>
-      <circle cx="132" cy="76" r="4" fill="#22c55e"/>
-      <text x="24" y="108" class="note">Tahan 0.5s</text>
-      <text x="128" y="96" class="note">1 Gerak/Beat</text>
-      <text x="14" y="150" class="note">• Rentang zoom: 1.08× – 1.95×</text>
-      <text x="14" y="168" class="note">• Antar panggung: cut atau slide</text>
-      <text x="14" y="184" class="note">  (96px H / 72px V, blur ≤ 10px)</text>
-      <text x="14" y="204" class="mono">setCam(sc, at, x, y, z)</text>
+      <rect width="350" height="220" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="16" y="24" class="lbl" fill="#38bdf8">CARTOON STAGE</text>
+      <text x="16" y="42" class="mono">cam() Zoom Logaritmik · setCam(sc, at, x, y, z)</text>
+      <rect x="16" y="58" width="318" height="72" rx="6" fill="#1e293b"/>
+      <path d="M32 116 L84 116 C122 116 146 76 202 76 L316 76" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="84" cy="116" r="4.5" fill="#f59e0b"/>
+      <circle cx="202" cy="76" r="4.5" fill="#22c55e"/>
+      <text x="32" y="106" class="note">Tahan 0.5s</text>
+      <text x="200" y="98" class="note">1 Gerak/Beat</text>
+      <text x="16" y="150" class="note">• Rentang zoom wajib: 1.08× – 1.95× (anti-miniatur F-04)</text>
+      <text x="16" y="168" class="note">• Antar panggung: cut langsung atau slide (96px H / 72px V)</text>
+      <text x="16" y="186" class="note">• Blur transisi ≤ 10px, tanpa scale bump &amp; tanpa garis sapuan</text>
+      <text x="16" y="206" class="mono">setCam(sc, at, x, y, z) · cam(sc, at, x, y, z, dur)</text>
     </g>
 
     <!-- Continuous Action camera -->
-    <g transform="translate(266, 48)">
-      <rect width="228" height="220" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
-      <text x="14" y="24" class="lbl" fill="#f59e0b">CONTINUOUS ACTION</text>
-      <text x="14" y="42" class="mono">whip() + CAMK + Banking</text>
-      <rect x="14" y="58" width="200" height="72" rx="6" fill="#1e293b"/>
-      <rect x="24" y="72" width="48" height="42" rx="4" fill="#334155" stroke="#f59e0b"/>
-      <text x="48" y="97" text-anchor="middle" class="mono">#side</text>
-      <path d="M76 93 L94 93" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
-      <rect x="98" y="72" width="48" height="42" rx="4" fill="#334155" stroke="#38bdf8"/>
-      <text x="122" y="97" text-anchor="middle" class="mono">#cabin</text>
-      <path d="M150 93 L168 93" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
-      <rect x="172" y="72" width="34" height="42" rx="4" fill="#334155" stroke="#22c55e"/>
-      <text x="189" y="97" text-anchor="middle" class="mono">map</text>
-      <text x="14" y="150" class="note">• Full-frame whip (0.28s + 0.36s)</text>
-      <text x="14" y="168" class="note">• Banking tikungan: 6–12°</text>
-      <text x="14" y="184" class="note">• Peta: zoom 2.3× → 1.0× lalu angka</text>
-      <text x="14" y="204" class="mono">whip(at, from, to, dir)</text>
-    </g>
-
-    <!-- Cartoon Collage camera -->
-    <g transform="translate(512, 48)">
-      <rect width="228" height="220" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="1.2"/>
-      <text x="14" y="24" class="lbl" fill="#22c55e">CARTOON COLLAGE</text>
-      <text x="14" y="42" class="mono">CU/into → look → home → say → into</text>
-      <rect x="14" y="58" width="200" height="72" rx="6" fill="#1e293b"/>
-      <circle cx="42" cy="94" r="14" fill="none" stroke="#22c55e" stroke-width="2"/>
-      <text x="42" y="98" text-anchor="middle" class="mono">CU</text>
-      <path d="M58 94 L82 94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
-      <circle cx="102" cy="94" r="14" fill="none" stroke="#38bdf8" stroke-width="2"/>
-      <text x="102" y="98" text-anchor="middle" class="mono">look</text>
-      <path d="M118 94 L142 94" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
-      <rect x="148" y="76" width="54" height="36" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
-      <text x="175" y="98" text-anchor="middle" class="mono">home</text>
-      <text x="14" y="150" class="note">• Buka di CU (z 1.5–1.8) pd cutA</text>
-      <text x="14" y="168" class="note">• say() mulai ≥ +0.1s SETELAH home</text>
-      <text x="14" y="184" class="note">• Pindah area: into() → settle()</text>
-      <text x="14" y="204" class="mono">sizeWorld() ±1600px margin</text>
+    <g transform="translate(390, 48)">
+      <rect width="350" height="220" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="16" y="24" class="lbl" fill="#f59e0b">CONTINUOUS ACTION</text>
+      <text x="16" y="42" class="mono">whip() Full-Frame + CAMK + Banking</text>
+      <rect x="16" y="58" width="318" height="72" rx="6" fill="#1e293b"/>
+      <rect x="30" y="72" width="76" height="42" rx="4" fill="#334155" stroke="#f59e0b"/>
+      <text x="68" y="97" text-anchor="middle" class="mono">#side</text>
+      <path d="M112 93 L138 93" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+      <rect x="142" y="72" width="76" height="42" rx="4" fill="#334155" stroke="#38bdf8"/>
+      <text x="180" y="97" text-anchor="middle" class="mono">#cabin</text>
+      <path d="M224 93 L250 93" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
+      <rect x="254" y="72" width="66" height="42" rx="4" fill="#334155" stroke="#22c55e"/>
+      <text x="287" y="97" text-anchor="middle" class="mono">#map</text>
+      <text x="16" y="150" class="note">• Transisi full-frame whip (0.28s keluar + 0.36s masuk)</text>
+      <text x="16" y="168" class="note">• Banking tikungan: 6–12° · Kamera samping bernapas CAMK</text>
+      <text x="16" y="186" class="note">• Peta: zoom 2.3× → 1.0× selesai dulu, baru tampil angka</text>
+      <text x="16" y="206" class="mono">whip(at, from, to, dir) · D(t) deterministik</text>
     </g>
   </g>
 </svg>

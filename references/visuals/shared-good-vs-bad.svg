@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Perbandingan Visual Baik vs Buruk untuk Cartoon Stage, Continuous Action, dan Cartoon Collage">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Perbandingan Visual Baik vs Buruk untuk Cartoon Stage dan Continuous Action">
   <defs>
     <style>
       .bg { fill: #0f172a; }
@@ -13,16 +13,13 @@
       .note { font: 500 11px/1.3 system-ui, sans-serif; fill: #cbd5e1; }
       .mono { font: 600 11px/1.2 ui-monospace, SFMono-Regular, monospace; fill: #38bdf8; }
     </style>
-    <filter id="paperShadow" x="-15%" y="-15%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#221e1b" flood-opacity="0.34"/>
-    </filter>
   </defs>
 
   <rect class="bg" width="1280" height="720"/>
 
   <!-- Header -->
-  <text x="36" y="40" class="title">PERBANDINGAN BAIK vs BURUK — POLA KEGAGALAN F-01 s.d. F-12</text>
-  <text x="36" y="60" class="sub">Gunakan sebagai tolok ukur diskriminatif pada Langkah 2 (Beat Sheet) &amp; Langkah 5 (QC) · Kalibrasi skala F-12 di shared-scale-perspective.svg</text>
+  <text x="36" y="40" class="title">PERBANDINGAN BAIK vs BURUK — POLA KEGAGALAN F-01 s.d. F-10</text>
+  <text x="36" y="60" class="sub">Gunakan sebagai tolok ukur diskriminatif pada Langkah 2 (Beat Sheet) &amp; Langkah 5 (QC) · Kalibrasi skala F-10 di shared-scale-perspective.svg</text>
   <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-SHARED-GVB</text>
 
@@ -151,68 +148,62 @@
     </g>
   </g>
 
-  <!-- ROW 3: CARTOON COLLAGE -->
-  <g id="row-cartoon-collage" transform="translate(36, 502)">
+  <!-- ROW 3: LINTAS GAYA (F-09 & F-10) -->
+  <g id="row-scale-readability" transform="translate(36, 502)">
     <!-- BAD -->
     <rect class="bad-box" width="594" height="196" rx="10"/>
-    <rect class="badge-bad" x="14" y="12" width="204" height="22" rx="4"/>
-    <text x="116" y="27" text-anchor="middle" class="badge-txt">BURUK · F-09..F-11 (COLLAGE)</text>
+    <rect class="badge-bad" x="14" y="12" width="216" height="22" rx="4"/>
+    <text x="122" y="27" text-anchor="middle" class="badge-txt">BURUK · F-09 &amp; F-10 (LINTAS GAYA)</text>
     <g transform="translate(14, 44)">
-      <rect width="230" height="134" rx="6" fill="#f5efe2"/>
-      <!-- Cutout with ugly white background box & no shadow -->
-      <rect x="20" y="42" width="66" height="62" fill="#ffffff" stroke="#ef4444" stroke-dasharray="3 2"/>
-      <circle cx="53" cy="73" r="20" fill="#64748b"/>
-      <text x="53" y="116" text-anchor="middle" font-size="8" font-family="system-ui" fill="#dc2626">Tanpa drop-shadow</text>
-      <!-- Single flat sentence while zooming + leaking neighbor -->
-      <text x="102" y="66" font-family="system-ui" font-size="10" font-weight="700" fill="#1e293b">1 gambar + 1 kalimat</text>
-      <text x="102" y="80" font-family="system-ui" font-size="8.5" fill="#64748b">muncul serentak</text>
-      <!-- Leaking neighbor edge -->
-      <rect x="212" y="14" width="18" height="90" fill="#0ea5e9" opacity="0.6"/>
-      <text x="180" y="124" font-size="8" font-family="system-ui" font-weight="700" fill="#dc2626">Area sebelah bocor!</text>
+      <rect width="230" height="134" rx="6" fill="#1e293b"/>
+      <!-- Tiny door smaller than person -->
+      <rect x="16" y="46" width="84" height="62" fill="#94a3b8"/>
+      <rect x="44" y="76" width="24" height="32" fill="#475569"/>
+      <!-- Oversized person taller than door -->
+      <circle cx="118" cy="48" r="10" fill="#fde68a"/>
+      <rect x="108" y="60" width="20" height="48" rx="4" fill="#3b82f6"/>
+      <line x1="0" y1="108" x2="230" y2="108" stroke="#64748b" stroke-width="2"/>
+      <!-- Micro text & 9:16 edge danger -->
+      <rect x="150" y="10" width="72" height="114" rx="5" fill="#0f172a" stroke="#ef4444" stroke-dasharray="3 2"/>
+      <rect x="152" y="12" width="68" height="22" fill="#ef4444" opacity="0.28"/>
+      <text x="186" y="25" text-anchor="middle" font-size="6.5" font-family="system-ui" fill="#fca5a5">Teks 23px kena UI</text>
+      <text x="58" y="124" text-anchor="middle" font-size="8" font-family="system-ui" font-weight="700" fill="#fca5a5">Pintu &lt; tokoh (2D datar)</text>
     </g>
-    <text x="260" y="64" class="h3">Pelanggaran F-09/F-10 (Kolase) &amp; F-11 (Bocor)</text>
-    <text x="260" y="86" class="note">✗ Hanya 1 cutout + 1 kalimat (pola slideshow)</text>
-    <text x="260" y="106" class="note">✗ Drop-shadow hilang krn filter blur di node sama</text>
-    <text x="260" y="126" class="note">✗ say() mulai sebelum kamera home() selesai</text>
-    <text x="260" y="146" class="note">✗ Jarak area terlalu sempit → area tetangga bocor</text>
-    <text x="260" y="170" class="mono">Fix: .cut/.cut-body, akresi 3–5, dx=2600px</text>
+    <text x="260" y="64" class="h3">Pelanggaran F-09 (Teks/9:16) &amp; F-10 (Skala 1 H)</text>
+    <text x="260" y="86" class="note">✗ Font efektif &lt; 30px setelah .safe (scale .78)</text>
+    <text x="260" y="106" class="note">✗ Teks/tokoh terpotong zona UI atas/bawah/kanan 9:16</text>
+    <text x="260" y="126" class="note">✗ Pintu lebih pendek dari tokoh / mobil seperti mainan</text>
+    <text x="260" y="146" class="note">✗ Bangunan 2D datar tanpa sisi 2.5D &amp; cakrawala</text>
+    <text x="260" y="170" class="mono">Fix: Font ≥ 39px di .safe · Skala 1 H · 2.5D</text>
 
     <!-- GOOD -->
     <g transform="translate(614, 0)">
       <rect class="good-box" width="594" height="196" rx="10"/>
-      <rect class="badge-good" x="14" y="12" width="166" height="22" rx="4"/>
-      <text x="97" y="27" text-anchor="middle" class="badge-txt">BENAR · CARTOON COLLAGE</text>
+      <rect class="badge-good" x="14" y="12" width="204" height="22" rx="4"/>
+      <text x="116" y="27" text-anchor="middle" class="badge-txt">BENAR · SKALA 1 H &amp; ZONA AMAN</text>
       <g transform="translate(14, 44)">
-        <rect width="230" height="134" rx="6" fill="#f6efe2"/>
-        <circle cx="52" cy="40" r="34" fill="#f59e0b" opacity="0.16"/>
-        <circle cx="184" cy="96" r="32" fill="#14b8a6" opacity="0.16"/>
-        <!-- Cutout 1 with crisp drop shadow -->
-        <g filter="url(#paperShadow)" transform="rotate(-4 52 72)">
-          <circle cx="52" cy="72" r="24" fill="#f97316"/>
-          <circle cx="46" cy="66" r="5" fill="#fff7ed"/>
-        </g>
-        <!-- Polaroid/Note 2 -->
-        <g filter="url(#paperShadow)" transform="rotate(4 166 86)">
-          <rect x="136" y="64" width="60" height="46" rx="3" fill="#ffffff"/>
-          <rect x="142" y="70" width="48" height="26" fill="#0d9488"/>
-        </g>
-        <!-- Stamp 3 -->
-        <g transform="rotate(-8 176 32)">
-          <rect x="146" y="20" width="62" height="20" rx="3" fill="none" stroke="#dc2626" stroke-width="1.8"/>
-          <text x="177" y="34" text-anchor="middle" font-size="8.5" font-family="system-ui" font-weight="800" fill="#dc2626">BUKTI #1</text>
-        </g>
-        <!-- Pill Text 4 -->
-        <rect x="20" y="16" width="98" height="22" rx="5" fill="#ea580c"/>
-        <text x="69" y="31" text-anchor="middle" font-size="10" font-family="system-ui" font-weight="700" fill="#ffffff">Akresi 3–5</text>
-        <!-- Hand arrow 5 -->
-        <path d="M84 74 Q112 62 132 78" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect width="230" height="134" rx="6" fill="#c4e2eb"/>
+        <rect x="0" y="96" width="230" height="38" fill="#77b887"/>
+        <!-- 2.5D House with door 1.24 H > character 1.0 H -->
+        <rect x="14" y="20" width="90" height="84" fill="#f5f0e6"/>
+        <polygon points="104,20 122,28 122,98 104,104" fill="#d4c9b6"/>
+        <rect x="34" y="48" width="26" height="56" rx="2" fill="#223b4e"/>
+        <!-- Character 1.0 H properly shorter than door -->
+        <circle cx="84" cy="64" r="8" fill="#fde68a"/>
+        <rect x="77" y="73" width="14" height="31" rx="3" fill="#2563eb"/>
+        <!-- 9:16 Safe preview -->
+        <rect x="150" y="10" width="72" height="114" rx="5" fill="#0f172a" stroke="#22c55e"/>
+        <rect x="156" y="28" width="50" height="72" rx="3" fill="#22c55e" opacity="0.16" stroke="#22c55e"/>
+        <text x="181" y="60" text-anchor="middle" font-size="8.5" font-family="system-ui" font-weight="700" fill="#f8fafc">≥30px</text>
+        <text x="181" y="74" text-anchor="middle" font-size="7.5" font-family="system-ui" fill="#86efac">AMAN</text>
+        <text x="64" y="124" text-anchor="middle" font-size="8" font-family="system-ui" font-weight="700" fill="#0f172a">Pintu 1.24 H · 2.5D</text>
       </g>
-      <text x="260" y="64" class="h3">Akresi 3–5 Elemen + Bayangan Kertas Utuh</text>
-      <text x="260" y="86" class="note">✓ 5 lapisan bertahap: cutout, polaroid, stamp, pill, coretan</text>
-      <text x="260" y="106" class="note">✓ .cut (motion blur) terpisah dari .cut-body (drop-shadow)</text>
-      <text x="260" y="126" class="note">✓ say() mulai ≥ +0.1 dtk setelah home() berhenti</text>
-      <text x="260" y="146" class="note">✓ Grid spasial dx=2600, dy=1700 + sizeWorld()</text>
-      <text x="260" y="170" class="mono">Transisi: into() → settle() di kertas yang sama</text>
+      <text x="260" y="64" class="h3">Teks Terbaca, Safe Area 9:16, &amp; Skala 1 H Konsisten</text>
+      <text x="260" y="86" class="note">✓ Font efektif ≥ 30px (≥ 34px diegetik Stage) pasca-.safe</text>
+      <text x="260" y="106" class="note">✓ Konten 9:16 ditumpuk vertikal bebas zona UI atas/bawah/kanan</text>
+      <text x="260" y="126" class="note">✓ Jangkar 1 H: pintu 1.24 H, mobil 0.87 H, gedung crop/tilt</text>
+      <text x="260" y="146" class="note">✓ Sisi 2.5D (sh 0.85), Color Script 70–20–10, &amp; BG/MG/FG</text>
+      <text x="260" y="170" class="mono">Audit: effectiveFontPx() + Safe overlay ?debug=1</text>
     </g>
   </g>
 </svg>

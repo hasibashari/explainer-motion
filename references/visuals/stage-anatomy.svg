@@ -52,21 +52,22 @@
       <rect x="0" y="388" width="920" height="130" fill="#9ac2ad"/>
       <line x1="0" y1="388" x2="920" y2="388" stroke="#1d4b43" stroke-width="2" stroke-dasharray="8 6"/>
 
-      <!-- Left House 2.5D with roof cast shadow, diagonal window reflection & chimney smoke -->
-      <rect x="58" y="218" width="196" height="170" fill="#f5f0e6"/>
+      <!-- Left House Pseudo-2.5D with pitched front roof plane, side gable, flush solar panel & chimney smoke -->
+      <rect x="58" y="218" width="160" height="170" fill="#f5f0e6"/>
       <rect x="58" y="218" width="160" height="10" fill="#e2d9c9"/>
-      <rect x="218" y="218" width="36" height="170" fill="#d4c9b6"/>
-      <polygon points="44,218 156,144 268,218" fill="#d96b4b"/>
-      <polygon points="156,144 268,218 286,218 174,144" fill="#b55338"/>
-      <!-- Chimney & drift() smoke -->
-      <rect x="196" y="138" width="24" height="44" fill="#b45338"/>
-      <circle cx="208" cy="116" r="12" fill="#ffffff" opacity="0.72"/>
-      <circle cx="220" cy="94" r="15" fill="#ffffff" opacity="0.52"/>
-      <circle cx="236" cy="72" r="18" fill="#ffffff" opacity="0.32"/>
-      <!-- Solar panel on roof -->
-      <polygon points="94,196 154,158 190,180 130,218" fill="#223b4e"/>
-      <line x1="112" y1="184" x2="148" y2="206" stroke="#7ad7c6" stroke-width="2"/>
-      <line x1="132" y1="172" x2="168" y2="194" stroke="#7ad7c6" stroke-width="2"/>
+      <polygon points="218,218 242,156 266,222 266,374 218,388" fill="#d4c9b6"/>
+      <!-- Chimney & wind-drifted smoke (left -> right) -->
+      <rect x="196" y="138" width="22" height="44" fill="#b45338"/>
+      <circle cx="212" cy="116" r="12" fill="#ffffff" opacity="0.72"/>
+      <circle cx="228" cy="94" r="15" fill="#ffffff" opacity="0.52"/>
+      <circle cx="246" cy="72" r="18" fill="#ffffff" opacity="0.32"/>
+      <!-- Pitched roof plane 2.5D + right gable fascia -->
+      <polygon points="48,218 76,154 244,154 220,218" fill="#d96b4b"/>
+      <polygon points="244,154 270,222 263,224 240,162 220,218 214,218" fill="#b55338"/>
+      <!-- Solar panel seated flush inside roof plane -->
+      <polygon points="104,204 124,164 196,164 176,204" fill="#1a344b" stroke="#cbd5e1" stroke-width="1.6"/>
+      <line x1="138" y1="204" x2="158" y2="164" stroke="#7ad7c6" stroke-width="1.4"/>
+      <line x1="114" y1="184" x2="186" y2="184" stroke="#7ad7c6" stroke-width="1.4"/>
       <!-- Door & glass window with diagonal reflection -->
       <rect x="92" y="302" width="44" height="86" rx="4" fill="#223b4e"/>
       <rect x="162" y="256" width="46" height="44" rx="4" fill="#d9eff7" stroke="#223b4e" stroke-width="2.5"/>
@@ -87,13 +88,18 @@
       <!-- Diegetic Sign (ONLY text allowed) -->
       <rect x="634" y="182" width="186" height="42" rx="6" fill="#132634"/>
       <text x="727" y="209" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#f59e0b">GARDU ENERGI</text>
-      <!-- Gauge + Spinning Fan -->
+      <!-- Gauge + Aerodynamic 4-Blade Fan (hub + tapered blades + protective ring) -->
       <circle cx="672" cy="284" r="28" fill="#f8fafc"/>
       <line x1="672" y1="284" x2="690" y2="268" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="754" cy="284" r="28" fill="#132634"/>
-      <g stroke="#7ad7c6" stroke-width="5" stroke-linecap="round">
-        <line x1="754" y1="262" x2="754" y2="306"/>
-        <line x1="732" y1="284" x2="776" y2="284"/>
+      <g transform="translate(754, 284)">
+        <circle r="28" fill="#132634" stroke="#475569" stroke-width="2"/>
+        <path d="M-2 -4 C-10 -14 -8 -23 2 -23 C9 -23 9 -12 3 -4 Z" fill="#7ad7c6"/>
+        <path d="M4 -2 C14 -10 23 -8 23 2 C23 9 12 9 4 3 Z" fill="#59b5a6"/>
+        <path d="M2 4 C10 14 8 23 -2 23 C-9 23 -9 12 -3 4 Z" fill="#7ad7c6"/>
+        <path d="M-4 2 C-14 10 -23 8 -23 -2 C-23 -9 -12 -9 -4 -3 Z" fill="#59b5a6"/>
+        <circle r="7" fill="#cbd5e1"/>
+        <circle r="3.5" fill="#132634"/>
+        <circle r="19" fill="none" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
       </g>
       <!-- Status LEDs -->
       <circle cx="654" cy="346" r="6" fill="#22c55e"/>
@@ -101,15 +107,18 @@
       <circle cx="698" cy="346" r="6" fill="#f59e0b"/>
       <circle cx="720" cy="346" r="6" fill="#ef4444"/>
 
-      <!-- Asymmetrical 2-Tone Swaying Tree (anti-primitive 3-circle) -->
+      <!-- Asymmetrical 3-Layer 2-Tone Swaying Tree (anti-primitive 3-circle) -->
       <path d="M869 388 L871 302 L881 302 L884 388 Z" fill="#76533d"/>
-      <path d="M842 308 C836 274 862 246 882 244 C908 242 920 274 912 306 C904 322 850 322 842 308 Z" fill="#327553"/>
-      <path d="M842 304 C838 272 862 246 880 246 C896 248 902 272 894 294 C884 310 850 314 842 304 Z" fill="#59ac7d"/>
+      <path d="M876 302 L881 302 L884 388 L878 388 Z" fill="#5e402e"/>
+      <path d="M842 310 C835 276 862 246 884 244 C910 242 922 276 914 308 C906 324 850 324 842 310 Z" fill="#276347"/>
+      <path d="M840 304 C836 272 862 246 880 245 C900 244 910 272 902 298 C892 314 848 316 840 304 Z" fill="#3f8c65"/>
+      <path d="M844 294 C842 268 864 248 880 248 C892 248 896 268 888 286 C878 298 852 302 844 294 Z" fill="#59ac7d"/>
+      <path d="M876 312 L876 286 M876 296 L862 284 M876 294 L890 282" fill="none" stroke="#5e402e" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
 
       <!-- Grounded Organic Character (1/3 left, 3/4 facing right -> 10% high-contrast focal cobalt) -->
       <g id="hero-rig" transform="translate(366, 404)">
-        <!-- Ground contact shadow ch.sdJ -->
-        <ellipse cx="0" cy="0" rx="44" ry="10" fill="#0f172a" opacity="0.18"/>
+        <!-- Ground contact shadow ch.sdJ (offset right matching top-left sun) -->
+        <ellipse cx="8" cy="0" rx="46" ry="10" fill="#0f172a" opacity="0.18"/>
         <!-- Legs firmly on y=0 with cuff hems -->
         <rect x="-20" y="-76" width="16" height="72" rx="6" fill="#1e3a5f"/>
         <rect x="6" y="-76" width="16" height="72" rx="6" fill="#172d4a"/>
@@ -143,11 +152,12 @@
       <polygon points="0,0 160,0 560,518 330,518" fill="#fff6d6" opacity="0.14"/>
     </g>
 
-    <!-- FG Plane: Soft dark 2-tone foreground bushes at bottom corners (Edge Anchors) -->
+    <!-- FG Plane: Soft dark 2-tone organic foreground foliage at bottom corners (Edge Anchors) -->
     <g id="layer-fg" fill="#1d4b43">
-      <circle cx="16" cy="516" r="42"/>
-      <circle cx="62" cy="524" r="30" fill="#276359"/>
-      <circle cx="906" cy="518" r="44"/>
+      <path d="M-8 524 C-6 476 28 456 64 476 C88 490 98 510 92 524 Z"/>
+      <path d="M12 524 C18 488 46 474 74 490 C88 498 94 512 88 524 Z" fill="#276359"/>
+      <path d="M928 524 C926 474 892 456 856 478 C834 492 824 510 830 524 Z"/>
+      <path d="M908 524 C902 488 874 474 848 492 C834 500 828 512 834 524 Z" fill="#276359"/>
     </g>
 
     <!-- Technical Overlay Annotations -->

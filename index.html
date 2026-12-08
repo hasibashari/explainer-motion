@@ -7,10 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explainer Motion — Preview Sementara Agent Skill</title>
   <meta name="description"
-    content="Preview sementara untuk menguji starter explainer Explainer Motion (Cartoon Stage, Continuous Action, dan Cartoon Collage).">
+    content="Preview sementara untuk menguji 4 starter Explainer Motion v3.0 (Cartoon Stage, Continuous Action, CSS/WAAPI Motion, dan Canvas 2D Procedural).">
   <meta property="og:title" content="Explainer Motion — Preview Sementara Agent Skill">
   <meta property="og:description"
-    content="Preview sementara untuk menguji starter explainer Explainer Motion (Cartoon Stage, Continuous Action, dan Cartoon Collage).">
+    content="Preview sementara untuk menguji 4 starter Explainer Motion v3.0 (Cartoon Stage, Continuous Action, CSS/WAAPI Motion, dan Canvas 2D Procedural).">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
     :root {
@@ -338,7 +338,7 @@
       <div class="brand">
         <img src="./icon.svg" alt="Explainer Motion">
         <div>
-          <h1>Explainer Motion v2.2</h1>
+          <h1>Explainer Motion v3.0</h1>
           <p>Preview Sementara (Non-Core)</p>
         </div>
       </div>
@@ -375,24 +375,24 @@
 
   <script>
     const ITEMS = [
-  { group: 'Starter Explainer', id: 'stage', name: 'Cartoon Stage (Kartun Panggung)', path: './assets/starter-cartoon-stage.html', desc: 'Satu panggung hidup per adegan, rig sendi aditif, zoom logaritmik, nol caption', supportsDebug: true },
-  { group: 'Starter Explainer', id: 'action', name: 'Continuous Action (Aksi Kontinu)', path: './assets/starter-continuous-action.html', desc: 'Dunia parallax mengalir D(t), kabin speedometer, simulasi peta, odometer', supportsDebug: true },
-  { group: 'Starter Explainer', id: 'collage', name: 'Cartoon Collage (Kartun Kolase)', path: './assets/starter-cartoon-collage.html', desc: 'Kertas krem dinamis, cutout ber-drop-shadow, polaroid/stempel, push-through', supportsDebug: true },
-  { group: 'Referensi Visual (SVG)', id: 'gallery', name: '11 Lembar Diagram Beranotasi', path: './references/visuals/', desc: 'Single source of truth visual v2.2: kamera/9:16, skala 1 H, Color Script/cahaya/kurva gerak, arsitektur 2.5D, pose duduk/prop, & 3 gaya', isGallery: true }
+  { group: 'Starter Explainer SVG (GSAP)', id: 'stage', name: 'Cartoon Stage (Kartun Panggung)', path: './assets/starter-cartoon-stage.html', desc: 'Satu panggung hidup per adegan, rig sendi aditif, pseudo-2.5D vektor, zoom logaritmik', supportsDebug: true },
+  { group: 'Starter Explainer SVG (GSAP)', id: 'action', name: 'Continuous Action (Aksi Kontinu)', path: './assets/starter-continuous-action.html', desc: 'Dunia parallax mengalir D(t), kabin speedometer, simulasi peta, odometer', supportsDebug: true },
+  { group: 'Starter Zero-Dep (Offline)', id: 'css-motion', name: 'CSS / WAAPI Motion', path: './assets/starter-css-motion.html', desc: '0-dependensi offline 100%, kinetic typography, kartu UI & transisi WAAPI deterministik', supportsDebug: true },
+  { group: 'Starter Zero-Dep (Offline)', id: 'canvas-proc', name: 'Canvas 2D Procedural', path: './assets/starter-canvas-procedural.html', desc: '0-dependensi offline 100%, partikel & gelombang generatif ber-seed createRng(seed)', supportsDebug: true },
+  { group: 'Referensi Visual (SVG)', id: 'gallery', name: '10 Lembar Diagram Beranotasi', path: './references/visuals/', desc: 'Single source of truth visual v3.0: kamera/9:16, skala 1 H, Color Script/cahaya/kurva gerak, arsitektur 2.5D, pose duduk/prop, & 2 gaya', isGallery: true }
 ];
 
 const GALLERY = [
   ['shared-scale-perspective.svg', 'Lintas Gaya · Skala 1 H, Camera Angle, & Perspektif', 'Tangga proporsi 1 H (anak 0,68 H, sedan 0,87 H, pintu 1,24 H, gedung 3+ H), 4 sudut kamera & cakrawala, 2.5D & parallax.'],
   ['shared-color-lighting-motion.svg', 'Lintas Gaya · Color Script 70–20–10, Cahaya, & Kurva Gerak', '4 preset palet 70–20–10, Light Direction Anchor, 2-tone split shading, & grafik kurva Anticipation → Overshoot → Settle.'],
   ['shared-camera-composition.svg', 'Lintas Gaya · Kamera, Reframing, & Safe Area 9:16', 'Katalog shot WS/MS/MCU/CU, Rule of Thirds, Lead Room, kontras crop paksa vs tumpuk vertikal 9:16, & pola kamera.'],
-  ['shared-good-vs-bad.svg', 'Lintas Gaya · Perbandingan Baik vs Buruk (F-01..F-12)', 'Kontras visual langsung 12 pola gagal kanonik vs standar benar untuk kalibrasi perencanaan & validasi QC.'],
+  ['shared-good-vs-bad.svg', 'Lintas Gaya · Perbandingan Baik vs Buruk (F-01..F-10)', 'Kontras visual langsung 10 pola gagal kanonik vs standar benar untuk kalibrasi perencanaan & validasi QC.'],
   ['stage-anatomy.svg', 'Cartoon Stage · Anatomi Panggung', '3 bidang kedalaman flat, garis tanah y=0, ch.sdJ, ≥10 benda bergerak, teks diegetik saja, zoom 1,08–1,95×.'],
   ['stage-poses-expressions.svg', 'Cartoon Stage · Rig Aditif J(), Pose, & Ekspresi', 'Hierarki sendi aditif anti-lepas, rentang sudut anatomis, 4 sudut pose, 6 siluet + anticipation, dan 6 ekspresi wajah.'],
   ['stage-character-details.svg', 'Cartoon Stage · 9 Gestur Tangan, Turnaround 4 Sudut, & Rambut', '9 gestur tangan (+Y, carry vs grip HP), arsitektur 3 lapis (handBack → handSlot → handFront), rig ~5 kepala 4 sudut (front/3/4/side/back), & 6 arketipe rambut.'],
   ['stage-environments-architecture.svg', 'Cartoon Stage · Arsitektur 2.5D, Interior, & Alam 2-Tone', 'Eksterior gable 2.5D benar vs penyok, panel rata di atap, interior Window-Depth (meja 0,44H / kursi 0,27H), & pohon 3 lapis.'],
   ['stage-interactions-props.svg', 'Cartoon Stage · Pose Duduk/Tidur, Prop, & 2 Karakter', 'Anatomi sendi sit()/stand(), pose tidur, katalog 5 pola pemasangan prop handSlot, & komposisi eye-line 2 tokoh.'],
-  ['continuous-viewpoints-continuity.svg', 'Continuous Action · 7 Sudut Pandang, Kurva VK, & 9:16', 'Z-order #deepObjs, kurva kecepatan VK (>0 saat baca), pita aman 9:16, 3 Subject Anchors, & katalog 7 viewpoint full-frame.'],
-  ['collage-spatial-blueprints.svg', 'Cartoon Collage · Spatial World Map (16:9 & 9:16) & Akresi', 'Grid zig-zag 16:9 (2600/1700) & 9:16 (2200/2600 + .safe), sizeWorld(), akresi 3–5 elemen, jeda +0.1s pasca-home(), & .cut/.cut-body.']
+  ['continuous-viewpoints-continuity.svg', 'Continuous Action · 7 Sudut Pandang, Kurva VK, & 9:16', 'Z-order #deepObjs, kurva kecepatan VK (>0 saat baca), pita aman 9:16, 3 Subject Anchors, & katalog 7 viewpoint full-frame.']
 ];
 
 const navEl = document.getElementById('nav');

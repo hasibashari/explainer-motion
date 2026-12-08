@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="id">
+<!-- Dibuat dengan Explainer Motion Skill v3.0.0 · MIT -->
+
+<head>
+  <meta charset="utf-8">
+  <title>Explainer Motion — Starter CSS / WAAPI Motion (Nol Dependensi)</title>
+  <!--
+  JALUR 1: CSS / WAAPI MOTION (baca: references/tech-selection-matrix.md & references/explainer-core.md).
+  CARA PAKAI OLEH AI AGENT (LANGKAH 4):
+    - Gunakan starter ini saat proyek hanya butuh tipografi kinetik, UI cards, atau transisi geometris bersih TANPA GSAP/Three.js.
+    - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
+    - GANTI 100% blok [CONTOH PLACEHOLDER] (palet, DUR, BEATS, teks, koreografi WAAPI) dengan topik user.
+  ATURAN INTI:
+    - 0 dependensi eksternal (100% offline-ready via file://).
+    - Deterministik penuh: seluruh animasi WAAPI di-pause dan dikendalikan oleh anim.currentTime = t * 1000.
+    - Animasikan hanya properti ramah compositor (transform, opacity, clip-path); nol <section> slide fade.
+    - Ukuran teks efektif >= 30 px pasca-.safe; dukung prefers-reduced-motion (nonaktif saat ?clean=1).
+  Autoplay + loop TANPA player; ?debug=1 panel scrub + QC HUD; ?clean=1 tahan di frame 0.
+-->
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-2: #16233b;
+      --surface: #1e2d4a;
+      --ink: #f8fafc;
+      --muted: #9fb3d1;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: #070b14;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    #world {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.08) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 2px, transparent 2px);
+      background-size: 96px 96px;
+      will-change: transform;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .orb-a {
+      width: 680px;
+      height: 680px;
+      left: -140px;
+      top: -160px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
+    }
+
+    .orb-b {
+      width: 620px;
+      height: 620px;
+      right: -140px;
+      bottom: -180px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.20), transparent 70%);
+    }
+
+    .content-frame {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 110px 140px;
+      gap: 34px;
+    }
+
+    [data-ratio="9:16"] .content-frame {
+      padding: 230px 92px 260px 92px;
+      gap: 44px;
+    }
+
+    .safe {
+      transform: scale(.78);
+      transform-origin: 50% 45%;
+    }
+
+    .kicker-wrap,
+    .headline-line,
+    .sub-wrap {
+      overflow: hidden;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      will-change: transform, opacity;
+    }
+
+    .headline {
+      font-size: 108px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    [data-ratio="9:16"] .headline {
+      font-size: 86px;
+    }
+
+    .headline span {
+      display: block;
+      will-change: transform, opacity;
+    }
+
+    .headline .accent-word {
+      color: var(--accent-2);
+    }
+
+    .sub {
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--muted);
+      max-width: 1180px;
+      will-change: transform, opacity;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 12px;
+    }
+
+    [data-ratio="9:16"] .cards {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 34px 36px;
+      will-change: transform, opacity;
+    }
+
+    .metric-num {
+      font-size: 72px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      margin-top: 10px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      margin-top: 22px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .accent-rule {
+      width: 240px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    #safeGuide {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 45;
+    }
+
+    #safeGuide::before {
+      content: 'SAFE AREA 9:16 (HINDARI ATAS/BAWAH & STRIP UI KANAN)';
+      position: absolute;
+      left: 6%;
+      right: 16%;
+      top: 9.9%;
+      bottom: 12.1%;
+      border: 3px dashed rgba(255, 212, 0, .85);
+      color: #ffd400;
+      font: 700 20px system-ui;
+      padding: 8px 12px;
+      background: rgba(255, 212, 0, .04);
+    }
+
+    #safeGuide::after {
+      content: 'UI KANAN';
+      position: absolute;
+      right: 1.5%;
+      top: 44%;
+      width: 13%;
+      height: 37%;
+      border: 3px dashed rgba(239, 68, 68, .85);
+      color: #fca5a5;
+      font: 700 18px system-ui;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(239, 68, 68, .08);
+    }
+
+    #dbg {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      display: none;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(14, 16, 22, .92);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: #d7deec;
+      font: 12.5px system-ui;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    #dbg input {
+      width: 300px;
+    }
+
+    #dbg span {
+      font-variant-numeric: tabular-nums;
+    }
+
+    #dbg button {
+      background: #232b3d;
+      color: #eef2fa;
+      border: 1px solid #39455f;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #dbg button:hover {
+      border-color: #5ea0ff;
+    }
+
+    .badge {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #1f283a;
+      font-weight: 600;
+    }
+
+    .badge.ok {
+      background: #153827;
+      color: #6ee7b7;
+    }
+
+    .badge.warn {
+      background: #4c1d24;
+      color: #fca5a5;
+    }
+
+    #dBeat {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      display: none;
+      max-width: min(92vw, 860px);
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(14, 16, 22, .88);
+      border: 1px solid rgba(56, 189, 248, .35);
+      color: #e2e8f0;
+      font: 500 12.5px/1.35 system-ui;
+      z-index: 50;
+      text-align: center;
+    }
+
+    #dBeat strong {
+      color: #38bdf8;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <div id="world">
+      <div class="bg-grid" id="bgGrid"></div>
+      <div class="orb orb-a" id="orbA"></div>
+      <div class="orb orb-b" id="orbB"></div>
+
+      <!-- [CONTOH PLACEHOLDER — GANTI 100% DENGAN TOPIK & DATA USER] -->
+      <div class="content-frame" id="frameContent">
+        <div class="kicker-wrap"><div class="kicker" id="kicker">TIPOGRAFI KINETIK · NOL DEPENDENSI</div></div>
+        <div class="accent-rule" id="accentRule"></div>
+        <div class="headline">
+          <div class="headline-line"><span id="hl1">Gerak Cepat Tanpa</span></div>
+          <div class="headline-line"><span id="hl2" class="accent-word">Beban Library Berat</span></div>
+        </div>
+        <div class="sub-wrap">
+          <div class="sub" id="subCopy">Animasi WAAPI deterministik langsung di compositor browser — 100% offline-ready dan presisi tiap frame.</div>
+        </div>
+        <div class="cards">
+          <div class="metric-card" id="card1">
+            <div class="metric-num" id="num1">0 KB</div>
+            <div class="metric-label">Library Eksternal</div>
+            <div class="bar-track"><div class="bar-fill" id="bar1"></div></div>
+          </div>
+          <div class="metric-card" id="card2">
+            <div class="metric-num" id="num2">60 FPS</div>
+            <div class="metric-label">Compositor Native</div>
+            <div class="bar-track"><div class="bar-fill" id="bar2"></div></div>
+          </div>
+          <div class="metric-card" id="card3">
+            <div class="metric-num" id="num3">100%</div>
+            <div class="metric-label">Scrub Deterministik</div>
+            <div class="bar-track"><div class="bar-fill" id="bar3"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="safeGuide"></div>
+    <div id="dBeat"></div>
+    <div id="dbg">
+      <button id="dPlay" type="button">Jeda</button>
+      <input id="dScrub" type="range" min="0" max="1000" value="0">
+      <span id="dClock">0.00s</span>
+      <span class="badge ok" id="dInfo">css-waapi</span>
+      <button id="dSafe" type="button">Safe</button>
+      <button id="dAudit" type="button">Audit</button>
+      <span class="badge" id="dRes" style="display:none"></span>
+    </div>
+  </div>
+
+  <script>
+/* [KANVAS — Ubah DEFAULT_RATIO ke '9:16' untuk Reels/Shorts (1080×1920), atau '16:9' (1920×1080)] */
+const DEFAULT_RATIO='16:9';
+const q=new URLSearchParams(location.search);
+const RATIO=(q.get('ratio')||DEFAULT_RATIO)==='9:16'?'9:16':'16:9';
+const W=RATIO==='9:16'?1080:1920,H=RATIO==='9:16'?1920:1080;
+document.documentElement.dataset.ratio=RATIO;
+
+/* ============================================================================
+   [ENGINE — PERTAHANKAN 100%]
+   Seeded PRNG, kontrol WAAPI deterministik (currentTime = t * 1000), reduced motion, & dispose().
+   ============================================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const REDUCED_MOTION=!q.has('clean')&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function createRng(seed=1337){
+  let a=seed>>>0;
+  return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+}
+function fit(){const st=$('#stage');st.style.width=W+'px';st.style.height=H+'px';const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+const anims=[],updaters=[];
+function addAnim(el,keyframes,opts){
+  const a=el.animate(keyframes,{fill:'both',...opts});
+  a.pause();a.currentTime=0;anims.push(a);return a;
+}
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const easeOutCubic=u=>1-Math.pow(1-clamp01(u),3);
+
+/* ============================================================================
+   [CONTOH PLACEHOLDER — GANTI 100% DENGAN TOPIK, BEATS, & KOREOGRAFI USER]
+   ============================================================================ */
+const DUR=10;
+const BEATS=[
+  {t:0,label:'Beat 1 · Hook Tipografi',vo:'Saat kebutuhan visual hanya tipografi kinetik dan kartu informasi, CSS dan Web Animations API cukup tanpa library tambahan.'},
+  {t:3.2,label:'Beat 2 · Metrik Kunci',vo:'Nol kilobita dependensi eksternal, berjalan mulus enam puluh frame per detik, dan tetap seratus persen deterministik.'},
+  {t:7.0,label:'Beat 3 · Tahan & Penutup',vo:'Seluruh gerak terkunci pada waktu virtual sehingga aman untuk direkam maupun diperiksa mundur di panel audit.'}
+];
+
+const moveScale=REDUCED_MOTION?0.25:1;
+addAnim($('#bgGrid'),[
+  {transform:'translate3d(0,0,0)'},
+  {transform:`translate3d(${-96*moveScale}px,${-48*moveScale}px,0)`}
+],{duration:DUR*1000,easing:'linear'});
+
+addAnim($('#orbA'),[
+  {transform:'translate3d(0,0,0) scale(1)',opacity:.75},
+  {transform:`translate3d(${110*moveScale}px,${60*moveScale}px,0) scale(1.12)`,opacity:1},
+  {transform:'translate3d(0,0,0) scale(1)',opacity:.75}
+],{duration:DUR*1000,easing:'ease-in-out'});
+
+addAnim($('#orbB'),[
+  {transform:'translate3d(0,0,0) scale(1)',opacity:.7},
+  {transform:`translate3d(${-100*moveScale}px,${-55*moveScale}px,0) scale(1.1)`,opacity:.95},
+  {transform:'translate3d(0,0,0) scale(1)',opacity:.7}
+],{duration:DUR*1000,easing:'ease-in-out'});
+
+addAnim($('#kicker'),[
+  {transform:`translate3d(0,${56*moveScale}px,0)`,opacity:0},
+  {transform:'translate3d(0,0,0)',opacity:1}
+],{delay:150,duration:650,easing:'cubic-bezier(0.22,1,0.36,1)'});
+
+addAnim($('#accentRule'),[
+  {transform:'scaleX(0)'},
+  {transform:'scaleX(1)'}
+],{delay:320,duration:700,easing:'cubic-bezier(0.22,1,0.36,1)'});
+
+addAnim($('#hl1'),[
+  {transform:`translate3d(0,${120*moveScale}px,0)`,opacity:0},
+  {transform:'translate3d(0,0,0)',opacity:1}
+],{delay:420,duration:750,easing:'cubic-bezier(0.22,1,0.36,1)'});
+
+addAnim($('#hl2'),[
+  {transform:`translate3d(0,${120*moveScale}px,0)`,opacity:0},
+  {transform:'translate3d(0,0,0)',opacity:1}
+],{delay:620,duration:750,easing:'cubic-bezier(0.22,1,0.36,1)'});
+
+addAnim($('#subCopy'),[
+  {transform:`translate3d(0,${44*moveScale}px,0)`,opacity:0},
+  {transform:'translate3d(0,0,0)',opacity:1}
+],{delay:1100,duration:700,easing:'cubic-bezier(0.22,1,0.36,1)'});
+
+['#card1','#card2','#card3'].forEach((sel,i)=>{
+  addAnim($(sel),[
+    {transform:`translate3d(0,${72*moveScale}px,0) scale(0.96)`,opacity:0},
+    {transform:'translate3d(0,0,0) scale(1)',opacity:1}
+  ],{delay:2800+i*320,duration:720,easing:'cubic-bezier(0.22,1,0.36,1)'});
+});
+
+[['#bar1',1.0],['#bar2',0.92],['#bar3',1.0]].forEach(([sel,target],i)=>{
+  addAnim($(sel),[
+    {transform:'scaleX(0)'},
+    {transform:`scaleX(${target})`}
+  ],{delay:3400+i*280,duration:950,easing:'cubic-bezier(0.22,1,0.36,1)'});
+});
+
+// Penghitung angka deterministik murni dari t
+const num2=$('#num2'),num3=$('#num3');
+updaters.push(t=>{
+  const u2=easeOutCubic((t-3.3)/1.1),u3=easeOutCubic((t-3.7)/1.2);
+  num2.textContent=`${Math.round(60*u2)} FPS`;
+  num3.textContent=`${Math.round(100*u3)}%`;
+});
+
+/* ============================================================================
+   [RUNTIME & QC HUD — PERTAHANKAN 100%]
+   ============================================================================ */
+let curT=0,playing=false,rafId=0,lastTs=null,disposed=false;
+const onTickCbs=[];
+function renderAt(t){
+  curT=Math.max(0,Math.min(DUR,t));
+  const ms=curT*1000;
+  for(const a of anims)a.currentTime=ms;
+  for(const fn of updaters)fn(curT);
+  for(const cb of onTickCbs)cb(curT);
+}
+function loop(ts){
+  if(disposed)return;
+  if(playing){
+    if(lastTs!==null){
+      const dt=Math.min(0.05,Math.max(0,(ts-lastTs)/1000));
+      let next=curT+dt;
+      if(next>=DUR)next=next%DUR;
+      renderAt(next);
+    }
+    lastTs=ts;
+  } else {
+    lastTs=null;
+  }
+  rafId=requestAnimationFrame(loop);
+}
+function play(from0=false){if(from0)renderAt(0);playing=true;lastTs=null;}
+function pause(){playing=false;lastTs=null;}
+function start(){play(true);}
+function beatAt(t){let b=BEATS[0];for(const x of BEATS)if(t>=x.t)b=x;return b;}
+
+function effectiveFontPx(el){
+  const raw=parseFloat(getComputedStyle(el).fontSize);
+  if(!Number.isFinite(raw))return 0;
+  let scale=1,n=el;
+  while(n&&n.id!=='stage'){
+    const tr=getComputedStyle(n).transform;
+    if(tr&&tr!=='none'){const m=new DOMMatrix(tr);const s=Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d));if(s>0.01)scale*=s;}
+    n=n.parentElement;
+  }
+  return raw*scale;
+}
+
+function runAudit(){
+  const issues=[],prevT=curT,wasPlaying=playing;
+  pause();
+  if($('#stage').querySelector('section'))issues.push('Terdeteksi elemen <section> di dalam #stage (F-01: larangan pola slide)');
+  const stR=RATIO==='9:16'?$('#stage').getBoundingClientRect():null,seenSafe=new Set(),maxEff=new Map();
+  const txtNodes=[...$('#world').querySelectorAll('.kicker,.headline span,.sub,.metric-num,.metric-label')];
+  for(let i=0;i<=20;i++){
+    const t=(DUR*i)/20;renderAt(t);
+    txtNodes.forEach(el=>{const sz=effectiveFontPx(el);if(sz>(maxEff.get(el)||0))maxEff.set(el,sz);});
+    if(stR){
+      txtNodes.forEach(el=>{
+        if(parseFloat(getComputedStyle(el).opacity)<=.1)return;
+        const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+        const topP=(r.top-stR.top)/stR.height,botP=(r.bottom-stR.top)/stR.height,rightP=(r.right-stR.left)/stR.width;
+        const lbl=el.textContent.trim().slice(0,18);
+        if((topP<0.099||botP>0.879||rightP>0.84)&&!seenSafe.has(lbl)){
+          seenSafe.add(lbl);issues.push(`9:16 Safe Area (t=${t.toFixed(2)}s): teks "${lbl}" masuk zona UI (F-09)`);
+        }
+      });
+    }
+  }
+  txtNodes.forEach(el=>{const sz=maxEff.get(el)||0;
+    if(sz<30)issues.push(`Teks "${el.textContent.trim().slice(0,20)}" berukuran efektif ${sz.toFixed(1)}px (< 30px, F-09)`);});
+  renderAt(prevT);if(wasPlaying)play(false);
+  console.group('[Explainer Motion Audit — CSS / WAAPI v3.0]');
+  if(!issues.length)console.log(`LOLOS (${RATIO}): 0 dependensi, nol <section>, scrub WAAPI deterministik, semua teks efektif ≥ 30px.`);
+  else issues.forEach(m=>console.warn(m));
+  console.groupEnd();
+  return issues;
+}
+
+function onKey(e){if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();playing?pause():play(false);}}
+addEventListener('keydown',onKey);
+function dispose(){
+  disposed=true;pause();cancelAnimationFrame(rafId);
+  removeEventListener('resize',fit);removeEventListener('keydown',onKey);
+  anims.forEach(a=>a.cancel());
+}
+window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,ready:false,seek(t){pause();renderAt(t);},play:start,pause,audit:runAudit,dispose};
+
+if(q.has('debug')){
+  const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide'),beatEl=$('#dBeat');
+  const beatLbl=document.createElement('strong'),beatTxt=document.createTextNode('');
+  beatEl.textContent='';beatEl.append(beatLbl,beatTxt);let lastBeat=null;
+  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';let drag=false;
+  onTickCbs.push(t=>{
+    if(!drag)sc.value=String(t/DUR*1000);
+    ck.textContent=t.toFixed(2)+'s';
+    $('#dPlay').textContent=playing?'Jeda':'Putar';
+    info.textContent=`css-waapi · ${RATIO}${REDUCED_MOTION?' · reduced':''}`;
+    const b=beatAt(t);if(b&&b!==lastBeat){lastBeat=b;beatLbl.textContent=b.label;beatTxt.nodeValue=b.vo;}
+  });
+  sc.addEventListener('pointerdown',()=>{drag=true;pause();});
+  addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{window.OPENER.seek(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>playing?pause():play(false);
+  $('#dSafe').onclick=()=>{safe.style.display=safe.style.display==='block'?'none':'block';};
+  $('#dAudit').onclick=()=>{const iss=runAudit();res.style.display='inline-block';res.textContent=iss.length?`${iss.length} Peringatan`:'QC Lolos';res.className='badge '+(iss.length?'warn':'ok');};
+}
+
+renderAt(0);window.OPENER.ready=true;
+rafId=requestAnimationFrame(loop);
+if(!q.has('clean'))start();
+  </script>
+</body>
+
+</html>

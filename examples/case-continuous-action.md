@@ -70,4 +70,4 @@ whip(19.7, view.cabin, view.map, 1);
 
 ## 6. Hasil Ringkas Audit QC (Sesuai `templates/qc-audit-scorecard.md`)
 - **Lapis 1 (`?debug=1` Audit):** `0` teks efektif `< 30 px`, `0` konflik view saat scrub bolak-balik di `10.2s` dan `19.7s`, semua odometer memakai `tabular-nums`.
-- **Lapis 2 (`F-01` s.d. `F-12`):** Nol `<section>` & maks. 2 tingkat teks (`F-01`, `F-02` lolos), nol mini-map/gauge inset (`F-07` lolos), arah kiri→kanan terjaga di `#side` dan `#map` serta dunia tetap mengalir ≥44% saat angka dibaca (`F-05`, `F-08` lolos), rasio parallax berjenjang (`0.16→1.40`) & proporsi van selaras terhadap tiang/viaduk (`F-12` lolos).
+- **Lapis 2 (`F-01` s.d. `F-10`):** Nol `<section>` & maks. 2 tingkat teks (`F-01`, `F-02` lolos), nol mini-map/gauge inset (`F-07` lolos), arah kiri→kanan terjaga di `#side` dan `#map` serta dunia tetap mengalir ≥44% saat angka dibaca (`F-05`, `F-08` lolos), rasio parallax berjenjang (`0.16→1.40`) & proporsi van selaras terhadap tiang/viaduk (`F-10` lolos).

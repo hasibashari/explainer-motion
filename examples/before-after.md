@@ -47,27 +47,3 @@ Draf awal memiliki gejala:
 
 ### Hasil (*After*)
 - Nol dashboard inset, 3 instrumen full-frame berganti dinamis lewat `whip()`, kedalaman parallax 4 lapis & pantulan kaca konsisten lintas-view, scrub maju-mundur bersih tanpa view bertumpuk, dan dunia terus hidup dari detik `0.0` hingga `30.0`.
-
----
-
-## Transformasi 3 — Cartoon Collage: Dari "1 Gambar + 1 Kalimat Datar" ke Akresi Berkedalaman
-
-### Skenario & Keluhan Awal (*Before*)
-Topik: *Kenapa kopi bisa menahan rasa kantuk.*  
-Draf awal memiliki gejala:
-- Tiap adegan hanya menaruh 1 ilustrasi cangkir kopi di kiri + 1 kalimat panjang di kanan, lalu pindah section (**Gagal F-01 & F-03**).
-- `filter: drop-shadow(...)` dipasang langsung di `.cut` sehingga bayangan kertas hilang tepat setelah animasi `fly()` selesai (**Gagal F-09**).
-- Kalimat `say()` mulai pada detik yang sama dengan `home()` sehingga teks meluncur keluar frame saat kamera masih bergerak (**Gagal F-10**).
-- Area 2 ditaruh di `x = 2400` (`dx = 1440` saja) sehingga ujung ilustrasi Area 2 bocor masuk ke pinggir kanan Area 1 (**Gagal F-11**).
-
-### 5 Perubahan Struktural yang Dilakukan
-1. **Terapkan pola akresi 4–5 elemen per area:**
-   - Area 1 *(Rasa Kantuk)*: (1) Cutout otak `fly()`, (2) Cutout molekul adenosin menempel (`look()`), (3) Kartu `.note` *"Sinyal lelah aktif"*, (4) `say()` kalimat singkat + pill oranye `"adenosin"`, (5) Panah coretan tangan `draw()`.
-   - Area 2 *(Blokade Kafein)*: (1) Cutout cangkir kopi + molekul kafein `fly()`, (2) Polaroid `.polaroid` reseptor tertutup, (3) Stempel `.stamp` `"TERBLOKIR"` via `slam()`, (4) `say()` + pill teal `"kafein menyamar"`.
-2. **Pisahkan DOM `.cut` dan `.cut-body`:** Biarkan `.cut` menangani `fly()` dan `blurTween()`, pindahkan `filter: drop-shadow(0 28px 36px rgba(34,30,27,.26))` ke `.cut-body`.
-3. **Kunci jeda `+0,15 dtk` setelah `home()`:** Selesaikan `home()` di `4,80 dtk`, baru jalankan `say()` di `4,95 dtk`.
-4. **Perlebar jarak spasial & panggil `sizeWorld()`:** Pindahkan Area 2 ke `(3560, 540)` (`dx = 2600 px`) dan panggil `sizeWorld(0, 0, 4600, 1200)` (bounding box terluar seluruh elemen/area) agar kertas krem + grain selalu menutup penuh tanpa tepi hitam maupun kebocoran area sebelah.
-5. **Hidupkan cutout pasca-mendarat:** Beri ayunan organik `±24 px` dengan durasi berbeda (`1,45 dtk`, `1,72 dtk`, `1,58 dtk`) agar kolase terasa bernapas secara alami.
-
-### Hasil (*After*)
-- Setiap adegan terasa seperti meja riset editorial yang hidup, bayangan kertas utuh di seluruh durasi, nol kebocoran area sebelah, dan seluruh teks nyaman dibaca setelah kamera stabil di `z = 1.0`.

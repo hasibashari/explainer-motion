@@ -17,15 +17,15 @@
 
   <!-- Header -->
   <text x="36" y="40" class="title">SKALA SEMI-REALISTIS (1 H = 1,7 m), CAMERA ANGLE, &amp; PERSPEKTIF</text>
-  <text x="36" y="60" class="sub">Acuan konsistensi ukuran objek (manusia, pintu, mobil, rumah, pohon) &amp; kedalaman ruang · Mencegah kegagalan F-12</text>
+  <text x="36" y="60" class="sub">Acuan konsistensi ukuran objek (manusia, pintu, mobil, rumah, pohon) &amp; kedalaman ruang · Mencegah kegagalan F-10</text>
   <rect x="1012" y="22" width="232" height="32" rx="6" fill="#1e293b" stroke="#22c55e" stroke-width="1.2"/>
   <text x="1128" y="42" text-anchor="middle" class="mono">ID: VIS-SHARED-SCALE</text>
 
   <!-- TOP PANEL: 1H Semi-Realistic Proportion Scale Ladder -->
   <g id="panel-scale-ladder" transform="translate(36, 78)">
     <rect class="card" width="1208" height="300" rx="12"/>
-    <text x="20" y="28" class="h2">1. Tangga Proporsi Berbasis Jangkar Manusia (1 H = 1,7 m · Baseline Cartoon Stage ≈ 330–345 px, rig baseScale 0.60)</text>
-    <text x="20" y="46" class="note">Cek cepat: kepala tokoh wajib &lt; ambang pintu · atap sedan sejajar dada/bahu · untuk gedung tinggi gunakan Low-Angle + Crop/Tilt (jangan diperkecil jadi mainan).</text>
+    <text x="20" y="28" class="h2">1. Tangga Proporsi Berbasis Jangkar Manusia (1 H = 1,7 m · Baseline Kanonik Cartoon Stage = 342 px, rig baseScale 0.60)</text>
+    <text x="20" y="46" class="note">Cek cepat: dudukan kursi 0,27 H (~92 px), meja 0,44 H (~150 px), pintu ≥ 1,16 H, atap sedan sejajar dada/bahu · gedung tinggi pakai Low-Angle + Crop/Tilt.</text>
 
     <!-- Scale baseline grid -->
     <g transform="translate(20, 62)">
@@ -34,7 +34,7 @@
       <line x1="16" y1="192" x2="1152" y2="192" stroke="#22c55e" stroke-width="2"/>
       <!-- 1.0 H line (y = 136) -->
       <line x1="16" y1="136" x2="1152" y2="136" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <text x="24" y="130" class="mono">1.0 H (1,7 m · ~340 px)</text>
+      <text x="24" y="130" class="mono">1.0 H (1,7 m · 342 px)</text>
       <!-- 2.0 H line (y = 80) -->
       <line x1="16" y1="80" x2="1152" y2="80" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
       <text x="24" y="74" class="note">2.0 H (3,4 m)</text>
@@ -109,14 +109,16 @@
         <text x="0" y="-164" text-anchor="middle" class="mono">1.95H + atap</text>
       </g>
 
-      <!-- Tree / Street Lamp 3.0 H (168px) -->
+      <!-- Organic 3-layer 2-tone Tree (3.0 H = 168px · anti-primitive 3-circle) -->
       <g transform="translate(1100, 192)">
-        <rect x="-6" y="-92" width="12" height="92" fill="#7c563c"/>
-        <circle cx="0" cy="-118" r="36" fill="#22c55e"/>
-        <circle cx="-24" cy="-98" r="24" fill="#16a34a"/>
-        <circle cx="24" cy="-98" r="22" fill="#15803d"/>
+        <path d="M-7 0 L-5 -96 L5 -96 L8 0 Z" fill="#7c563c"/>
+        <path d="M1 -95 L5 -95 L8 0 L2 0 Z" fill="#5e402e"/>
+        <path d="M0 -68 L-15 -84 M1 -76 L15 -90" fill="none" stroke="#7c563c" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M-36 -96 C-42 -124 -22 -152 4 -154 C30 -156 46 -130 40 -104 C34 -86 14 -82 -10 -84 C-26 -85 -34 -88 -36 -96 Z" fill="#15803d"/>
+        <path d="M-38 -102 C-42 -128 -20 -154 2 -156 C24 -158 38 -136 32 -114 C26 -96 6 -88 -16 -90 C-30 -91 -36 -95 -38 -102 Z" fill="#22c55e"/>
+        <path d="M-32 -110 C-34 -132 -16 -152 4 -153 C18 -154 24 -140 20 -126 C14 -112 -8 -102 -24 -102 C-30 -102 -32 -105 -32 -110 Z" fill="#4ade80"/>
         <text x="0" y="18" text-anchor="middle" class="note">Pohon (3H)</text>
-        <text x="0" y="-160" text-anchor="middle" class="mono">2.7–3.5H</text>
+        <text x="0" y="-162" text-anchor="middle" class="mono">2.7–3.5H</text>
       </g>
     </g>
   </g>
@@ -207,9 +209,9 @@
 
     <g transform="translate(20, 126)">
       <rect width="352" height="66" rx="8" fill="#0f172a" stroke="#f59e0b"/>
-      <text x="14" y="22" class="lbl" fill="#f59e0b">B. Light Anchor, 2,5D, &amp; 2-Tone Craft</text>
-      <text x="14" y="40" class="note">1 arah cahaya konsisten → sisi 2,5D sh(hex, 0.85),</text>
-      <text x="14" y="56" class="note">2-tone split, pantulan kaca diagonal, &amp; light beam.</text>
+      <text x="14" y="22" class="lbl" fill="#f59e0b">B. Light Anchor, Pseudo-2,5D, &amp; 2-Tone</text>
+      <text x="14" y="40" class="note">Perspektif vektor 2D (bukan 3D realistis): sisi sh(hex, 0.85),</text>
+      <text x="14" y="56" class="note">2-tone split, pantulan kaca diagonal, &amp; Wind Anchor searah.</text>
     </g>
 
     <g transform="translate(20, 204)">

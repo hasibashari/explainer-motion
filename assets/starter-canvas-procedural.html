@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="id">
+<!-- Dibuat dengan Explainer Motion Skill v3.0.0 · MIT -->
+
+<head>
+  <meta charset="utf-8">
+  <title>Explainer Motion — Starter Canvas 2D Procedural (Nol Dependensi)</title>
+  <!--
+  JALUR 3: CANVAS 2D PROCEDURAL (baca: references/tech-selection-matrix.md & references/explainer-core.md).
+  CARA PAKAI OLEH AI AGENT (LANGKAH 4):
+    - Gunakan starter ini untuk partikel 2D banyak (200–10.000), gelombang data, trail cair, atau grafis prosedural TANPA GSAP/Three.js.
+    - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
+    - GANTI 100% blok [CONTOH PLACEHOLDER] (palet, DUR, BEATS, generator partikel, & fungsi drawScene(ctx, t)) dengan topik user.
+  ATURAN INTI:
+    - 0 dependensi eksternal (100% offline-ready via file://).
+    - Deterministik 100%: seluruh titik acak dibuat lewat createRng(seed); nol Date.now()/performance.now()/Math.random().
+    - Nol alokasi array/objek besar di dalam hot loop drawScene(ctx, t); DPR di-clamp (maks 2 interaktif, 1 saat ?clean=1).
+    - Dukung prefers-reduced-motion (nonaktif saat ?clean=1) & dispose() bersih.
+  Autoplay + loop TANPA player; ?debug=1 panel scrub + QC HUD; ?clean=1 tahan di frame 0.
+-->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: #060a14;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b1324;
+    }
+
+    #cv {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #hudTitle {
+      position: absolute;
+      left: 96px;
+      top: 86px;
+      right: 96px;
+      pointer-events: none;
+    }
+
+    [data-ratio="9:16"] #hudTitle {
+      left: 72px;
+      right: 180px;
+      top: 220px;
+    }
+
+    .tag-kicker {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+
+    .tag-title {
+      margin-top: 10px;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.08;
+      color: #f8fafc;
+    }
+
+    .safe {
+      transform: scale(.78);
+      transform-origin: 50% 45%;
+    }
+
+    #safeGuide {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 45;
+    }
+
+    #safeGuide::before {
+      content: 'SAFE AREA 9:16 (HINDARI ATAS/BAWAH & STRIP UI KANAN)';
+      position: absolute;
+      left: 6%;
+      right: 16%;
+      top: 9.9%;
+      bottom: 12.1%;
+      border: 3px dashed rgba(255, 212, 0, .85);
+      color: #ffd400;
+      font: 700 20px system-ui;
+      padding: 8px 12px;
+      background: rgba(255, 212, 0, .04);
+    }
+
+    #safeGuide::after {
+      content: 'UI KANAN';
+      position: absolute;
+      right: 1.5%;
+      top: 44%;
+      width: 13%;
+      height: 37%;
+      border: 3px dashed rgba(239, 68, 68, .85);
+      color: #fca5a5;
+      font: 700 18px system-ui;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(239, 68, 68, .08);
+    }
+
+    #dbg {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      display: none;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(14, 16, 22, .92);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: #d7deec;
+      font: 12.5px system-ui;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    #dbg input {
+      width: 300px;
+    }
+
+    #dbg span {
+      font-variant-numeric: tabular-nums;
+    }
+
+    #dbg button {
+      background: #232b3d;
+      color: #eef2fa;
+      border: 1px solid #39455f;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #dbg button:hover {
+      border-color: #5ea0ff;
+    }
+
+    .badge {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #1f283a;
+      font-weight: 600;
+    }
+
+    .badge.ok {
+      background: #153827;
+      color: #6ee7b7;
+    }
+
+    .badge.warn {
+      background: #4c1d24;
+      color: #fca5a5;
+    }
+
+    #dBeat {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      display: none;
+      max-width: min(92vw, 860px);
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(14, 16, 22, .88);
+      border: 1px solid rgba(56, 189, 248, .35);
+      color: #e2e8f0;
+      font: 500 12.5px/1.35 system-ui;
+      z-index: 50;
+      text-align: center;
+    }
+
+    #dBeat strong {
+      color: #38bdf8;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <!-- [CONTOH PLACEHOLDER — GANTI 100% DENGAN JUDUL & DATA USER] -->
+    <div id="hudTitle">
+      <div class="tag-kicker" id="kickerLbl">CANVAS 2D · ALIRAN PROSEDURAL</div>
+      <div class="tag-title" id="titleLbl">Aliran Partikel Deterministik</div>
+    </div>
+    <div id="safeGuide"></div>
+    <div id="dBeat"></div>
+    <div id="dbg">
+      <button id="dPlay" type="button">Jeda</button>
+      <input id="dScrub" type="range" min="0" max="1000" value="0">
+      <span id="dClock">0.00s</span>
+      <span class="badge ok" id="dInfo">canvas-2d</span>
+      <button id="dSafe" type="button">Safe</button>
+      <button id="dAudit" type="button">Audit</button>
+      <span class="badge" id="dRes" style="display:none"></span>
+    </div>
+  </div>
+
+  <script>
+/* [KANVAS — Ubah DEFAULT_RATIO ke '9:16' untuk Reels/Shorts (1080×1920), atau '16:9' (1920×1080)] */
+const DEFAULT_RATIO='16:9';
+const q=new URLSearchParams(location.search);
+const RATIO=(q.get('ratio')||DEFAULT_RATIO)==='9:16'?'9:16':'16:9';
+const W=RATIO==='9:16'?1080:1920,H=RATIO==='9:16'?1920:1080;
+document.documentElement.dataset.ratio=RATIO;
+
+/* ============================================================================
+   [ENGINE — PERTAHANKAN 100%]
+   Seeded PRNG (mulberry32), DPR clamp, pure render(t), reduced motion, & dispose().
+   ============================================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const REDUCED_MOTION=!q.has('clean')&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function createRng(seed=1337){
+  let a=seed>>>0;
+  return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+}
+const cv=$('#cv'),ctx=cv.getContext('2d',{alpha:false});
+const DPR=q.has('clean')?1:Math.min(window.devicePixelRatio||1,2);
+cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+
+function fit(){const st=$('#stage');st.style.width=W+'px';st.style.height=H+'px';const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const smooth=u=>{const x=clamp01(u);return x*x*(3-2*x);};
+const lerp=(a,b,u)=>a+(b-a)*u;
+
+/* ============================================================================
+   [CONTOH PLACEHOLDER — GANTI 100% DENGAN SIMULASI & TOPIK USER]
+   Color Script 70–20–10:
+     - 70% Latar navy dalam (#0b1324 → #122038)
+     - 20% Garis gelombang & cincin sistem (#38bdf8 / #1d4ed8)
+     - 10% Fokus simpul energi & partikel aksen (#f59e0b / #fef08a)
+   ============================================================================ */
+const DUR=12;
+const BEATS=[
+  {t:0,label:'Fase 1 · Aliran Partikel',vo:'Empat ratus partikel dihitung secara deterministik dari seed tetap sehingga posisi di tiap detik selalu identik.'},
+  {t:4.2,label:'Fase 2 · Konvergensi Gelombang',vo:'Saat sinyal menyatu di simpul tengah, energi tersinkronisasi tanpa satu pun alokasi memori baru di dalam loop.'},
+  {t:8.2,label:'Fase 3 · Distribusi Stabil',vo:'Sistem siap direkam mulus pada enam puluh frame per detik maupun di-scrub maju mundur secara presisi.'}
+];
+
+const rng=createRng(2026);
+const COUNT=420;
+const parts=Array.from({length:COUNT},(_,i)=>({
+  u0:rng(),
+  lane:(rng()-.5)*2,
+  amp:40+rng()*150,
+  freq:0.8+rng()*1.6,
+  spd:0.08+rng()*0.14,
+  r:2.2+rng()*4.6,
+  gold:i%9===0
+}));
+
+const CX=W/2,CY=RATIO==='9:16'?H*0.56:H*0.56;
+const motionMul=REDUCED_MOTION?0.3:1;
+
+function drawScene(c,t){
+  // 1. Latar bersih 70%
+  const grad=c.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#0b1324');
+  grad.addColorStop(1,'#12223d');
+  c.fillStyle=grad;
+  c.fillRect(0,0,W,H);
+
+  // 2. Grid perspektif halus
+  c.strokeStyle='rgba(148,163,184,0.08)';
+  c.lineWidth=1.5;
+  c.beginPath();
+  const shift=(t*48*motionMul)%96;
+  for(let x=-shift;x<W;x+=96){c.moveTo(x,0);c.lineTo(x,H);}
+  for(let y=0;y<H;y+=96){c.moveTo(0,y);c.lineTo(W,y);}
+  c.stroke();
+
+  // Faktor fase deterministik (mengumpul di t=4..8s, menyebar kembali di t=8..12s)
+  const focus=smooth((t-3.6)/1.6)*(1-smooth((t-8.4)/1.8));
+
+  // 3. Pita gelombang harmonik (20% struktur pendukung)
+  for(let w=0;w<3;w++){
+    c.beginPath();
+    c.strokeStyle=w===1?'rgba(56,189,248,0.42)':'rgba(59,130,246,0.22)';
+    c.lineWidth=w===1?3.5:2;
+    const amp=lerp(95+w*34,26+w*12,focus)*motionMul;
+    for(let x=0;x<=W;x+=24){
+      const nx=x/W;
+      const y=CY+Math.sin(nx*Math.PI*3.2-t*(1.8+w*.35)*motionMul+w*1.1)*amp;
+      if(x===0)c.moveTo(x,y);else c.lineTo(x,y);
+    }
+    c.stroke();
+  }
+
+  // 4. Simpul cincin pusat (10% aksen kontras)
+  const pulse=1+Math.sin(t*3.2*motionMul)*0.07;
+  const baseR=lerp(92,154,focus)*pulse;
+  c.strokeStyle='rgba(245,158,11,0.35)';
+  c.lineWidth=4;
+  c.beginPath();c.arc(CX,CY,baseR*1.45,0,Math.PI*2);c.stroke();
+  c.fillStyle='rgba(56,189,248,0.14)';
+  c.beginPath();c.arc(CX,CY,baseR,0,Math.PI*2);c.fill();
+  c.fillStyle='#f59e0b';
+  c.beginPath();c.arc(CX,CY,22*pulse,0,Math.PI*2);c.fill();
+
+  // 5. Partikel aliran deterministik (seeded PRNG, nol alokasi di hot loop)
+  for(let i=0;i<COUNT;i++){
+    const p=parts[i];
+    const u=(p.u0+t*p.spd*motionMul)%1;
+    const flowX=u*(W+160)-80;
+    const flowY=CY+p.lane*(H*0.26)+Math.sin(u*Math.PI*4*p.freq+t*1.6*motionMul)*p.amp*0.35;
+    const ang=p.u0*Math.PI*2+t*(0.9+p.spd*4)*motionMul;
+    const orbR=baseR*(0.65+Math.abs(p.lane)*0.95);
+    const orbX=CX+Math.cos(ang)*orbR;
+    const orbY=CY+Math.sin(ang)*orbR*0.62;
+    const x=lerp(flowX,orbX,focus),y=lerp(flowY,orbY,focus);
+    c.fillStyle=p.gold?'#f59e0b':'rgba(125,211,252,0.78)';
+    c.beginPath();
+    c.arc(x,y,p.r*(p.gold?1.25:1),0,Math.PI*2);
+    c.fill();
+  }
+}
+
+/* ============================================================================
+   [RUNTIME & QC HUD — PERTAHANKAN 100%]
+   ============================================================================ */
+let curT=0,playing=false,rafId=0,lastTs=null,disposed=false;
+const onTickCbs=[];
+function renderAt(t){
+  curT=Math.max(0,Math.min(DUR,t));
+  drawScene(ctx,curT);
+  for(const cb of onTickCbs)cb(curT);
+}
+function loop(ts){
+  if(disposed)return;
+  if(playing){
+    if(lastTs!==null){
+      const dt=Math.min(0.05,Math.max(0,(ts-lastTs)/1000));
+      let next=curT+dt;
+      if(next>=DUR)next=next%DUR;
+      renderAt(next);
+    }
+    lastTs=ts;
+  } else {
+    lastTs=null;
+  }
+  rafId=requestAnimationFrame(loop);
+}
+function play(from0=false){if(from0)renderAt(0);playing=true;lastTs=null;}
+function pause(){playing=false;lastTs=null;}
+function start(){play(true);}
+function beatAt(t){let b=BEATS[0];for(const x of BEATS)if(t>=x.t)b=x;return b;}
+
+function effectiveFontPx(el){
+  const raw=parseFloat(getComputedStyle(el).fontSize);
+  if(!Number.isFinite(raw))return 0;
+  let scale=1,n=el;
+  while(n&&n.id!=='stage'){
+    const tr=getComputedStyle(n).transform;
+    if(tr&&tr!=='none'){const m=new DOMMatrix(tr);const s=Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d));if(s>0.01)scale*=s;}
+    n=n.parentElement;
+  }
+  return raw*scale;
+}
+
+function runAudit(){
+  const issues=[],prevT=curT,wasPlaying=playing;
+  pause();
+  if($('#stage').querySelector('section'))issues.push('Terdeteksi elemen <section> di dalam #stage (F-01: larangan pola slide)');
+  const stR=RATIO==='9:16'?$('#stage').getBoundingClientRect():null,seenSafe=new Set(),maxEff=new Map();
+  const txtNodes=[...$('#hudTitle').querySelectorAll('.tag-kicker,.tag-title')];
+  for(let i=0;i<=20;i++){
+    const t=(DUR*i)/20;renderAt(t);
+    txtNodes.forEach(el=>{const sz=effectiveFontPx(el);if(sz>(maxEff.get(el)||0))maxEff.set(el,sz);});
+    if(stR){
+      txtNodes.forEach(el=>{
+        const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+        const topP=(r.top-stR.top)/stR.height,botP=(r.bottom-stR.top)/stR.height,rightP=(r.right-stR.left)/stR.width;
+        const lbl=el.textContent.trim().slice(0,18);
+        if((topP<0.099||botP>0.879||rightP>0.84)&&!seenSafe.has(lbl)){
+          seenSafe.add(lbl);issues.push(`9:16 Safe Area (t=${t.toFixed(2)}s): teks "${lbl}" masuk zona UI (F-09)`);
+        }
+      });
+    }
+  }
+  txtNodes.forEach(el=>{const sz=maxEff.get(el)||0;
+    if(sz<30)issues.push(`Teks "${el.textContent.trim().slice(0,20)}" berukuran efektif ${sz.toFixed(1)}px (< 30px, F-09)`);});
+  renderAt(prevT);if(wasPlaying)play(false);
+  console.group('[Explainer Motion Audit — Canvas 2D Procedural v3.0]');
+  if(!issues.length)console.log(`LOLOS (${RATIO}): 0 dependensi, seeded PRNG deterministik, DPR=${DPR}, nol <section>, teks efektif ≥ 30px.`);
+  else issues.forEach(m=>console.warn(m));
+  console.groupEnd();
+  return issues;
+}
+
+function onKey(e){if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();playing?pause():play(false);}}
+addEventListener('keydown',onKey);
+function dispose(){
+  disposed=true;pause();cancelAnimationFrame(rafId);
+  removeEventListener('resize',fit);removeEventListener('keydown',onKey);
+  ctx.clearRect(0,0,W,H);
+}
+window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,ready:false,seek(t){pause();renderAt(t);},play:start,pause,audit:runAudit,dispose};
+
+if(q.has('debug')){
+  const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide'),beatEl=$('#dBeat');
+  const beatLbl=document.createElement('strong'),beatTxt=document.createTextNode('');
+  beatEl.textContent='';beatEl.append(beatLbl,beatTxt);let lastBeat=null;
+  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';let drag=false;
+  onTickCbs.push(t=>{
+    if(!drag)sc.value=String(t/DUR*1000);
+    ck.textContent=t.toFixed(2)+'s';
+    $('#dPlay').textContent=playing?'Jeda':'Putar';
+    info.textContent=`canvas-2d · ${COUNT}p · ${RATIO}${REDUCED_MOTION?' · reduced':''}`;
+    const b=beatAt(t);if(b&&b!==lastBeat){lastBeat=b;beatLbl.textContent=b.label;beatTxt.nodeValue=b.vo;}
+  });
+  sc.addEventListener('pointerdown',()=>{drag=true;pause();});
+  addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{window.OPENER.seek(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>playing?pause():play(false);
+  $('#dSafe').onclick=()=>{safe.style.display=safe.style.display==='block'?'none':'block';};
+  $('#dAudit').onclick=()=>{const iss=runAudit();res.style.display='inline-block';res.textContent=iss.length?`${iss.length} Peringatan`:'QC Lolos';res.className='badge '+(iss.length?'warn':'ok');};
+}
+
+renderAt(0);window.OPENER.ready=true;
+rafId=requestAnimationFrame(loop);
+if(!q.has('clean'))start();
+  </script>
+</body>
+
+</html>

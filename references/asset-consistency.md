@@ -1,8 +1,8 @@
 # Asset & Character Consistency — Character Bible & Style Lock Prompt Presets
 
-Dokumen ini memastikan seluruh karakter, subjek, dan cutout ilustrasi dalam satu video terlihat berasal dari **satu dunia visual yang konsisten** — baik saat digambar murni SVG vektor inline maupun saat menggunakan aset gambar generate.
+Dokumen ini memastikan seluruh karakter dan subjek dalam satu video terlihat berasal dari **satu dunia visual yang konsisten** — baik saat digambar murni SVG vektor inline maupun saat menggunakan aset gambar generate.
 
-> **Default Tanpa Tool Gambar & Aturan Single-File (`file://`):** Jika lingkungan agen tidak memiliki tool image-generation atau user menginginkan nol dependensi eksternal, bangun **100% memakai SVG vektor inline** (sebagaimana dicontohkan di ketiga starter resmi `assets/starter-*.html`). Jika memakai gambar raster (`HEADS` / cutout PNG), sematkan langsung sebagai **Base64 Data URI** (`data:image/png;base64,...`) agar deliverable tetap berupa **satu berkas `index.html` mandiri** yang berjalan via `file://`.
+> **Default Tanpa Tool Gambar & Aturan Single-File (`file://`):** Jika lingkungan agen tidak memiliki tool image-generation atau user menginginkan nol dependensi eksternal, bangun **100% memakai SVG vektor inline** (sebagaimana dicontohkan di kedua starter resmi `assets/starter-*.html`). Jika memakai gambar raster (`HEADS`), sematkan langsung sebagai **Base64 Data URI** (`data:image/png;base64,...`) agar deliverable tetap berupa **satu berkas `index.html` mandiri** yang berjalan via `file://`.
 
 ---
 
@@ -13,7 +13,7 @@ Saat proyek menggunakan **≥ 1 karakter**, kunci spesifikasi identitas setiap t
 | Field | Fungsi | Contoh |
 |---|---|---|
 | `who` | ID unik tokoh (dipakai juga untuk offset kedip unik) | `raka`, `sari` |
-| `scale` | Skala rig berbasis jangkar `1 H` (`baseScale` panggung `0.58–0.64`, default `0.60` ≈ `345 px` dewasa; remaja `0.90 × baseScale ≈ 0.54`; anak `0.68 × baseScale ≈ 0.41`) | `0.60` *(1.00 H)* |
+| `scale` | Skala rig berbasis jangkar tunggal `1 H = 342 px` (`baseScale: 0.60`, rig unscaled `~570 px`; remaja `0.90 × baseScale ≈ 0.54`; anak `0.68 × baseScale ≈ 0.41`) | `0.60` *(1.00 H)* |
 | `facing` | Arah hadap default (`1` kanan, `-1` kiri) sesuai *180° rule* | `1` |
 | `palette` | Warna kulit, rambut, baju/jaket (`outfit`: `jacket`/`shirt`/`tee`), celana, sepatu | `outfit: 'jacket', shirt: #237C80, pants: #1E3A5F` |
 | `hairStyle` | Arketipe rambut berlapis (`short`, `bob`, `bun`, `curly`, `hijab`, `cap` — lihat `VIS-STAGE-CHAR`) | `short` / `hijab` |
@@ -26,7 +26,9 @@ Saat proyek menggunakan **≥ 1 karakter**, kunci spesifikasi identitas setiap t
 - **Perubahan yang diperbolehkan antar-adegan:** pose turnaround (`3/4`, `front`, `side`, `back`), arah hadap (`facing`), ekspresi (`netral`, `senang`, `kaget`, `berpikir`, `khawatir`, `yakin`), 9 gestur tangan (`relaxed`, `open`, `point`, `grip`, `carry`, `pinch`, `fist`, `thumbs`, `present`), prop di `RhandSlot`/`LhandSlot`, dan kostum kontekstual terbatas (mis. memakai jas lab atau helm keselamatan).
 - **Perubahan yang dilarang tanpa izin user:** mengubah proporsi `1 H` relatif antar-tokoh, warna kulit, bentuk/warna rambut, ciri siluet identitas utama, atau mengganti palet identitas secara acak antar-panggung.
 
-### Style Lock Prompt — Kepala Karakter Cartoon Stage
+### Style Lock Prompt — Kepala Karakter Cartoon Stage *(Opsional · Anti-Campur)*
+> **Aturan Anti-Campur Gaya Kepala (`Ref-05`):** Dalam satu video, pilih **satu** sistem saja — **100% kepala vektor `character()`** (mata ber-kilau + sklera kaget + hidung + 2-tone) **ATAU** **100% kepala raster `HEADS`** (minimalis titik mata polos). **Dilarang mencampur** karakter ber-`HEADS` dengan karakter berkepala vektor pada panggung yang sama.
+
 Jika menggunakan kepala raster (`HEADS`), generate seluruh tokoh memakai **Style Lock Prefix identik** ini (ganti hanya blok `[IDENTITY]`):
 
 ```text
@@ -55,33 +57,7 @@ Untuk jalur paling ringan dan deterministik, gunakan kepala vektor bawaan `chara
 
 ---
 
-## 2. Cartoon Collage — Style Lock Prompt Presets (Batch Cutout)
-
-Kesalahan paling sering di Cartoon Collage adalah men-generate 8 cutout dengan prompt berbeda sehingga sebagian terlihat seperti kartun tebal, sebagian seperti 3D, dan sebagian seperti sketsa tipis.
-
-**Aturan Batch Generation:**
-1. Tulis **satu Master Style Prefix** di `templates/production-brief.md` dan tempel persis sama pada setiap aset dalam proyek tersebut.
-2. Selalu minta **latar putih polos + margin aman 15%** agar proses *remove background* bersih dan tidak memotong tepi ilustrasi.
-3. Setelah latar dihapus, pangkas margin transparan (*trim alpha bbox*) agar lebar/tinggi CSS mencerminkan ukuran visual sebenarnya.
-4. Batasi palet aset agar selaras dengan kertas krem (`--paper: #F5EBD6`) dan maksimal 3–4 warna aksen proyek.
-
-### Template Prompt — Cutout Ilustrasi Flat (Cartoon Collage)
-```text
-[STYLE LOCK]
-Single isolated editorial flat cartoon illustration of [SUBJECT], warm mid-century educational book aesthetic, clean bold dark-brown outlines (#221E1B, uniform medium stroke weight), slightly textured matte flat color fills, soft warm lighting from top-left, harmonious limited palette anchored in [PRIMARY HEX], [SECONDARY HEX], and cream accents. Centered with 15% clean white margin around the entire object.
-
-[SUBJECT]
-<objek/aksi spesifik, sudut pandang jelas, tanpa elemen latar belakang tambahan>
-
-[NEGATIVE CONSTRAINTS]
-Plain pure solid white background (#FFFFFF), NO cast shadow on floor, NO background scenery, NO text, NO labels, NO watermark, NO frame/border, NO 3D glossy render, NO photorealism.
-```
-
-**Catatan Bayangan:** Minta `NO cast shadow on floor` saat generate karena starter `starter-cartoon-collage.html` sudah memberi bayangan kertas konsisten lewat `.cut-body { filter: drop-shadow(...) }`.
-
----
-
-## 3. Continuous Action — Subject Visual Anchor
+## 2. Continuous Action — Subject Visual Anchor
 
 Karena Continuous Action idealnya 100% SVG vektor prosedural, konsistensi dijaga melalui **Token Subjek Terpusat**:
 
@@ -94,10 +70,29 @@ Karena Continuous Action idealnya 100% SVG vektor prosedural, konsistensi dijaga
 
 ---
 
-## 4. Environment, Props, & Object State Continuity
+## 3. Environment, Props, & Object State Continuity
 
 Untuk mencegah prop atau elemen lingkungan berubah warna, skala, atau kondisi secara tidak sengaja antar-panggung/view:
-- **Prop Berulang & Interaksi (`handSlot` / Dunia):** Catat ID, skala relatif terhadap `1 H`, palet, orientasi, dan daftar *state* (mis. `sakelar: off → on`, `pintu: tertutup → terbuka`, `dinding: utuh → terangkat`, `gelas: penuh → kosong`) di tabel **§4D** `templates/production-brief.md` bila prop muncul pada ≥ 2 adegan atau berubah kondisi.
+- **Prop Berulang & Interaksi (`handSlot` / Dunia):** Catat ID, skala relatif terhadap `1 H`, palet, orientasi, dan daftar *state* (mis. `sakelar: off → on`, `pintu: tertutup → terbuka`, `dinding: utuh → terangkat`, `gelas: penuh → kosong`) di tabel **§4C** `templates/production-brief.md` bila prop muncul pada ≥ 2 adegan atau berubah kondisi.
 - **Kontinuitas Lokasi:** Jika dua panggung menggambarkan lokasi yang sama dari jarak/sudut berbeda (mis. WS → CU), kunci warna dinding/lantai, *Light Direction Anchor*, arah pantulan kaca diagonal, serta posisi relatif furnitur utama agar penonton tidak merasa berpindah ruangan.
-- **Aturan Pembuatan Prop Tanpa Referensi Eksplisit (`[INFERRED]`):** Prop generik (pohon, meja, kursi, rambu, tiang, kendaraan umum) boleh dibangun langsung tanpa meminta gambar user, selama mematuhi: (1) tangga skala `1 H` (`explainer-core.md` §4B), (2) *Color Script 70–20–10*, (3) *2-tone split shading* searah cahaya, dan (4) tanpa mengubah desainnya di adegan berikutnya tanpa alasan naratif.
+- **Aturan Pembuatan Prop Tanpa Referensi Eksplisit (`[INFERRED]`):** Prop generik (pohon, meja, kursi, rambu, tiang, kendaraan umum) boleh dibangun langsung tanpa meminta gambar user, selama mematuhi: (1) tangga skala tunggal `1 H = 342 px` (`explainer-core.md` §3B), (2) *Color Script 70–20–10*, (3) *2-tone split shading* searah cahaya + perspektif pseudo-2.5D, dan (4) tanpa mengubah desainnya di adegan berikutnya tanpa alasan naratif.
+
+---
+
+## 4. Object Identity Lock, Pseudo-2.5D Vektor, Mekanika Fisika, & Konsistensi LOD
+
+### A. Pendekatan Pseudo-2.5D Berbasis Vektor 2D (Untuk Referensi / Aset 3D)
+Untuk setiap referensi objek/aset 3D (kipas, furnitur, pohon, bangunan, mesin, properti), **gunakan pendekatan pseudo-2.5D berbasis vektor 2D — bukan pemodelan 3D nyata maupun render 3D realistis**:
+- Efek kedalaman adalah **perspektif visual optis** yang meniru cara mata melihat ketebalan, sudut, dan volume objek: bidang depan + bidang samping/atas teredup (`sh(hex, 0.84–0.88)`), ketebalan bingkai/casing, penyempitan perspektif (*foreshortening*), dan bayangan jatuh searah *Light Direction Anchor*.
+- **Pisahkan Identitas Inti vs Gaya Tema:** Pertahankan 100% siluet primer, susunan bagian fungsional, proporsi antarbagian, dan sumbu gerak fisik dari referensi; hanya adaptasikan warna, tingkat simplifikasi bentuk, *2-tone shading*, dan *micro-geometry* ke tema proyek.
+
+### B. Anatomi & Mekanika Wajib Objek Non-Karakter
+1. **Kipas Angin / Turbin / Objek Rotasi:** Wajib memiliki **hub pusat**, minimal **3–5 bilah berkurva/meruncing** (*tapered blades* — **dilarang** 2 garis `+` atau 4 `<rect>` silang polos), dan rangka/kisi pelindung bila berupa kipas ruang/standing fan. Putaran wajib berpusat tepat pada *hub* via `spin(j, at, period, {dir})` dengan aliran udara/partikel **searah sumbu hembusan kipas**.
+2. **Pepohonan & Dedaunan:** Wajib memiliki pangkal batang menapak tanah + bayangan jatuh searah cahaya, batang menirus 2-tone, cabang penyangga, dan tajuk asimetris berlapis (**dilarang** 3 lingkaran primitif polos). Gerak angin wajib hierarkis dan searah vektor angin: batang bawah nyaris kaku (`≤ 0,8°`), cabang/tajuk utama melentur sedang, lapis daun terluar berayun lebih lebar dengan jeda fase (*phase lag*).
+3. **Furnitur & Bangunan Pseudo-2.5D:** Beri ketebalan nyata pada daun meja, kaki, kusen, dan lisplang + sisi samping teredup `sh(hex, 0.85)`. Pisahkan jelas **tinggi dudukan kursi (`0,27 H ≈ 92 px`)**, **tinggi total kursi dengan sandaran (`0,50 H ≈ 171 px`)**, dan **tinggi meja (`0,44 H ≈ 150 px`)**.
+4. **Objek Mekanik Berengsel / Gir:** Pintu/penutup berputar dari tepi engsel (*pivot edge*) dengan penyempitan lebar perspektif; dua gir yang bertaut wajib memakai `dir` berlawanan (`1` vs `-1`) dengan kecepatan sebanding rasio gigi.
+
+### C. Wind Direction Anchor & Konsistensi *Level of Detail* (LOD)
+- **Wind Direction Anchor:** Tetapkan satu arah angin konsisten per panggung (mis. `kiri → kanan`). Gerak awan, bias ayunan pohon dan daun FG kiri–kanan (`sway` dengan `from`/`to` searah angin), serta hanyut asap/uap (`drift` dengan `x` searah angin) wajib saling selaras — kecuali ada sumber aliran udara lokal seperti hembusan kipas.
+- **Keseimbangan LOD:** Objek pada bidang kedalaman yang sama (*Hero*, *Midground*, *Background*) wajib memiliki kepadatan detail setara (jangan memadukan prop super-detail di sebelah objek utama yang terlalu primitif).
 
