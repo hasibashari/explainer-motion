@@ -1,58 +1,38 @@
-# Explainer Core — Aturan Bersama, Decision Tree, Pacing VO, & Interoperabilitas
+# Explainer Core — Aturan Bersama, Pacing VO, Skala `1 H`, 9:16, & Interoperabilitas
 
-Dokumen ini berisi seluruh aturan lintas gaya yang berlaku untuk ketiga gaya explainer **Bang Motion**: **Cartoon Stage**, **Continuous Action**, dan **Cartoon Collage**. Setelah gaya dipilih lewat *Decision Tree* di bawah, muat **hanya satu** dokumen referensi gaya spesifik yang sesuai.
+Dokumen ini dimuat pada **Fase 1 (Pra-Produksi)** dan berisi seluruh aturan lintas gaya untuk **Cartoon Stage**, **Continuous Action**, dan **Cartoon Collage**. *(Decision Tree pemilihan gaya, Langkah Nol, dan aturan Hard Stop Gate / Mode Revisi berada langsung di `SKILL.md`.)*
 
 ---
 
-## 1. Decision Tree Pemilihan Gaya
-
-Gunakan matriks sinyal topik ini sebelum merekomendasikan gaya pada Langkah Nol:
-
-| Sinyal Utama Topik | Gaya Terbaik | Alasan Struktural |
-|---|---|---|
-| Ada **tokoh/manusia**, cerita sebab-akibat, edukasi anak/umum, atau ingin **tanpa caption** (visual 100% bercerita) | **Cartoon Stage** (`references/cartoon-stage.md`) | Satu panggung hidup per adegan + rig tokoh bersendi (`J()`) + ≥10 benda bergerak membuat narasi terasa seperti film kartun edukasi. |
-| Menjelaskan **kecepatan, rute, jarak, transportasi, olahraga, atau alur proses kontinu** di mana satu objek terus melaju | **Continuous Action** (`references/continuous-action.md`) | Dunia parallax `D(t)` tidak pernah berhenti; fakta tampil di dalam dunia + pergantian sudut pandang/instrumen (kabin, peta, profil, interior). |
-| Menjelaskan **konsep sains, perbandingan ide, sejarah ringkas, atau topik populer** yang butuh banyak potongan visual, catatan tangan, & penekanan kata | **Cartoon Collage** (`references/cartoon-collage.md`) | Dunia kertas krem dengan cutout ilustrasi, akresi 3–5 elemen per adegan, pill warna, dan koreografi kamera `into → settle → look → home`. |
-
-**Menangani topik ambigu (hibrida):**
-- Contoh: *"Bagaimana cara kerja mobil listrik?"*
-  - Fokus pada **dampak ke pengguna / proses di rumah & SPKLU** → pilih **Cartoon Stage**.
-  - Fokus pada **jarak tempuh, kecepatan pengisian, rute perjalanan** → pilih **Continuous Action**.
-  - Fokus pada **komponen baterai, sejarah, dan perbandingan angka** → pilih **Cartoon Collage**.
-- Pilih **satu gaya utama** sebagai rumah estetika agar video konsisten dari detik 0 sampai akhir.
-
-### Diagram Alur Kerja Ujung-ke-Ujung (2 Fase + Hard Stop Gate)
+## 1. Alur Kerja Ujung-ke-Ujung (Proyek Baru vs Mode Revisi)
 
 ```text
-═══════════════════ FASE 1: PRA-PRODUKSI & NASKAH (GILIRAN 1) ═══════════════════
-[Langkah 0: Kunci 3 Keputusan]
-  (Gaya + Rasio + Durasi — lewati yang sudah disebut user)
+═══════════════════ FASE 1: PRA-PRODUKSI & NASKAH (PROYEK BARU) ═══════════════════
+[Langkah 0: Kunci 3 Keputusan di SKILL.md]
+  (Gaya + Rasio + Durasi bebas — lewati yang sudah disebut user)
                │
                ▼
-[Langkah 1: Query references/reference-index.md]
-  Muat maks. 4 berkas relevan (1 gaya + 1–2 SVG + 1 studi kasus)
-               │
-               ▼
-[Langkah 2 & 3: Susun Paket Pra-Produksi di Workspace User]
+[Langkah 1–3: Susun Paket Pra-Produksi di Workspace User]
   • production-brief.md (Style Brief · Pacing VO · Beat Sheet · Character/Asset Bible)
-  • vo-script.md        (Draf naskah narasi VO lengkap, 1 paragraf = 1 babak)
+    *(Video ≤ 30 dtk boleh memakai format Brief Ringkas)*
+  • vo-script.md        (Draf naskah narasi VO lengkap, 1 paragraf = 1 adegan/babak)
                │
                ▼
 ╔═══════════════════════════════════════════════════════════════════════════════╗
-║  [HARD STOP GATE — WAJIB BERHENTI & AKHIRI GILIRAN DI SINI]                   ║
+║  [HARD STOP GATE — WAJIB BERHENTI & AKHIRI GILIRAN UNTUK PROYEK BARU]         ║
 ║  Sajikan Brief, Beat Sheet, Character Bible, & Naskah VO untuk di-ACC user.   ║
-║  DILARANG menyalin starter atau menulis index.html sebelum user menyetujui    ║
-║  (kecuali user secara eksplisit meminta bypass tahap brief/persetujuan).      ║
+║  DILARANG menulis index.html sebelum user menyetujui (kecuali bypass eksplisit║
+║  atau MODE REVISI pada index.html yang sudah ada).                            ║
 ╚═══════════════════════════════════════════════════════════════════════════════╝
-               │  (User membalas: "oke / lanjut / setuju")
+               │  (User ACC — atau masuk langsung bila Mode Revisi)
                ▼
 ════════════════════ FASE 2: PRODUKSI & QC (GILIRAN 2+) ════════════════════════
-[Langkah 4: Salin Starter assets/starter-*.html & Bangun index.html]
-  Ekstrak prinsip (ANTI-COPY), terapkan sesuai Brief & Beat Sheet yang di-ACC
+[Langkah 4: Salin Starter assets/starter-*.html (atau sunting index.html lama)]
+  Terapkan prinsip (ANTI-COPY), sesuaikan Brief & Beat Sheet
                │
                ▼
-[Langkah 5: Audit Dua Lapis — templates/qc-audit-scorecard.md]
-  Lapis 1: ?debug=1 Audit & Scrub  |  Lapis 2: Cek F-01..F-07 (examples/good-vs-bad.md)
+[Langkah 5: Audit Dua Lapis — references/anti-ppt.md + templates/qc-audit-scorecard.md]
+  Lapis 1: ?debug=1 Audit & Scrub  |  Lapis 2: Cek F-01..F-12 (examples/good-vs-bad.md)
                │
         ┌──────┴──────┐
      [GAGAL]       [LOLOS]
@@ -68,41 +48,30 @@ Gunakan matriks sinyal topik ini sebelum merekomendasikan gaya pada Langkah Nol:
 
 ---
 
-## 2. Langkah Nol: Kunci 3 Keputusan dalam Satu Pertanyaan
+## 2. Rumus Pacing VO, Durasi Bebas, & *Complexity Budget* (Tabel Tunggal)
 
-Jika user hanya memberi topik singkat (mis. *"buatkan explainer tentang X"*), ajukan **SATU pertanyaan ringkas** berisi 3 keputusan ini (lewati bagian yang sudah disebutkan user):
+Durasi video **bersifat bebas** sesuai kebutuhan proyek (tidak terbatas pada 30/60/90 detik). Gunakan patokan kecepatan tutur alami Bahasa Indonesia **2,2–2,5 kata/detik** (±135–150 kata/menit) ditambah **jeda antar adegan/babak `0,8–1,2 detik`**:
 
-1. **Gaya** *(selalu sertakan 1 rekomendasi + alasan singkat berdasarkan Decision Tree)*:
-   - **Cartoon Stage** — flat cerah, satu panggung vektor hidup per adegan, tokoh bersendi, tanpa caption
-   - **Continuous Action** — dunia vektor mengalir, satu subjek terus melaju, angka di dalam dunia, ganti sudut & peta
-   - **Cartoon Collage** — kertas krem bertekstur, cutout ilustrasi flat, pill warna, tulisan tangan, koreografi kamera
-2. **Rasio**: `16:9` *(default — layar/YouTube)* · `9:16` *(Reels/TikTok/Shorts)*
-3. **Durasi**: `30 dtk` · `60 dtk` *(default)* · `90 dtk`
+```text
+Total Kata VO Ideal ≈ (Durasi_dtk − (Jumlah_Adegan − 1) × 1,0) × 2,35   (rentang 2,2–2,5 kata/dtk)
+```
 
-**Jika ketiga keputusan sudah lengkap di prompt pertama:** Lewati pertanyaan Langkah Nol, lalu langsung masuk ke **Fase 1 (Langkah 2–3)** untuk menyusun `production-brief.md` (Style Brief, Beat Sheet, Character/Asset Manifest) dan `vo-script.md`, kemudian **WAJIB BERHENTI (Hard Stop Gate)** untuk meminta persetujuan user sebelum membangun `index.html`.
-
-**Yang tidak perlu ditanyakan:** audio/suara (default: output berfokus murni pada visual HTML tanpa audio tertanam; naskah VO disusun sejak Fase 1 di `vo-script.md` agar siap direview lalu disinkronkan secara manual di video editor), caption (default: tanpa subtitle di bawah layar), dan player (default: tanpa kontrol player, autoplay + loop, `?clean=1` untuk menahan frame 0, scrub hanya lewat `?debug=1`).
-
----
-
-## 3. Rumus Pacing VO & Pagar Durasi
-
-Jangan mengarang panjang naskah secara acak. Gunakan patokan kecepatan tutur alami Bahasa Indonesia (**2,2–2,5 kata/detik**, atau ±135–150 kata/menit) ditambah **jeda antar paragraf 0,8–1,2 detik**:
-
-| Target Durasi | Total Kata VO Ideal | Jumlah Adegan / Panggung Lazim | Catatan Ritme |
+| Contoh Durasi | Total Kata VO Ideal | Jumlah Adegan / Babak Lazim | Catatan Ritme & Complexity Budget |
 |---|---|---|---|
-| **30 detik** | 55 – 65 kata | 3 – 4 adegan | 1 hook kuat + 2 poin inti + 1 penutup |
-| **60 detik** | 115 – 135 kata | 5 – 7 adegan | Beri ruang 1–2 beat visual tanpa pergantian adegan |
-| **90 detik** | 175 – 200 kata | 7 – 10 adegan | Pecah menjadi 3 babak (Hook → Mekanisme → Dampak/Penutup) |
+| **30 detik** | 55 – 65 kata | 3 – 4 adegan | 1 hook kuat + 1–2 poin inti + 1 penutup *(boleh Brief Ringkas)* |
+| **50 – 60 detik** | 100 – 135 kata | 5 – 6 adegan | Beri 1–2 beat visual di dalam panggung/area yang sama |
+| **90 detik** | 175 – 200 kata | 6 – 8 adegan | Susun dalam 3 gerak besar (Hook → Mekanisme → Dampak/Penutup) |
+| **> 90 detik** *(mis. 120–240 dtk)* | Ikuti rumus di atas *(mis. 240 dtk ≈ 520–560 kata)* | ~1 adegan tiap 12–20 dtk *(mis. 240 dtk ≈ 10–14 adegan)* | **Saran (bukan larangan):** pertimbangkan memecah per bab ~60–90 dtk *atau* wajib terapkan helper modular agar babak akhir tidak mengalami degradasi detail |
 
-**Aturan Pagar Durasi:**
-- Jumlah adegan ditentukan oleh **perubahan konteks/lokasi/sudut pandang**, bukan membagi durasi rata per 6 detik. Satu panggung atau satu area kolase boleh menampung 2–3 kalimat VO selama aksi visualnya terus berkembang.
-- Jika materi terlalu padat untuk durasi target, **ringkas materinya**, jangan mempercepat tempo bicara atau memperpanjang durasi tanpa izin.
-- Permintaan sangat panjang (mis. 5–10 menit) wajib dikonfirmasi lalu dipecah per bab ≤ 90 detik dalam berkas terpisah.
+**Aturan Pacing & Anti-Degradasi:**
+- **Pergantian adegan ditentukan oleh perubahan konteks/lokasi/sudut pandang**, bukan membagi durasi rata per beberapa detik. Satu panggung atau area kolase boleh menampung 2–3 kalimat VO selama aksi visualnya terus berkembang.
+- Jika materi terlalu padat untuk durasi target, **ringkas materinya**, jangan mempercepat tempo bicara.
+- **Reuse Helper Modular (terutama video `≥ 60 detik`):** Bangun helper lingkungan/prop/tokoh reusable (`drawRoom()`, `drawDesk()`, `character()`) di atas timeline lalu panggil ulang lintas panggung dengan variasi sudut kamera (`WS ↔ MCU ↔ CU`) dan pencahayaan — menghemat ±40% baris kode sambil tetap menjaga kepadatan aksi di babak akhir.
+- **Isi Array `BEATS` untuk Verifikasi VO:** Selalu isi `const BEATS = [{ t, label, vo }, ...]` agar di mode `?debug=1` kecocokan `vo-script.md` dengan visual terverifikasi di tiap detik *(100% tersembunyi di mode normal & `?clean=1`)*.
 
 ---
 
-## 4. Bahasa Kamera, Ukuran Shot, Camera Angle, Skala `1 H`, & Perspektif
+## 3. Bahasa Kamera, Ukuran Shot, Camera Angle, Skala `1 H`, & Perspektif
 
 > **Referensi Visual Beranotasi:** Lihat **`references/visuals/shared-camera-composition.svg`** (framing & 9:16) dan **`references/visuals/shared-scale-perspective.svg`** (tangga skala `1 H`, 4 *camera angles*, garis cakrawala, & kedalaman perspektif).
 
@@ -116,10 +85,12 @@ Gunakan notasi ukuran shot standar saat menyusun `templates/production-brief.md`
 | **MCU** | Medium Close-Up | Fokus ke reaksi tokoh atau pasangan 2 elemen utama |
 | **CU** | Close-Up | Detail objek penting, jarum speedometer, ekspresi wajah, atau aset pertama saat adegan dibuka |
 
-### B. Sistem Skala Semi-Realistis Berbasis `1 H` (Manusia Dewasa = 1,7 m)
-Jangan menebak tinggi objek secara acak. Kunci seluruh proporsi objek di satu adegan terhadap satuan **1 H (tinggi dewasa ≈ 1,7 m)** agar pintu tidak lebih pendek dari kepala tokoh dan mobil tidak tampak seperti mainan:
+*Urutan kanonik kamera Cartoon Collage:* **`CU (Area 1) / into → settle (Area 2+) → look → home → (+0,1s) say → unsay → into`**.
 
-| Objek | Rasio Tinggi (`H`) | Rasio Panjang / Lebar | Acuan Piksel (`1 H ≈ 330–345 px`, Stage `baseScale: 0.60`, rig unscaled `~576 px`, kaki di `y = 0`) |
+### B. Sistem Skala Semi-Realistis Berbasis `1 H` (Manusia Dewasa = 1,7 m)
+Jangan menebak tinggi objek secara acak. Kunci seluruh proporsi objek di satu adegan terhadap satuan **1 H (tinggi dewasa ≈ 1,7 m)** agar pintu tidak lebih pendek dari kepala tokoh dan mobil tidak tampak seperti mainan (`F-12`):
+
+| Objek | Rasio Tinggi (`H`) | Rasio Panjang / Lebar | Acuan Piksel (`1 H ≈ 330–345 px`, Stage `baseScale: 0.60`, rig unscaled `~570 px`, kaki di `y = 0`) |
 |---|---|---|---|
 | **Anak-anak** | `0,68 H` | — | `~225–235 px` *(Stage `scale ≈ 0.41`)* |
 | **Manusia Dewasa (Jangkar)** | **`1,00 H`** | bahu `~0,28 H` | **`~330–345 px`** *(Stage `scale: 0.60`; saat zoom 1,15–1,68× tetap 36–56% layar)* |
@@ -148,52 +119,52 @@ Jangan menebak tinggi objek secara acak. Kunci seluruh proporsi objek di satu ad
 - **180-Degree Rule (Arah Layar):** Bila subjek bergerak atau melaju dari kiri ke kanan di adegan 1, pertahankan arah kiri → kanan pada adegan berikutnya kecuali ada pemicu visual jelas (berbalik arah).
 - **Lead Room / Looking Room:** Beri ruang kosong lebih lebar di depan arah hadap atau arah gerak tokoh/kendaraan — jangan menempelkan hidung subjek ke tepi frame.
 - **Kedalaman Atmosfer & 2,5D:** Makin jauh ke belakang (BG), turunkan saturasi & tarik warnanya ke warna langit; tampilkan sisi samping teredup (`sh(hex, 0.85)`) dan jalan/lantai berperspektif trapesium menuju cakrawala.
-- **Perubahan Ukuran Shot vs Napas Kamera:** Saat babak tanpa aksi objek besar, lakukan perubahan ukuran shot/sudut nyata (`WS ↔ MCU ↔ CU` atau `Eye ↔ Low`) mengikuti ketukan narasi — osilasi napas beberapa persen saja tidak cukup menghilangkan rasa statis.
+- **Perubahan Ukuran Shot vs Napas Kamera:** Saat babak tanpa aksi objek besar, lakukan perubahan ukuran shot/sudut nyata (`WS ↔ MCU ↔ CU` atau `Eye ↔ Low`) mengikuti ketukan narasi — osilasi napas beberapa persen saja tidak cukup (`F-05`).
 
 ### D. *Color Script* (70–20–10), *Vector Lighting*, & *Asset Craft* Lintas-Gaya
-Prinsip art direction ini **adaptif lintas variasi estetika** (berlaku baik untuk *ultra-flat*, *cel-shaded editorial*, maupun *2,5D stylized cartoon*) tanpa mengikat hasil akhir pada satu palet atau satu gaya ilustrasi tertentu:
-- **Color Script 70–20–10 (*Background Hue Restraint*):** Kunci **~70%** luas environment pada satu keluarga warna analogus/monokrom lembut ber-kontras rendah, **~20%** pada struktur pendukung/arsitektur, dan cadangkan **~10%** warna kontras atau suhu berlawanan (*warm vs cool*) khusus untuk **subjek utama dan titik aksi**. Jangan menyebar banyak warna cerah ber-saturasi tinggi ke seluruh latar sekaligus.
-- **Light Direction Anchor & *Vector Lighting*:** Tetapkan **satu arah sumber cahaya konsisten** per adegan (mis. kiri-atas → kanan-bawah). Pastikan sisi gelap 2,5D (`sh(hex, 0.84–0.88)`), bayangan jatuh (*cast shadow*), *rim highlight* tipis, serta *volumetric light beam* (poligon cahaya diagonal semi-transparan dari jendela/lampu) semuanya mengikuti arah cahaya yang sama.
-- ***2-Tone Split Shading* & *Micro-Geometry*:** Hindari aset vektor 1-warna datar yang terasa seperti bentuk primitif mentah. Berikan minimal **2 nilai warna** (sisi terang vs sisi bayangan) pada daun, batu, furnitur, wajah/leher, dan kendaraan, lalu tambahkan **3–6 aksen *micro-geometry* bersih** (pantulan kaca diagonal seragam, garis mortar/paving parsial, lipatan/kerah baju) tanpa outline hitam tebal dan tanpa tekstur *grain* raster (kecuali kertas kolase).
-- ***Silhouette-First* & *Action-over-Chart*:** Setiap pose kunci tokoh harus langsung terbaca maksudnya (*menunjuk, kaget, berpikir, bekerja, merayakan*) hanya dari siluet tubuhnya dalam ≤ 0,5 detik. Saat menjelaskan data/sebab-akibat, wujudkan lewat **aksi fisik & mekanisme lingkungan**, bukan menempatkan tokoh berdiri di samping papan grafik statis.
+Prinsip art direction ini adaptif lintas variasi estetika (*ultra-flat*, *cel-shaded editorial*, maupun *2,5D stylized cartoon*):
+- **Color Script 70–20–10 (*Background Hue Restraint*):** Kunci **~70%** luas environment pada satu keluarga warna analogus/monokrom lembut ber-kontras rendah, **~20%** pada struktur pendukung/arsitektur, dan cadangkan **~10%** warna kontras atau suhu berlawanan (*warm vs cool*) khusus untuk **subjek utama dan titik aksi**.
+- **Light Direction Anchor & *Vector Lighting*:** Tetapkan **satu arah sumber cahaya konsisten** per adegan (mis. kiri-atas → kanan-bawah) untuk sisi gelap 2,5D (`sh(hex, 0.84–0.88)`), bayangan jatuh, *rim highlight*, dan *volumetric light beam*.
+- ***2-Tone Split Shading* & *Micro-Geometry*:** Berikan minimal **2 nilai warna** pada daun, batu, furnitur, wajah/leher, dan kendaraan, plus **3–6 aksen *micro-geometry* bersih** (pantulan kaca diagonal seragam, garis mortar/paving parsial, lipatan/kerah baju) tanpa outline hitam tebal dan tanpa tekstur grain raster (kecuali kertas kolase).
+- ***Silhouette-First* & *Action-over-Chart*:** Pose kunci tokoh harus terbaca dari siluetnya dalam ≤ 0,5 detik. Wujudkan penjelasan data/sebab-akibat lewat **aksi fisik & mekanisme lingkungan**, bukan tokoh berdiri di samping papan grafik statis.
 
 ---
 
-## 5. Keterbacaan di Ponsel & Format 9:16
+## 4. Keterbacaan di Ponsel & Format `9:16`
 
-Ukuran huruf **minimum** pada panggung referensi sisi pendek `1080 px` (`1920×1080` maupun `1080×1920`, sebelum *safe-scale*):
+Ukuran huruf **EFEKTIF minimum** pada kanvas referensi sisi pendek `1080 px` (`1920×1080` maupun `1080×1920`) — **sudah memperhitungkan CSS `transform: scale(...)` / SVG `scale(...)` leluhur termasuk `.safe` (`scale(.78)`)**:
 
-| Jenis Teks | Minimum |
-|---|---|
-| Judul / angka utama | ≥ 100 px |
-| Anotasi tulisan tangan | ≥ 48 px |
-| Body copy / keterangan | ≥ 44 px |
-| Label nama / tahun / plat diegetik | ≥ 34 px |
-| Kredit / sumber | ≥ 30 px *(opacity ≥ 0,6)* |
+| Jenis Teks | Minimum Efektif (16:9 / Tanpa `.safe`) | Minimum Pra-Scale di Dalam `.safe { scale(.78) }` |
+|---|---|---|
+| Judul / angka utama | ≥ 100 px | ≥ 128 px |
+| Anotasi tulisan tangan | ≥ 48 px | ≥ 62 px |
+| Body copy / keterangan | ≥ 44 px | ≥ 56 px |
+| Label nama / tahun / plat diegetik Stage | ≥ 34 px | **≥ 44 px** *(44 × 0,78 = 34,3 px)* |
+| Kredit / sumber / minimum keras | **≥ 30 px** *(opacity ≥ 0,6)* | **≥ 39 px** *(39 × 0,78 = 30,4 px)* |
 
-**Aturan keras:** Tidak ada satu pun teks di bawah `30 px`. Bila kalimat tidak muat, pecah atau ringkas — jangan memperkecil font.
+**Aturan keras (`F-11`):** Tidak ada satu pun teks yang tampil **efektif** di bawah `30 px` (`34 px` untuk diegetik Cartoon Stage). `runAudit()` di ketiga starter otomatis mengalikan ukuran font dengan seluruh faktor skala leluhur (termasuk `.safe`) sehingga lolos palsu tidak terjadi. Bila kalimat tidak muat, pecah atau ringkas — jangan memperkecil font.
 
-**Penyesuaian 9:16 (`1080×1920`):**
-- Ubah konstanta `W = 1080, H = 1920` dan ukuran `#stage`.
-- Hormati **3 zona bahaya UI vertikal (asimetris)** sesuai `references/visuals/shared-camera-composition.svg`: margin atas `±190 px`, margin bawah `±230 px`, dan **strip ikon UI kanan (`±160 px` di sisi kanan tengah-bawah)**. Uji dengan tombol **Safe** di `?debug=1`.
-- Bungkus **konten fokus saja** (bukan latar belakang atau `#world`) dalam `.safe { transform: scale(.78); transform-origin: 50% 45%; }` atau tempatkan koordinat subjek langsung di dalam area aman (`x: 70..900, y: 210..1660`), sambil menjaga latar/kertas tetap penuh `100%`.
-- **Wajib adaptasi geometri per gaya** — mengganti `W`/`H` saja tidak cukup karena placeholder starter berkoordinat `1920×1080`. Ikuti panduan koordinat `9:16` di modul gaya yang dipilih (`cartoon-stage.md`, `continuous-action.md`, atau `cartoon-collage.md`).
+**Penyesuaian `9:16` (`1080×1920`) — Preset Native v2.2:**
+- Ubah baris `const DEFAULT_RATIO = '9:16';` di atas starter untuk mengalihkan dimensi kanvas (`W = 1080`, `H = 1920`, `#stage`, `CX/CY`, `viewBox`, dan audit safe-area 9:16; dapat diuji cepat via `?ratio=9:16&debug=1`). Geometri panggung, latar penuh `H = 1920`, dan koordinat elemen tetap wajib disusun ulang secara vertikal sesuai panduan gaya.
+- Hormati **3 zona bahaya UI vertikal (asimetris)** sesuai `references/visuals/shared-camera-composition.svg`: margin atas `±190 px` (`9.9%`), margin bawah `±230 px` (`12.1%`), dan **strip ikon UI kanan (`±160 px` / `16%`)**. Uji dengan tombol **Safe** dan **Audit** di `?debug=1`.
+- **Reframing Vertikal (Jangan Crop Paksa):** Susun aksi & prop secara **atas-bawah**, bukan memotong paksa komposisi kiri-kanan 16:9. Bungkus **konten fokus saja** (bukan latar belakang atau `#world`) dalam `.safe { transform: scale(.78); transform-origin: 50% 45%; }` — dan pastikan font di dalam `.safe` mengikuti kolom pra-scale tabel di atas (`≥ 39 px` / `≥ 44 px`).
 - Skalakan `#stage` ke jendela dengan `position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(s)` — bukan CSS Grid `place-items: center`.
 
 ---
 
-## 6. Penyerahan Visual & Naskah Narasi
+## 5. Penyerahan Visual, Naskah Narasi, & Opsi Render 60fps
 
-- **Fokus visual murni siap rekam:** `index.html` tidak menyertakan atau memutar audio (musik, VO, maupun SFX disinkronkan secara manual di video editor pada tahap editing akhir). Buka dengan `?clean=1` untuk menahan frame `0.00` secara bersih sebelum merekam layar, lalu tekan `R` atau `Space` untuk memulai pemutaran.
-- **Penyerahan wajib (Fase 2, pasca-ACC):** Serahkan satu berkas `index.html`, perbarui `vo-script.md` jika ada penyesuaian durasi/timing saat produksi, dan sertakan **naskah VO final** (satu paragraf = satu adegan, angka ditulis dengan kata, sesuai pacing `2,2–2,5 kata/dtk`) beserta **ringkasan timestamp/Beat Sheet** langsung di dalam pesan penutup.
+- **Fokus visual murni siap rekam:** `index.html` tidak memutar audio (musik, VO, maupun SFX disinkronkan secara manual di video editor). Buka dengan `?clean=1` untuk menahan frame `0.00` secara bersih, lalu tekan `R` atau `Space`. **Catatan:** butuh koneksi internet saat pertama dibuka untuk memuat GSAP CDN *(dan Google Fonts pada Collage/Action)*.
+- **Opsi Ekspor MP4 60fps Tanpa Frame-Drop (Opsional):** Panggil `window.OPENER.seek(frame / 60)` dari `frame = 0` hingga `Math.ceil(OPENER.DURATION * 60)` via Playwright/Puppeteer lalu gabungkan dengan `ffmpeg`.
+- **Penyerahan wajib:** Serahkan satu berkas `index.html`, perbarui `vo-script.md` bila ada penyesuaian durasi/timing, dan sertakan **naskah VO final** beserta **ringkasan timestamp/Beat Sheet** langsung di pesan penutup.
 
 ---
 
-## 7. Matriks Interoperabilitas Lintas Gaya
+## 6. Matriks Interoperabilitas Lintas Gaya
 
 | Kombinasi | Status | Panduan Eksekusi |
 |---|---|---|
-| **Continuous Action + Sisipan Peta/Diagram** | **Direkomendasikan** | Sudah bawaan rig Continuous Action; gunakan whip antar `<div class="view">` dengan palet vektor yang sama. |
+| **Continuous Action + Sisipan Peta/Diagram** | **Direkomendasikan** | Bawaan rig Continuous Action; gunakan `whip()` antar `<div class="view">` dengan palet vektor seragam. |
 | **Cartoon Stage + 1 Panggung Peta/Aliran** | **Boleh (Kontekstual)** | Boleh memakai 1 panggung peta/penampang aliran di dalam rig Cartoon Stage, **wajib tetap memakai palet flat cerah tanpa tekstur**. |
 | **Cartoon Stage + Cartoon Collage** | **Hindari Pencampuran Acak** | Estetika bertolak belakang (vektor flat tanpa caption vs kertas krem bertekstur + pill kalimat). Hanya boleh jika ada alasan naratif eksplisit (mis. tokoh membuka buku kliping). |
-| **Kontrak Runtime Seragam** | **Wajib** | Ketiga starter memakai kontrak identik: `window.OPENER = { W, H, DURATION, tl, ready, seek(t), play, audit() }`, pintasan `R`/`Space`, dan panel `?debug=1` QC HUD. |
+| **Kontrak Runtime Seragam (v2.2)** | **Wajib** | Ketiga starter memakai kontrak identik: `window.OPENER = { W, H, RATIO, DURATION, BEATS, tl, ready, seek(t), play, audit() }`, pintasan `R`/`Space`, dan panel `?debug=1` QC HUD. |

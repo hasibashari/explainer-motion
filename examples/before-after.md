@@ -12,7 +12,7 @@ Draf awal memiliki gejala:
 - 3 `<section>` berganti via fade-out/fade-in tiap 8 detik.
 - Ada teks judul besar di atas layar (*"Tahap 1: Sampah Organik"*) dan caption 2 baris di bawah.
 - 1 tokoh berdiri di tengah layar kosong bersama 1 tempat sampah diam (hanya 2 benda bergerak: tangan tokoh + 1 daun jatuh).
-- Kamera diam di `zoom = 1.0` sehingga tokoh tampak kecil dan layar terasa kosong (**Gagal F-01 & F-02**).
+- Kamera diam di `zoom = 1.0` sehingga tokoh tampak kecil dan layar terasa kosong (**Gagal F-01, F-02, F-03, F-04, & F-06**).
 
 ### 5 Perubahan Struktural yang Dilakukan
 1. **Hapus 100% caption & judul overlay → ubah menjadi teks diegetik:** Pindahkan kata `"KOMPOS"` ke plat logam di badan tong komposter (`font-size: 38px`).
@@ -32,8 +32,8 @@ Draf awal memiliki gejala:
 Topik: *Bagaimana kereta cepat menghubungkan dua kota dalam 45 menit.*  
 Draf awal memiliki gejala:
 - Seluruh durasi 30 detik bertahan di tampilan samping `#side`.
-- Pojok kanan atas ditempeli kartu putih mini-map, pojok kanan bawah ditempeli widget speedometer, dan pojok kiri atas berisi 3 tingkat teks (*eyebrow + angka + paragraf*) (**Gagal F-03**).
-- Saat angka `350 km/jam` dibaca, kecepatan kereta disetel ke `0` selama 3 detik agar teks mudah dibaca (**Gagal F-04**).
+- Pojok kanan atas ditempeli kartu putih mini-map, pojok kanan bawah ditempeli widget speedometer, dan pojok kiri atas berisi 3 tingkat teks (*eyebrow + angka + paragraf*) (**Gagal F-02 & F-07**).
+- Saat angka `350 km/jam` dibaca, kecepatan kereta disetel ke `0` selama 3 detik agar teks mudah dibaca (**Gagal F-08**).
 
 ### 5 Perubahan Struktural yang Dilakukan
 1. **Bongkar seluruh kartu inset & widget overlay:** Hapus kartu mini-map dan speedometer mengambang dari `#side`.
@@ -55,10 +55,10 @@ Draf awal memiliki gejala:
 ### Skenario & Keluhan Awal (*Before*)
 Topik: *Kenapa kopi bisa menahan rasa kantuk.*  
 Draf awal memiliki gejala:
-- Tiap adegan hanya menaruh 1 ilustrasi cangkir kopi di kiri + 1 kalimat panjang di kanan, lalu pindah section (**Gagal F-01 & F-05**).
-- `filter: drop-shadow(...)` dipasang langsung di `.cut` sehingga bayangan kertas hilang tepat setelah animasi `fly()` selesai (**Gagal F-05**).
-- Kalimat `say()` mulai pada detik yang sama dengan `home()` sehingga teks meluncur keluar frame saat kamera masih bergerak.
-- Area 2 ditaruh di `x = 2400` (`dx = 1440` saja) sehingga ujung ilustrasi Area 2 bocor masuk ke pinggir kanan Area 1 (**Gagal F-06**).
+- Tiap adegan hanya menaruh 1 ilustrasi cangkir kopi di kiri + 1 kalimat panjang di kanan, lalu pindah section (**Gagal F-01 & F-03**).
+- `filter: drop-shadow(...)` dipasang langsung di `.cut` sehingga bayangan kertas hilang tepat setelah animasi `fly()` selesai (**Gagal F-09**).
+- Kalimat `say()` mulai pada detik yang sama dengan `home()` sehingga teks meluncur keluar frame saat kamera masih bergerak (**Gagal F-10**).
+- Area 2 ditaruh di `x = 2400` (`dx = 1440` saja) sehingga ujung ilustrasi Area 2 bocor masuk ke pinggir kanan Area 1 (**Gagal F-11**).
 
 ### 5 Perubahan Struktural yang Dilakukan
 1. **Terapkan pola akresi 4–5 elemen per area:**
@@ -66,7 +66,7 @@ Draf awal memiliki gejala:
    - Area 2 *(Blokade Kafein)*: (1) Cutout cangkir kopi + molekul kafein `fly()`, (2) Polaroid `.polaroid` reseptor tertutup, (3) Stempel `.stamp` `"TERBLOKIR"` via `slam()`, (4) `say()` + pill teal `"kafein menyamar"`.
 2. **Pisahkan DOM `.cut` dan `.cut-body`:** Biarkan `.cut` menangani `fly()` dan `blurTween()`, pindahkan `filter: drop-shadow(0 28px 36px rgba(34,30,27,.26))` ke `.cut-body`.
 3. **Kunci jeda `+0,15 dtk` setelah `home()`:** Selesaikan `home()` di `4,80 dtk`, baru jalankan `say()` di `4,95 dtk`.
-4. **Perlebar jarak spasial & panggil `sizeWorld()`:** Pindahkan Area 2 ke `(3560, 540)` (`dx = 2600 px`) dan panggil `sizeWorld(960, 540, 3560, 540)` agar kertas krem + grain selalu menutup penuh tanpa tepi hitam maupun kebocoran area sebelah.
+4. **Perlebar jarak spasial & panggil `sizeWorld()`:** Pindahkan Area 2 ke `(3560, 540)` (`dx = 2600 px`) dan panggil `sizeWorld(0, 0, 4600, 1200)` (bounding box terluar seluruh elemen/area) agar kertas krem + grain selalu menutup penuh tanpa tepi hitam maupun kebocoran area sebelah.
 5. **Hidupkan cutout pasca-mendarat:** Beri ayunan organik `±24 px` dengan durasi berbeda (`1,45 dtk`, `1,72 dtk`, `1,58 dtk`) agar kolase terasa bernapas secara alami.
 
 ### Hasil (*After*)

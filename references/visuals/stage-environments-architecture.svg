@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Cartoon Stage: Blueprint Arsitektur 2.5D, Interior 3-Bidang, dan Alam 2-Tone">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #162033; stroke: #2b3a55; stroke-width: 1.5; }
+      .title { font: 700 22px/1.2 system-ui, -apple-system, sans-serif; fill: #f8fafc; }
+      .sub { font: 500 13px/1.3 system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+      .h2 { font: 700 15px/1.2 system-ui, sans-serif; fill: #f1f5f9; }
+      .lbl { font: 700 12px/1.2 system-ui, sans-serif; fill: #f8fafc; }
+      .note { font: 500 11px/1.3 system-ui, sans-serif; fill: #cbd5e1; }
+      .mono { font: 600 11px/1.2 ui-monospace, SFMono-Regular, monospace; fill: #38bdf8; }
+      .ok { fill: #22c55e; }
+      .bad { fill: #ef4444; }
+    </style>
+    <marker id="arr-sun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1280" height="720"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">CARTOON STAGE — ARSITEKTUR 2.5D, INTERIOR 3-BIDANG, &amp; ALAM 2-TONE</text>
+  <text x="36" y="60" class="sub">Standar kanonik v2.2 · Perspektif atap pelana sejati, panel duduk rata di atap, interior Window-Depth, dan pohon organik anti-primitif</text>
+  <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-STAGE-ENV</text>
+
+  <!-- Panel 1: Exterior 2.5D Architecture (Correct vs Broken) -->
+  <g id="panel-exterior-25d" transform="translate(36, 80)">
+    <rect class="card" width="760" height="348" rx="12"/>
+    <text x="20" y="28" class="h2">1. Eksterior 2.5D Sejati vs Kesalahan Perspektif (Atap Gable, Panel, Kusen, &amp; Kanopi)</text>
+    <text x="20" y="46" class="note">Puncak atap harus segaris dengan puncak dinding samping (gable); seluruh komponen atap duduk rata di bidang miring.</text>
+
+    <!-- Left: BAD Example -->
+    <g transform="translate(20, 62)">
+      <rect width="340" height="226" rx="8" fill="#1b1420" stroke="#ef4444" stroke-width="1.5"/>
+      <rect x="10" y="10" width="142" height="22" rx="4" fill="#7f1d1d"/>
+      <text x="81" y="25" text-anchor="middle" class="lbl" fill="#fecaca">✕ SALAH (PENYOK)</text>
+
+      <!-- Broken flat-perspective house -->
+      <g transform="translate(46, 198)">
+        <rect x="0" y="-110" width="170" height="110" fill="#f5f0e6"/>
+        <polygon points="170,-110 218,-90 218,-10 170,0" fill="#d4c9b6"/>
+        <!-- Broken floating thin needle roof -->
+        <polygon points="-8,-110 74,-162 232,-92 170,-110" fill="#d96b4b"/>
+        <!-- Misaligned floating panel sticking out -->
+        <polygon points="8,-154 78,-154 58,-96 -12,-96" fill="#1e3a5f" stroke="#7ad7c6" stroke-width="1.5"/>
+        <!-- Unframed bare window & door -->
+        <rect x="18" y="-76" width="48" height="44" fill="#cfeaf5" stroke="#223b4e" stroke-width="2"/>
+        <rect x="92" y="-82" width="46" height="82" fill="#223b4e"/>
+        <!-- Floating flat bar awning -->
+        <rect x="84" y="-92" width="62" height="8" rx="3" fill="#d96b4b"/>
+        <!-- Callout marks -->
+        <circle cx="14" cy="-112" r="10" fill="none" stroke="#ef4444" stroke-width="2"/>
+        <circle cx="222" cy="-94" r="10" fill="none" stroke="#ef4444" stroke-width="2"/>
+      </g>
+      <text x="14" y="216" class="note" fill="#fca5a5">• Panel tembus keluar atap · Ujung atap runcing tipis · Tanpa kusen</text>
+    </g>
+
+    <!-- Right: GOOD 2.5D Example -->
+    <g transform="translate(380, 62)">
+      <rect width="360" height="226" rx="8" fill="#0f2321" stroke="#22c55e" stroke-width="1.5"/>
+      <rect x="10" y="10" width="176" height="22" rx="4" fill="#14532d"/>
+      <text x="98" y="25" text-anchor="middle" class="lbl" fill="#bbf7d0">✓ BENAR (2.5D SOLID)</text>
+
+      <!-- Light ray from top-left -->
+      <path d="M18 46 L52 74" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-sun)"/>
+      <text x="20" y="42" font-family="ui-monospace, monospace" font-size="9" fill="#fbbf24">CAHAYA</text>
+
+      <!-- True 2.5D Solar House -->
+      <g transform="translate(46, 198)">
+        <!-- Ground plinth shadow -->
+        <ellipse cx="118" cy="4" rx="130" ry="6" fill="#0f172a" opacity="0.4"/>
+        <!-- Front wall + true gable side wall -->
+        <rect x="0" y="-114" width="176" height="114" fill="#f5f0e6"/>
+        <polygon points="176,-114 202,-154 228,-102 228,-12 176,0" fill="#d4c9b6"/>
+        <!-- Foundation plinth continuous -->
+        <rect x="0" y="-8" width="176" height="8" fill="#e2d9c9"/>
+        <polygon points="176,-8 228,-20 228,-12 176,0" fill="#beb29e"/>
+        <!-- Roof overhang shadow -->
+        <polygon points="0,-114 176,-114 176,-106 0,-109" fill="#e2d9c9"/>
+        <!-- Side attic vent & perspective side window -->
+        <ellipse cx="202" cy="-124" rx="5" ry="6.5" fill="#223b4e"/>
+        <polygon points="190,-76 214,-70 214,-42 190,-45" fill="#223b4e"/>
+        <polygon points="193,-73 211,-68 211,-45 193,-48" fill="#aed9eb"/>
+        <!-- Chimney behind ridge -->
+        <rect x="164" y="-168" width="14" height="22" rx="1.5" fill="#bf5e42"/>
+        <!-- Wide pitched front roof plane + solid right fascia -->
+        <polygon points="-8,-114 10,-158 204,-158 182,-114" fill="#d96b4b"/>
+        <polygon points="204,-158 234,-100 226,-98 200,-151 182,-114 176,-114 200,-158" fill="#aa5037"/>
+        <rect x="-9" y="-116" width="192" height="4.5" rx="1.5" fill="#fffdf9"/>
+        <!-- 2 Seated Solar Panels 100% inside roof plane -->
+        <polygon points="56,-122 68,-150 116,-150 104,-122" fill="#1a344b" stroke="#cbd5e1" stroke-width="1.4"/>
+        <polygon points="114,-122 126,-150 174,-150 162,-122" fill="#1a344b" stroke="#cbd5e1" stroke-width="1.4"/>
+        <path d="M72 -122 L84 -150 M88 -122 L100 -150 M130 -122 L142 -150 M146 -122 L158 -150" stroke="#7ad7c6" stroke-width="1"/>
+        <!-- Framed window + flower box -->
+        <rect x="26" y="-82" width="46" height="48" rx="3" fill="#fffdf9"/>
+        <rect x="29" y="-79" width="40" height="42" rx="2" fill="#223b4e"/>
+        <rect x="33" y="-75" width="32" height="34" fill="#d9eff7"/>
+        <polygon points="39,-75 49,-75 35,-41 33,-41" fill="#ffffff" opacity="0.5"/>
+        <path d="M49 -75 L49 -41 M33 -58 L65 -58" stroke="#223b4e" stroke-width="2.2"/>
+        <polygon points="30,-34 68,-34 65,-26 33,-26" fill="#d96b4b"/>
+        <!-- Framed door (1.16 H) + 2.5D canopy + step -->
+        <rect x="96" y="-86" width="48" height="86" rx="3" fill="#fffdf9"/>
+        <rect x="99" y="-83" width="42" height="83" rx="2" fill="#223b4e"/>
+        <rect x="104" y="-77" width="32" height="36" fill="#bfe4f2"/>
+        <circle cx="136" cy="-38" r="2.4" fill="#f59e0b"/>
+        <polygon points="90,-87 98,-95 142,-95 150,-87" fill="#d96b4b"/>
+        <rect x="90" y="-87" width="60" height="3.5" fill="#b4533a"/>
+        <!-- Padded diegetic sign -->
+        <rect x="78" y="-106" width="84" height="14" rx="3" fill="#223b4e"/>
+        <text x="120" y="-96.5" text-anchor="middle" font-family="system-ui" font-size="7.5" font-weight="800" fill="#f59e0b">RUMAH SURYA</text>
+      </g>
+      <text x="14" y="216" class="note" fill="#86efac">• Gable presisi · Panel 100% di atap · Kusen + kanopi 2.5D + plint</text>
+    </g>
+
+    <!-- Bottom Checklist Strip -->
+    <rect x="20" y="298" width="720" height="36" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="34" y="320" class="mono">CHECKLIST 2.5D:</text>
+    <text x="152" y="320" class="note">1) Fasad terang, sisi kanan redup 12–18% · 2) Garis lantai sisi miring menuju horizon · 3) Bayangan atap &amp; kilau kaca diagonal seragam</text>
+  </g>
+
+  <!-- Panel 2: Foliage & Organic Nature (2-Tone) -->
+  <g id="panel-foliage" transform="translate(816, 80)">
+    <rect class="card" width="428" height="348" rx="12"/>
+    <text x="20" y="28" class="h2">2. Alam &amp; Pohon 2-Tone (Anti-Primitif)</text>
+    <text x="20" y="46" class="note">Hindari 3 lingkaran polos; bangun 3 lapis siluet organik asimetris.</text>
+
+    <!-- Bad tree -->
+    <g transform="translate(20, 64)">
+      <rect width="176" height="214" rx="8" fill="#1b1420" stroke="#ef4444"/>
+      <text x="88" y="22" text-anchor="middle" class="lbl" fill="#fecaca">✕ PRIMITIF POLOS</text>
+      <g transform="translate(88, 178)">
+        <rect x="-8" y="-76" width="16" height="76" fill="#7c5338"/>
+        <circle cx="0" cy="-96" r="32" fill="#22c55e"/>
+        <circle cx="-22" cy="-84" r="24" fill="#22c55e"/>
+        <circle cx="22" cy="-84" r="24" fill="#22c55e"/>
+      </g>
+      <text x="88" y="202" text-anchor="middle" class="note" fill="#fca5a5">Datar &amp; simetris kaku</text>
+    </g>
+
+    <!-- Good 3-layer tree -->
+    <g transform="translate(212, 64)">
+      <rect width="196" height="214" rx="8" fill="#0f2321" stroke="#22c55e"/>
+      <text x="98" y="22" text-anchor="middle" class="lbl" fill="#bbf7d0">✓ 3 LAPIS ORGANIK</text>
+      <g transform="translate(98, 180)">
+        <ellipse cx="6" cy="2" rx="46" ry="6" fill="#0f172a" opacity="0.45"/>
+        <path d="M-8 0 L-6 -96 L6 -96 L10 0 Z" fill="#76533d"/>
+        <path d="M1 -96 L6 -96 L10 0 L3 0 Z" fill="#5e402e"/>
+        <path d="M0 -68 L-22 -84 M1 -76 L24 -90" stroke="#76533d" stroke-width="5" stroke-linecap="round"/>
+        <!-- Layer 1 shadow -->
+        <path d="M-48 -84 C-54 -116 -24 -152 10 -156 C44 -158 66 -126 58 -92 C52 -66 20 -60 -12 -64 C-36 -66 -46 -72 -48 -84 Z" fill="#2f7051"/>
+        <!-- Layer 2 mid -->
+        <path d="M-50 -92 C-54 -122 -24 -156 8 -158 C36 -160 54 -136 48 -106 C42 -82 14 -72 -16 -74 C-38 -74 -48 -80 -50 -92 Z" fill="#3f8c65"/>
+        <!-- Layer 3 lit top-left -->
+        <path d="M-44 -102 C-46 -128 -20 -152 8 -154 C24 -155 34 -142 28 -124 C22 -106 -6 -92 -30 -92 C-40 -92 -44 -96 -44 -102 Z" fill="#59ac7d"/>
+      </g>
+      <text x="98" y="202" text-anchor="middle" class="note" fill="#86efac">Terang kiri-atas · sway() halus</text>
+    </g>
+
+    <rect x="20" y="290" width="388" height="44" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="32" y="309" class="mono">FG EDGE ANCHORS:</text>
+    <text x="162" y="309" class="note">Taruh daun gelap (#1D4B43) di sudut</text>
+    <text x="32" y="324" class="note">bawah-kiri &amp; bawah-kanan bingkai untuk kedalaman instan.</text>
+  </g>
+
+  <!-- Panel 3: 3-Plane Interior (Window-Depth & y=0 Furniture) -->
+  <g id="panel-interior" transform="translate(36, 444)">
+    <rect class="card" width="1208" height="244" rx="12"/>
+    <text x="20" y="28" class="h2">3. Resep Interior 3-Bidang (Window-Depth, Furnitur Berjangkar y=0, &amp; Skala 1 H)</text>
+
+    <!-- Interior Blueprint Diagram -->
+    <g transform="translate(20, 44)">
+      <rect width="740" height="182" rx="8" fill="#f5f0e6" stroke="#38bdf8" stroke-width="1.5"/>
+      <!-- Wall & floor perspective -->
+      <rect x="0" y="0" width="520" height="136" fill="#f5f0e6"/>
+      <polygon points="520,0 740,0 740,182 520,136" fill="#dfd6c5"/>
+      <rect x="0" y="136" width="520" height="46" fill="#c7d2ce"/>
+      <polygon points="520,136 740,182 520,182" fill="#b4c2bd"/>
+      <line x1="0" y1="136" x2="520" y2="136" stroke="#94a3b8" stroke-width="2"/>
+      <!-- Baseboard plinth -->
+      <rect x="0" y="128" width="520" height="8" fill="#e2d9c9"/>
+
+      <!-- Window-Depth (Outside living sky + clouds) -->
+      <rect x="46" y="20" width="176" height="84" rx="4" fill="#223b4e"/>
+      <rect x="52" y="26" width="164" height="72" fill="#c4e2eb"/>
+      <path d="M52 84 Q108 62 162 78 T216 74 L216 98 L52 98 Z" fill="#a9cbc6"/>
+      <ellipse cx="116" cy="46" rx="22" ry="9" fill="#ffffff" opacity="0.9"/>
+      <path d="M134 26 L134 98 M52 62 L216 62" stroke="#223b4e" stroke-width="4"/>
+      <text x="134" y="117" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f172a">JENDELA HIDUP (AWAN GERAK)</text>
+
+      <!-- Desk 0.44 H + Laptop + Lamp -->
+      <rect x="278" y="88" width="168" height="10" rx="2" fill="#8b5e3c"/>
+      <rect x="290" y="98" width="10" height="44" fill="#6b4428"/>
+      <rect x="424" y="98" width="10" height="44" fill="#6b4428"/>
+      <!-- Laptop -->
+      <polygon points="342,88 378,88 386,62 350,62" fill="#334155"/>
+      <rect x="334" y="85" width="50" height="4" rx="1" fill="#475569"/>
+      <!-- Desk lamp + glow -->
+      <path d="M306 88 L300 66 L316 56" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="312,56 336,88 300,88" fill="#fef08a" opacity="0.28"/>
+
+      <!-- Chair 0.27 H -->
+      <rect x="462" y="108" width="44" height="7" rx="2" fill="#223b4e"/>
+      <rect x="498" y="76" width="8" height="36" rx="2" fill="#223b4e"/>
+      <rect x="468" y="115" width="6" height="27" fill="#475569"/>
+      <rect x="496" y="115" width="6" height="27" fill="#475569"/>
+
+      <!-- Wall shelf + plant on side wall -->
+      <polygon points="564,54 680,68 680,76 564,62" fill="#8b5e3c"/>
+      <rect x="582" y="34" width="12" height="22" fill="#0f9d9a"/>
+      <rect x="598" y="38" width="10" height="19" fill="#d96b4b"/>
+      <rect x="612" y="36" width="12" height="22" fill="#f59e0b"/>
+
+      <!-- Ground y=0 line -->
+      <line x1="256" y1="142" x2="520" y2="142" stroke="#22c55e" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="394" y="162" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#15803d">GARIS LANTAI y=0 · MEJA 0.44H · KURSI 0.27H</text>
+
+      <!-- FG corner leaf/lamp silhouette -->
+      <path d="M0 182 C16 144 46 138 70 182 Z" fill="#1d4b43"/>
+      <path d="M740 182 C724 140 694 132 670 182 Z" fill="#1d4b43"/>
+    </g>
+
+    <!-- Right: Interior Rules Card -->
+    <g transform="translate(780, 44)">
+      <rect width="408" height="182" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="16" y="26" class="lbl" fill="#38bdf8">SKALA FURNITUR (PATOKAN 1 H = 342 px):</text>
+      <text x="16" y="48" class="note">• Meja kerja / makan: tinggi 0,44 H (~150 px)</text>
+      <text x="16" y="66" class="note">• Dudukan kursi: tinggi 0,27 H (~92 px)</text>
+      <text x="16" y="84" class="note">• Pintu interior: tinggi 1,16–1,24 H (selalu &gt; tokoh)</text>
+      <text x="16" y="102" class="note">• Ranjang: tinggi kasur 0,32 H · panjang ≥ 1,2 H</text>
+      <line x1="16" y1="116" x2="392" y2="116" stroke="#334155"/>
+      <text x="16" y="136" class="lbl" fill="#f59e0b">ANTI-INTERIOR MATI (≥ 10 GERAK):</text>
+      <text x="16" y="156" class="note">Gunakan jendela luar (awan/hujan/malam), tirai sway(),</text>
+      <text x="16" y="172" class="note">uap kopi drift(), jarum jam, layar laptop, &amp; lampu berkedip.</text>
+    </g>
+  </g>
+</svg>

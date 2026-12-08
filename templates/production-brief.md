@@ -1,7 +1,7 @@
 # Production Brief Template — Style Brief, Pacing VO, Beat Sheet, & Asset Manifest
 
-> **[HARD STOP GATE — FASE 1 PRA-PRODUKSI]**
-> Salin dan isi kerangka ini sebagai `production-brief.md` bersama draf naskah narasi **`vo-script.md`** di **workspace output user** (jangan menimpa berkas template asli skill) pada **Langkah 2–3**, sajikan ringkasannya kepada user, lalu **BERHENTI & TUNGGU PERSETUJUAN EKSPLISIT USER** sebelum menyalin starter atau menulis kode `index.html`.
+> **[HARD STOP GATE — FASE 1 PRA-PRODUKSI PROYEK BARU]**
+> Salin dan isi kerangka ini sebagai `production-brief.md` bersama draf naskah narasi **`vo-script.md`** di **workspace output user** (jangan menimpa berkas template asli skill) pada **Langkah 2–3**, sajikan ringkasannya kepada user, lalu **BERHENTI & TUNGGU PERSETUJUAN EKSPLISIT USER** sebelum menyalin starter atau menulis kode `index.html`. *(Untuk video pendek `≤ 30 dtk`, boleh memakai versi **Brief Ringkas** 5 baris + Beat Sheet ringkas + draf VO. Untuk **Mode Revisi / Upgrade** pada `index.html` yang sudah ada, lewati template ini dan langsung sunting + jalankan Audit QC Dua Lapis.)*
 
 ---
 
@@ -11,7 +11,7 @@
 - **3 kata sifat nuansa:** `<mis. cerah, taktis, penasaran>`
 - **Gaya terpilih:** `<Cartoon Stage | Continuous Action | Cartoon Collage>`
   - *Alasan pemilihan (dari Decision Tree):* `<mengapa gaya ini paling tepat?>`
-- **Rasio & Durasi:** `<16:9 | 9:16>` · `<30 | 60 | 90>` detik
+- **Rasio & Durasi:** `<16:9 | 9:16>` · `<durasi bebas sesuai kebutuhan, mis. 30 | 50 | 60 | 90 | 120 | 240>` detik
 - **Color Script 70–20–10 (diturunkan dari topik/brand — bukan warna cerah merata atau placeholder abu-abu):**
   - 70% Latar / Environment *(keluarga analogus berkontras rendah)*: `#______` · `#______` *(sumber/alasan)*
   - 20% Arsitektur / Pendukung *(termasuk sisi gelap 2,5D `sh()`)*: `#______` *(sumber/alasan)*
@@ -36,8 +36,8 @@
 
 ## 2. Target Pacing VO
 
-Patokan Bahasa Indonesia: **2,2–2,5 kata/detik** + jeda antar paragraf **0,8–1,2 detik**.
-*(30 dtk ≈ 55–65 kata · 60 dtk ≈ 115–135 kata · 90 dtk ≈ 175–200 kata)*
+Patokan Bahasa Indonesia: **2,2–2,5 kata/detik** + jeda antar babak **0,8–1,2 detik**.
+Rumus universal untuk durasi bebas (`T` detik, `N` babak): **`Total Kata ≈ (T − N × 1,0) × 2,3`** *(contoh: 30 dtk ≈ 55–65 kata · 60 dtk ≈ 115–135 kata · 90 dtk ≈ 175–200 kata · 120 dtk ≈ 240–275 kata — lihat tabel tunggal di `references/explainer-core.md` §2)*.
 
 - **Estimasi total kata:** `___` kata
 - **Jumlah paragraf / babak:** `___` paragraf
@@ -48,7 +48,7 @@ Patokan Bahasa Indonesia: **2,2–2,5 kata/detik** + jeda antar paragraf **0,8�
 
 | Detik | Panggung / Area / View | Paragraf VO *(angka ditulis kata)* | Beat Visual & Aksi Utama | Ukuran Shot & Gerak Kamera | Transisi |
 |---|---|---|---|---|---|
-| `0.0 – 8.0` | `<P1 / #side / Area 1 (960,540)>` | `<kalimat VO paragraf 1>` | `<aksi bertahap / ≥10 benda bergerak / 3–5 elemen>` | `<CU → MCU / zoom 1.6→1.15 / into→look→home>` | `<cut / slide 96px / whip / push-through>` |
+| `0.0 – 8.0` | `<P1 / #side / Area 1 (960,540)>` | `<kalimat VO paragraf 1>` | `<aksi bertahap / ≥10 benda bergerak / 3–5 elemen>` | `<CU → MCU / zoom 1.6→1.15 / CU/into → look → home → (+0,1s) say → into>` | `<cut / slide 96px / whip / push-through>` |
 | `8.0 – 16.0` | `<...>` | `<...>` | `<...>` | `<...>` | `<...>` |
 
 **Checklist Cepat Beat Sheet:**

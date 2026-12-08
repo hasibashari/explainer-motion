@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="id">
-<!-- Dibuat dengan Bang Motion Skill v2.1.0 oleh Bang Tutorial (https://youtube.com/bangtutorial) · MIT -->
+<!-- Dibuat dengan Explainer Motion Skill v2.2.0 · MIT -->
 
 <head>
   <meta charset="utf-8">
-  <title>Bang Motion — Starter Cartoon Collage (Kartun Kolase)</title>
+  <title>Explainer Motion — Starter Cartoon Collage (Kartun Kolase)</title>
   <!--
-  GAYA 3: CARTOON COLLAGE / KARTUN KOLASE (baca: references/cartoon-collage.md & visuals/collage-spatial-blueprints.svg).
+  GAYA 3: CARTOON COLLAGE / KARTUN KOLASE (baca: references/cartoon-collage.md, references/visuals/collage-spatial-blueprints.svg, & references/visuals/shared-color-lighting-motion.svg).
   CARA PAKAI OLEH AI AGENT (LANGKAH 4):
     - Salin berkas ini sebagai fondasi index.html output user.
     - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
@@ -15,7 +15,8 @@
     - Kertas krem bertekstur + noda warna dengan ukuran dinamis sizeWorld() (margin ±1600 px, nol tepi hitam).
     - Pemisahan .cut (motion blur) vs .cut-body (drop-shadow) → bayangan kertas tidak pernah hilang pasca-fly().
     - Akresi 3–5 elemen bertahap per area; say()/draw()/label() mulai ≥ +0,1 dtk SETELAH home() selesai.
-    - Transisi push-through (into → settle) di atas kertas yang sama (bukan fade section).
+    - Koreografi kanonik: CU (Area 1) / into → settle (Area 2+) → look → home → (+0,1s) say → unsay → into.
+    - Mandiri tanpa server lokal, tetapi butuh koneksi internet saat pertama dibuka untuk GSAP 3.12.5 (SRI integrity + pesan ramah bila offline) & Google Fonts (tersedia font sistem cadangan).
   Autoplay + loop TANPA player; ?debug=1 panel scrub + QC HUD; ?clean=1 tahan di frame 0.
 -->
   <link
@@ -49,7 +50,7 @@
       height: 1080px;
       overflow: hidden;
       background: var(--paper);
-      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-family: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink)
     }
 
@@ -116,7 +117,7 @@
     .cut-body {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 26px 34px rgba(34, 30, 27, .26))
+      filter: drop-shadow(0 28px 36px rgba(34, 30, 27, .26))
     }
 
     .cut-body img,
@@ -146,7 +147,7 @@
     .polaroid .p-cap {
       margin-top: 12px;
       text-align: center;
-      font-family: "Caveat", cursive;
+      font-family: "Caveat", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
       font-weight: 700;
       font-size: 40px;
       color: var(--ink)
@@ -158,7 +159,7 @@
       border: 3px solid rgba(34, 30, 27, .16);
       border-radius: 10px;
       padding: 20px 26px;
-      font-family: "Caveat", cursive;
+      font-family: "Caveat", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
       font-weight: 700;
       font-size: 48px;
       line-height: 1.08;
@@ -270,7 +271,7 @@
 
     .hand {
       position: absolute;
-      font-family: "Caveat", cursive;
+      font-family: "Caveat", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
       font-weight: 700;
       font-size: 56px;
       color: var(--teal);
@@ -405,6 +406,28 @@
       background: #4c1d24;
       color: #fca5a5
     }
+
+    #dBeat {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      display: none;
+      max-width: min(92vw, 860px);
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(14, 16, 22, .88);
+      border: 1px solid rgba(56, 189, 248, .35);
+      color: #e2e8f0;
+      font: 500 12.5px/1.35 system-ui;
+      z-index: 50;
+      text-align: center
+    }
+
+    #dBeat strong {
+      color: #38bdf8;
+      margin-right: 6px
+    }
   </style>
 </head>
 
@@ -517,6 +540,7 @@
     </div>
     <div class="vig"></div>
     <div id="safeGuide"></div>
+    <div id="dBeat"></div>
     <div id="dbg">
       <button id="dPlay" type="button">Jeda</button>
       <input id="dScrub" type="range" min="0" max="1000" value="0">
@@ -528,10 +552,17 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
-    /* [KANVAS — 16:9 (1920×1080) | 9:16 (1080×1920)] */
-const W=1920,H=1080;
+    if(typeof gsap==='undefined'){const st=document.getElementById('stage');if(st){st.textContent='';const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;padding:48px;text-align:center;background:#0f172a;color:#f8fafc;font:600 28px/1.5 system-ui,-apple-system,sans-serif';d.textContent='GSAP 3.12.5 gagal dimuat dari CDN. Buka berkas ini dengan koneksi internet saat pertama kali agar library animasi termuat di cache browser.';st.appendChild(d);}throw new Error('GSAP 3.12.5 tidak tersedia (offline atau diblokir CDN).');}
+    /* [KANVAS — Ubah DEFAULT_RATIO ke '9:16' untuk Reels/Shorts (1080×1920), atau '16:9' (1920×1080)] */
+const DEFAULT_RATIO='16:9';
+const q=new URLSearchParams(location.search);
+const RATIO=(q.get('ratio')||DEFAULT_RATIO)==='9:16'?'9:16':'16:9';
+const W=RATIO==='9:16'?1080:1920,H=RATIO==='9:16'?1920:1080;
+document.documentElement.dataset.ratio=RATIO;
 
 /* ============================================================================
    [ENGINE — PERTAHANKAN 100%]
@@ -542,7 +573,7 @@ const CX=W/2,CY=H/2;
 function fit(){const st=$('#stage');st.style.width=W+'px';st.style.height=H+'px';const s=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 
-let worldRect={minX:-1600,minY:-1600,maxX:5800,maxY:2800};
+let worldRect={minX:-1600,minY:-1600,maxX:4800,maxY:2800};
 function sizeWorld(minX,minY,maxX,maxY,pad=1600){
   worldRect={minX:minX-pad,minY:minY-pad,maxX:maxX+pad,maxY:maxY+pad};
   $$('.paper,.grain,.stain').forEach(el=>{
@@ -560,7 +591,7 @@ function makeBlur(){
 }
 function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){
   const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
-  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.fromTo(o,{v:from},{v:to,duration:dur,ease,immediateRender:false,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
   tl.set(targets,{filter:'none'},at+dur);
 }
 const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
@@ -598,7 +629,7 @@ const flyOut=(sel,at,{to={x:0,y:-680,rotate:-8,scale:1.1},dur=.45}={})=>{
 };
 const draw=(sel,at,dur=.7)=>{
   const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
-  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);
+  tl.fromTo(o,{v:0},{v:1,duration:dur,ease:'power2.inOut',immediateRender:false,onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);
 };
 const slam=(sel,at)=>tl.fromTo($(sel),{opacity:0,scale:2.1,rotate:-18},{opacity:1,scale:1,rotate:-7,duration:.38,ease:'back.out(1.9)',immediateRender:false},at);
 const gridPop=(sel,at)=>{const el=$(sel);tl.set(el,{opacity:1},at);tl.fromTo($$('.gp',el),{opacity:0,scale:.2},{opacity:1,scale:1,duration:.36,stagger:.05,ease:'back.out(1.8)',immediateRender:false},at);};
@@ -617,9 +648,14 @@ const settle=(cutAt,x,y,z)=>tl.to(C,{x,y,z:z*.94,duration:1.1,ease:'power3.out',
    [CONTOH PLACEHOLDER — GANTI 100% DENGAN SPATIAL MAP & KOREOGRAFI USER]
    ============================================================================ */
 const DUR=18;
+/* [DEBUG VO BEATS — Hanya tampil di HUD ?debug=1 untuk verifikasi sinkronisasi vo-script.md, 100% tersembunyi di mode normal & ?clean=1] */
+const BEATS=[
+  {t:0,label:'Area 1 · Spektrum',vo:'Cahaya matahari tampak putih polos, padahal tersusun dari seluruh spektrum warna pelangi.'},
+  {t:11.2,label:'Area 2 · Hamburan',vo:'Saat bertemu molekul atmosfer, gelombang biru yang pendek paling mudah menyebar ke segala arah.'}
+];
 sizeWorld(0,0,4600,1200);
 
-/* Area 1 (960, 540): CU → look → home selesai di 5.4s → +0.15s say() di 5.55s */
+/* Area 1 (960, 540): CU → look → home selesai di 5.4s → (+0.15s) say() di 5.55s → unsay → into */
 tl.set(C,{x:480,y:450,z:1.76,onUpdate:applyCam},0);
 tl.fromTo('#ghost1',{opacity:0,y:40},{opacity:1,y:0,duration:1.2,ease:'power2.out'},.2);
 fly('#cutA',.3);
@@ -644,49 +680,89 @@ tl.to({},{duration:.01},DUR);
 /* ============================================================================
    [RUNTIME & QC HUD — PERTAHANKAN 100%]
    ============================================================================ */
-const q=new URLSearchParams(location.search);
+function beatAt(t){let b=BEATS[0];for(const x of BEATS)if(t>=x.t)b=x;return b;}
 function start(){tl.play(0);}
 tl.eventCallback('onComplete',()=>start());
 gsap.ticker.add(()=>{if(!tl.paused()&&tl.time()>=DUR)start();});
 
+function effectiveFontPx(el){
+  const raw=parseFloat(el.getAttribute('font-size')||getComputedStyle(el).fontSize);
+  if(!Number.isFinite(raw))return 0;
+  let scale=1,n=el;
+  while(n&&n.id!=='stage'){
+    if(n.id!=='world'){
+      const tr=getComputedStyle(n).transform;
+      if(tr&&tr!=='none'){const m=new DOMMatrix(tr);const s=Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d));if(s>0.01)scale*=s;}
+      else{const attr=n.getAttribute('transform');if(attr){for(const k of attr.matchAll(/scale\(\s*([+-]?[\d.]+)(?:[\s,]+([+-]?[\d.]+))?\s*\)/g)){const sx=Math.abs(parseFloat(k[1])),sy=k[2]!==undefined?Math.abs(parseFloat(k[2])):sx,s=Math.min(sx,sy);if(Number.isFinite(s)&&s>0.01)scale*=s;}}}
+    }
+    n=n.parentElement;
+  }
+  return raw*scale;
+}
+
 function runAudit(){
   const issues=[],prevT=tl.time(),wasPaused=tl.paused();
+  window.OPENER.seek(0);
   if($('#stage').querySelector('section'))issues.push('Terdeteksi elemen <section> di dalam #stage (F-01: larangan pola slide)');
   $$('.cut').forEach(el=>{
-    if(!el.querySelector('.cut-body'))issues.push(`#${el.id} tidak memiliki .cut-body (drop-shadow akan terhapus blurTween)`);
+    if(!el.querySelector('.cut-body'))issues.push(`#${el.id} tidak memiliki .cut-body (F-09: drop-shadow akan terhapus blurTween)`);
     const l=el.style.left?parseFloat(el.style.left):el.offsetLeft,t=el.style.top?parseFloat(el.style.top):el.offsetTop,w=el.offsetWidth,h=el.offsetHeight;
-    if(l<worldRect.minX||l+w>worldRect.maxX||t<worldRect.minY||t+h>worldRect.maxY)issues.push(`#${el.id} keluar dari batas kertas sizeWorld()`);
+    if(l<worldRect.minX||l+w>worldRect.maxX||t<worldRect.minY||t+h>worldRect.maxY)issues.push(`#${el.id} keluar dari batas kertas sizeWorld() (F-11)`);
   });
   $$('.line,.name,.hand,.note,.stamp').forEach(el=>{
     const l=el.style.left?parseFloat(el.style.left):el.offsetLeft,t=el.style.top?parseFloat(el.style.top):el.offsetTop,w=el.offsetWidth,h=el.offsetHeight;
-    if(l<worldRect.minX||l+w>worldRect.maxX||t<worldRect.minY||t+h>worldRect.maxY)issues.push(`#${el.id||el.className} keluar dari batas kertas sizeWorld()`);
+    if(l<worldRect.minX||l+w>worldRect.maxX||t<worldRect.minY||t+h>worldRect.maxY)issues.push(`#${el.id||el.className} keluar dari batas kertas sizeWorld() (F-11)`);
   });
-  $$('.line,.name,.hand,.note,.stamp,.p-cap').forEach(el=>{
-    const sz=parseFloat(getComputedStyle(el).fontSize);
-    if(sz<30)issues.push(`Teks "${el.textContent.trim().slice(0,20)}" berukuran ${sz}px (< 30px)`);
+  $$('.line,.name,.hand,.note,.stamp,.p-cap,.cut svg text').forEach(el=>{
+    const sz=effectiveFontPx(el);
+    if(sz<30)issues.push(`Teks "${el.textContent.trim().slice(0,20)}" berukuran efektif ${sz.toFixed(1)}px (< 30px pasca-transform/.safe, F-11)`);
   });
+  const stR=RATIO==='9:16'?$('#stage').getBoundingClientRect():null,seenSafe=new Set();
+  const checkSafe=(el,tag)=>{
+    if(!el||parseFloat(getComputedStyle(el).opacity)<=.2)return;
+    const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    if(r.right<stR.left||r.left>stR.right||r.bottom<stR.top||r.top>stR.bottom)return;
+    const topP=(r.top-stR.top)/stR.height,botP=(r.bottom-stR.top)/stR.height,rightP=(r.right-stR.left)/stR.width;
+    const k=`${tag}:${el.id||el.textContent.trim().slice(0,18)}`;
+    if((topP<0.099||botP>0.879||rightP>0.84)&&!seenSafe.has(k)){
+      seenSafe.add(k);issues.push(`9:16 Safe Area: ${tag} "${el.textContent.trim().slice(0,18)}" menyentuh zona UI (F-11)`);
+    }
+  };
   sayStarts.forEach(({sel,at})=>{
     window.OPENER.seek(at);
-    if(Math.abs(C.z-1)>0.03)issues.push(`say("${sel}", ${at}s) mulai saat kamera belum di z=1.00 (z=${C.z.toFixed(2)}, F-05)`);
+    if(Math.abs(C.z-1)>0.03)issues.push(`say("${sel}", ${at}s) mulai saat kamera belum di z=1.00 (z=${C.z.toFixed(2)}, F-10)`);
+    if(stR){
+      window.OPENER.seek(Math.min(DUR,at+.65));
+      checkSafe($(sel),`say("${sel}", ${at}s)`);
+    }
   });
+  if(stR){
+    for(let i=0;i<=20;i++){
+      window.OPENER.seek((DUR*i)/20);
+      $$('.note,.stamp,.name,.hand').forEach(el=>checkSafe(el,el.id?`#${el.id}`:`.${el.className}`));
+    }
+  }
   window.OPENER.seek(prevT);if(!wasPaused)tl.play();
-  console.group('[Bang Motion Audit — Cartoon Collage v2.1]');
-  if(!issues.length)console.log('LOLOS: semua .cut memakai .cut-body, say() selalu pasca-home (z=1.00), semua elemen di dalam kertas, dan teks ≥ 30px.');
+  console.group('[Explainer Motion Audit — Cartoon Collage v2.2]');
+  if(!issues.length)console.log(`LOLOS (${RATIO}): semua .cut memakai .cut-body, say() selalu pasca-home (z=1.00), semua elemen di dalam kertas, dan teks efektif ≥ 30px.`);
   else issues.forEach(m=>console.warn(m));
   console.groupEnd();
   return issues;
 }
-window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start,audit:runAudit};
+window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,tl,ready:false,seek(t){tl.pause(t,false);applyCam();},play:start,audit:runAudit};
 
 addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
 if(q.has('debug')){
-  const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide');
-  dbg.style.display='flex';let drag=false;
+  const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide'),beatEl=$('#dBeat');
+  const beatLbl=document.createElement('strong'),beatTxt=document.createTextNode('');
+  beatEl.textContent='';beatEl.append(beatLbl,beatTxt);let lastBeat=null;
+  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';let drag=false;
   gsap.ticker.add(()=>{
     if(!drag)sc.value=String(tl.time()/DUR*1000);
     ck.textContent=tl.time().toFixed(2)+'s';
     $('#dPlay').textContent=tl.paused()?'Putar':'Jeda';
-    info.textContent=`cam(${Math.round(C.x)},${Math.round(C.y)}) · z=${C.z.toFixed(2)}`;
+    info.textContent=`cam(${Math.round(C.x)},${Math.round(C.y)}) · z=${C.z.toFixed(2)} · ${RATIO}`;
+    const b=beatAt(tl.time());if(b&&b!==lastBeat){lastBeat=b;beatLbl.textContent=b.label;beatTxt.nodeValue=b.vo;}
   });
   sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});
   addEventListener('pointerup',()=>drag=false);

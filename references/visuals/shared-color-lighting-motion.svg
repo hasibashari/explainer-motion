@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Lintas Gaya: Color Script 70-20-10, Light Direction Anchor, dan Kurva Gerak Timing">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #162033; stroke: #2b3a55; stroke-width: 1.5; }
+      .title { font: 700 22px/1.2 system-ui, -apple-system, sans-serif; fill: #f8fafc; }
+      .sub { font: 500 13px/1.3 system-ui, -apple-system, sans-serif; fill: #94a3b8; }
+      .h2 { font: 700 15px/1.2 system-ui, sans-serif; fill: #f1f5f9; }
+      .lbl { font: 700 12px/1.2 system-ui, sans-serif; fill: #f8fafc; }
+      .note { font: 500 11px/1.3 system-ui, sans-serif; fill: #cbd5e1; }
+      .mono { font: 600 11px/1.2 ui-monospace, SFMono-Regular, monospace; fill: #38bdf8; }
+    </style>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1280" height="720"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">COLOR SCRIPT 70–20–10, ARAH CAHAYA, &amp; KURVA GERAK (LINTAS GAYA)</text>
+  <text x="36" y="60" class="sub">Standar kanonik v2.2 · Kunci rasio warna figur-latar, Light Direction Anchor seragam, dan ritme kurva GSAP anti-robot</text>
+  <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-SHARED-LIGHT</text>
+
+  <!-- Panel 1: Color Script 70-20-10 (4 Topic Mood Presets) -->
+  <g id="panel-color-script" transform="translate(36, 80)">
+    <rect class="card" width="760" height="320" rx="12"/>
+    <text x="20" y="28" class="h2">1. Hukum Color Script 70–20–10 (Jangan Salin Mentah — Adaptasi Sesuai Suasana Topik)</text>
+    <text x="20" y="46" class="note">70% latar analogus tenang (saturasi rendah) · 20% arsitektur/struktur · 10% subjek &amp; titik aksi kontras tinggi.</text>
+
+    <!-- Ratio bar -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="504" height="24" rx="4" fill="#94b8c8"/>
+      <rect x="508" y="0" width="144" height="24" rx="4" fill="#d8cfc0"/>
+      <rect x="656" y="0" width="64" height="24" rx="4" fill="#f59e0b"/>
+      <text x="252" y="16" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="800" fill="#0f172a">70% LATAR TENANG (BG + TANAH)</text>
+      <text x="580" y="16" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="800" fill="#0f172a">20% STRUKTUR</text>
+      <text x="688" y="16" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="800" fill="#0f172a">10%</text>
+    </g>
+
+    <!-- 4 Mood Cards -->
+    <!-- Mood 1: Daylight Eco -->
+    <g transform="translate(20, 100)">
+      <rect width="170" height="198" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="10" y="10" width="150" height="72" rx="6" fill="#c4e2eb"/>
+      <path d="M10 58 Q60 44 110 56 T160 52 L160 82 L10 82 Z" fill="#9ac2ad"/>
+      <rect x="24" y="42" width="44" height="40" fill="#f5f0e6"/>
+      <rect x="68" y="42" width="12" height="40" fill="#d4c9b6"/>
+      <circle cx="114" cy="60" r="10" fill="#2563eb"/>
+      <circle cx="136" cy="58" r="6" fill="#f59e0b"/>
+      <text x="12" y="102" class="lbl">A. Siang Cerah / Edukasi</text>
+      <text x="12" y="120" class="mono">70: #C4E2EB / #9AC2AD</text>
+      <text x="12" y="138" class="mono">20: #F5F0E6 / #D4C9B6</text>
+      <text x="12" y="156" class="mono">10: #2563EB / #F59E0B</text>
+      <text x="12" y="182" class="note">Fokus ramah &amp; natural</text>
+    </g>
+
+    <!-- Mood 2: Night / Sleep / Mind -->
+    <g transform="translate(204, 100)">
+      <rect width="170" height="198" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="10" y="10" width="150" height="72" rx="6" fill="#172542"/>
+      <path d="M10 60 Q70 48 160 58 L160 82 L10 82 Z" fill="#1e3456"/>
+      <rect x="24" y="42" width="52" height="40" fill="#2b4263"/>
+      <circle cx="114" cy="58" r="10" fill="#38bdf8"/>
+      <circle cx="136" cy="52" r="7" fill="#fbbf24"/>
+      <text x="12" y="102" class="lbl">B. Malam / Tidur / Otak</text>
+      <text x="12" y="120" class="mono">70: #172542 / #1E3456</text>
+      <text x="12" y="138" class="mono">20: #2B4263 / #476285</text>
+      <text x="12" y="156" class="mono">10: #38BDF8 / #FBBF24</text>
+      <text x="12" y="182" class="note">Cahaya hangat kontras</text>
+    </g>
+
+    <!-- Mood 3: Warm Paper Collage -->
+    <g transform="translate(388, 100)">
+      <rect width="170" height="198" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="10" y="10" width="150" height="72" rx="6" fill="#f6efe2"/>
+      <circle cx="48" cy="42" r="24" fill="#ea580c" opacity="0.16"/>
+      <rect x="26" y="34" width="42" height="36" rx="3" fill="#fffdf8" stroke="#d6c8b0"/>
+      <circle cx="116" cy="48" r="14" fill="#ea580c"/>
+      <rect x="86" y="64" width="60" height="12" rx="3" fill="#0d9488"/>
+      <text x="12" y="102" class="lbl">C. Kertas Kolase / Sains</text>
+      <text x="12" y="120" class="mono">70: #F6EFE2 (kertas)</text>
+      <text x="12" y="138" class="mono">20: #221E1B / #FFFDF8</text>
+      <text x="12" y="156" class="mono">10: #EA580C / #0D9488</text>
+      <text x="12" y="182" class="note">Editorial taktil hangat</text>
+    </g>
+
+    <!-- Mood 4: High-Speed Tech / Action -->
+    <g transform="translate(572, 100)">
+      <rect width="170" height="198" rx="8" fill="#0f172a" stroke="#334155"/>
+      <rect x="10" y="10" width="150" height="72" rx="6" fill="#cfe2f7"/>
+      <path d="M10 62 L160 62 L160 82 L10 82 Z" fill="#94a3b8"/>
+      <rect x="34" y="48" width="94" height="16" rx="5" fill="#f8fafc"/>
+      <rect x="38" y="55" width="84" height="4" fill="#e63946"/>
+      <text x="12" y="102" class="lbl">D. Kecepatan / Industri</text>
+      <text x="12" y="120" class="mono">70: #CFE2F7 / #94A3B8</text>
+      <text x="12" y="138" class="mono">20: #1E293B / #CBD5E1</text>
+      <text x="12" y="156" class="mono">10: #E63946 / #F8FAFC</text>
+      <text x="12" y="182" class="note">Aksen merah menyala</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: Light Direction Anchor -->
+  <g id="panel-lighting" transform="translate(816, 80)">
+    <rect class="card" width="428" height="320" rx="12"/>
+    <text x="20" y="28" class="h2">2. Light Direction Anchor (1 Arah Seragam)</text>
+    <text x="20" y="46" class="note">Kunci arah cahaya (default: kiri-atas → kanan-bawah) pada seluruh panggung.</text>
+
+    <g transform="translate(20, 62)">
+      <rect width="388" height="186" rx="8" fill="#182a40" stroke="#f59e0b" stroke-width="1.2"/>
+      <!-- Sun source top-left -->
+      <circle cx="44" cy="36" r="24" fill="#f59e0b" opacity="0.22"/>
+      <circle cx="44" cy="36" r="14" fill="#fbbf24"/>
+      <!-- Volumetric light beams -->
+      <polygon points="20,0 78,0 248,186 154,186" fill="#fef3c7" opacity="0.11"/>
+      <path d="M62 52 L114 90" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+
+      <!-- Ground plane -->
+      <rect x="0" y="148" width="388" height="38" fill="#2c445c"/>
+      <!-- Cast shadow to the right -->
+      <polygon points="218,148 310,148 294,162 152,162" fill="#0b1522" opacity="0.45"/>
+
+      <!-- 2.5D Box showing Lit Front vs Dim Right + Glass Glint -->
+      <rect x="132" y="72" width="86" height="76" fill="#f5f0e6"/>
+      <polygon points="218,72 246,84 246,142 218,148" fill="#c9bea8"/>
+      <!-- Window with diagonal glint matching light ray -->
+      <rect x="148" y="86" width="54" height="40" rx="3" fill="#223b4e"/>
+      <rect x="152" y="90" width="46" height="32" fill="#bae6fd"/>
+      <polygon points="160,90 174,90 156,122 152,122" fill="#ffffff" opacity="0.58"/>
+
+      <!-- Labels -->
+      <text x="175" y="64" text-anchor="middle" class="mono">TERANG (100%)</text>
+      <text x="278" y="102" class="mono" fill="#fbbf24">SISI -16%</text>
+      <text x="272" y="174" class="note" fill="#94a3b8">Cast shadow kanan</text>
+      <text x="22" y="174" class="note" fill="#fde68a">Volumetric beam 8–12%</text>
+    </g>
+
+    <text x="20" y="272" class="note">• <tspan fill="#f8fafc" font-weight="700">2-Tone Split Shading:</tspan> Pakai sh(hex, 0.84) untuk sisi gelap, bukan gradasi berat.</text>
+    <text x="20" y="292" class="note">• <tspan fill="#f8fafc" font-weight="700">Atmospheric Attenuation:</tspan> Semakin jauh ke BG, semakin rendah kontrasnya.</text>
+  </g>
+
+  <!-- Panel 3: Motion Timing Curves & VO Rhythm -->
+  <g id="panel-motion-curves" transform="translate(36, 418)">
+    <rect class="card" width="1208" height="270" rx="12"/>
+    <text x="20" y="28" class="h2">3. Anatomi Kurva Gerak GSAP &amp; Ritme Jeda VO (Anti-Gerak Linear Robot)</text>
+
+    <!-- Left: Motion curve graph -->
+    <g transform="translate(20, 46)">
+      <rect width="740" height="204" rx="8" fill="#0f172a" stroke="#334155"/>
+      <!-- Grid lines -->
+      <line x1="56" y1="32" x2="56" y2="168" stroke="#475569" stroke-width="1.5"/>
+      <line x1="56" y1="168" x2="710" y2="168" stroke="#475569" stroke-width="1.5"/>
+      <line x1="56" y1="68" x2="710" y2="68" stroke="#334155" stroke-dasharray="4 4"/>
+      <text x="48" y="72" text-anchor="end" class="note">Target</text>
+      <text x="48" y="170" text-anchor="end" class="note">Awal</text>
+
+      <!-- Bad linear line -->
+      <line x1="76" y1="168" x2="360" y2="68" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="150" y="128" font-family="system-ui" font-size="11" font-weight="700" fill="#fca5a5">✕ ease:'none' (kaku)</text>
+
+      <!-- Good organic anticipation -> fast action -> overshoot -> settle -->
+      <path d="M76 168 C108 168 122 184 152 182 C202 178 232 54 316 54 C354 54 374 72 414 68 L690 68" fill="none" stroke="#22c55e" stroke-width="3.5"/>
+
+      <!-- Phase markers -->
+      <circle cx="152" cy="182" r="5" fill="#f59e0b"/>
+      <circle cx="316" cy="54" r="5" fill="#38bdf8"/>
+      <circle cx="414" cy="68" r="5" fill="#22c55e"/>
+      <rect x="424" y="80" width="256" height="74" rx="6" fill="#162033" stroke="#22c55e" stroke-dasharray="4 3"/>
+      <text x="552" y="106" text-anchor="middle" class="lbl" fill="#86efac">FASE BACA / IDLE HIDUP</text>
+      <text x="552" y="124" text-anchor="middle" class="note">Subjek bernapas (idle) / dunia tetap mengalir</text>
+      <text x="552" y="140" text-anchor="middle" class="mono">Jeda antar-babak: 0.6 – 1.0 dtk</text>
+
+      <!-- Phase labels -->
+      <text x="152" y="198" text-anchor="middle" class="mono" fill="#f59e0b">1. Anticipation (0.14s)</text>
+      <text x="316" y="40" text-anchor="middle" class="mono" fill="#38bdf8">2. Overshoot (back.out)</text>
+      <text x="414" y="40" text-anchor="middle" class="mono" fill="#22c55e">3. Settle</text>
+    </g>
+
+    <!-- Right: GSAP Ease Cheat Sheet -->
+    <g transform="translate(780, 46)">
+      <rect width="408" height="204" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="16" y="26" class="lbl" fill="#38bdf8">KAMUS EASE RESMI EXPLAINER MOTION:</text>
+      <text x="16" y="50" class="mono">power2.in</text><text x="128" y="50" class="note">→ Anticipation / ancang-ancang &amp; keluar cepat</text>
+      <text x="16" y="74" class="mono">back.out(1.4)</text><text x="128" y="74" class="note">→ Tunjuk, mendarat, pop stempel/cutout</text>
+      <text x="16" y="98" class="mono">power3.out</text><text x="128" y="98" class="note">→ Kamera settle, elemen datang mulus</text>
+      <text x="16" y="122" class="mono">sine.inOut</text><text x="128" y="122" class="note">→ Napas idle(), sway() pohon, ayunan cutout</text>
+      <text x="16" y="146" class="mono">none</text><text x="128" y="146" class="note">→ HANYA untuk gerak kontinu (awan, roda, D(t))</text>
+      <line x1="16" y1="162" x2="392" y2="162" stroke="#334155"/>
+      <text x="16" y="184" class="note" fill="#fde68a">Aturan Emas: 1 gerak kamera besar per beat · Tahan ≥ 0.5s sebelum zoom</text>
+    </g>
+  </g>
+</svg>

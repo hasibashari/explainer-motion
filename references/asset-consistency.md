@@ -63,7 +63,7 @@ Kesalahan paling sering di Cartoon Collage adalah men-generate 8 cutout dengan p
 1. Tulis **satu Master Style Prefix** di `templates/production-brief.md` dan tempel persis sama pada setiap aset dalam proyek tersebut.
 2. Selalu minta **latar putih polos + margin aman 15%** agar proses *remove background* bersih dan tidak memotong tepi ilustrasi.
 3. Setelah latar dihapus, pangkas margin transparan (*trim alpha bbox*) agar lebar/tinggi CSS mencerminkan ukuran visual sebenarnya.
-4. Batasi palet aset agar selaras dengan kertas krem (`#F4E9D3`) dan maksimal 3–4 warna aksen proyek.
+4. Batasi palet aset agar selaras dengan kertas krem (`--paper: #F5EBD6`) dan maksimal 3–4 warna aksen proyek.
 
 ### Template Prompt — Cutout Ilustrasi Flat (Cartoon Collage)
 ```text

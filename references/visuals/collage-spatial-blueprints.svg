@@ -25,15 +25,15 @@
 
   <!-- Header -->
   <text x="36" y="40" class="title">CARTOON COLLAGE — SPATIAL WORLD MAP, AKRESI 3–5, &amp; DROP-SHADOW</text>
-  <text x="36" y="60" class="sub">Standar kanonik v2.1 · Dunia kertas krem utuh via sizeWorld(), buffer anti-bocor, urutan home() → +0.1s say(), wrapper .cut / .cut-body</text>
+  <text x="36" y="60" class="sub">Standar kanonik v2.2 · Dunia kertas krem utuh via sizeWorld(), Grid 16:9 &amp; 9:16, urutan home() → +0.1s say(), &amp; .cut / .cut-body</text>
   <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#22c55e" stroke-width="1.2"/>
   <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-COLL-MAP</text>
 
   <!-- Panel 1: 2D Spatial World Map Blueprint -->
   <g id="panel-world-map" transform="translate(36, 80)">
     <rect class="card" width="664" height="352" rx="12"/>
-    <text x="20" y="28" class="h2">1. Peta Spasial 2D Zig-Zag (dx = 2600 px, dy = 1700 px)</text>
-    <text x="20" y="46" class="note">Panggil sizeWorld(minX, minY, maxX, maxY) → otomatis tambah margin kertas ±1600 px agar nol tepi hitam.</text>
+    <text x="20" y="28" class="h2">1. Peta Spasial 2D Zig-Zag — 16:9 (dx=2600, dy=1700) | 9:16 (dx=2200, dy=2600)</text>
+    <text x="20" y="46" class="note">Panggil sizeWorld(minX, minY, maxX, maxY) (±1600 px) · Untuk 9:16 set DEFAULT_RATIO='9:16' &amp; bungkus konten tiap area dengan .safe.</text>
 
     <!-- Paper canvas representation -->
     <g transform="translate(20, 62)">
@@ -79,7 +79,7 @@
       <!-- Buffer spacing labels -->
       <text x="213" y="66" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9a3412">dx=2600</text>
       <text x="546" y="140" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#9a3412">dy=1700</text>
-      <text x="312" y="139" text-anchor="middle" font-family="system-ui" font-size="10.5" font-weight="700" fill="#78350f">Buffer kosong mencegah area tetangga bocor saat CU / home</text>
+      <text x="312" y="139" text-anchor="middle" font-family="system-ui" font-size="10.5" font-weight="700" fill="#78350f">16:9 pusat (960,540) dx=2600/dy=1700 · 9:16 pusat (540,960) dx=2200/dy=2600 + .safe</text>
     </g>
   </g>
 

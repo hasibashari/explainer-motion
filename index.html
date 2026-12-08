@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="id">
-<!-- File preview sementara untuk melihat dan menguji starter Bang Motion di browser. Bukan bagian inti dari Agent Skill. -->
+<!-- File preview sementara untuk melihat dan menguji starter Explainer Motion di browser. Bukan bagian inti dari Agent Skill. -->
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bang Motion — Preview Sementara Agent Skill</title>
+  <title>Explainer Motion — Preview Sementara Agent Skill</title>
   <meta name="description"
-    content="Preview sementara untuk menguji starter explainer Bang Motion (Cartoon Stage, Continuous Action, dan Cartoon Collage).">
-  <meta property="og:title" content="Bang Motion — Preview Sementara Agent Skill">
+    content="Preview sementara untuk menguji starter explainer Explainer Motion (Cartoon Stage, Continuous Action, dan Cartoon Collage).">
+  <meta property="og:title" content="Explainer Motion — Preview Sementara Agent Skill">
   <meta property="og:description"
-    content="Preview sementara untuk menguji starter explainer Bang Motion (Cartoon Stage, Continuous Action, dan Cartoon Collage).">
+    content="Preview sementara untuk menguji starter explainer Explainer Motion (Cartoon Stage, Continuous Action, dan Cartoon Collage).">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
     :root {
@@ -336,9 +336,9 @@
   <div class="app">
     <aside>
       <div class="brand">
-        <img src="./icon.svg" alt="Bang Motion">
+        <img src="./icon.svg" alt="Explainer Motion">
         <div>
-          <h1>Bang Motion v2.1</h1>
+          <h1>Explainer Motion v2.2</h1>
           <p>Preview Sementara (Non-Core)</p>
         </div>
       </div>
@@ -355,7 +355,7 @@
         <div class="controls">
           <button class="btn" id="backGalleryBtn" type="button" style="display:none">← Kembali ke Galeri</button>
           <div class="ratio-group" id="ratioGroup"
-            title="Simulasi bingkai viewport 16:9 atau 9:16 (starter default berkoordinat 1920×1080)">
+            title="Uji bingkai 16:9 atau 9:16 (?ratio=9:16). Mode 9:16 mengubah kanvas &amp; Safe Area starter; adegan placeholder default disusun untuk 16:9 (susun ulang koordinat vertikal untuk produksi 9:16 nyata)">
             <button type="button" class="ratio-btn active" data-ratio="16:9">16:9</button>
             <button type="button" class="ratio-btn" data-ratio="9:16">9:16</button>
           </div>
@@ -365,7 +365,7 @@
         </div>
       </header>
       <div class="stage-wrap">
-        <iframe id="frame" title="Preview Sementara Bang Motion"></iframe>
+        <iframe id="frame" title="Preview Sementara Explainer Motion"></iframe>
         <div class="gallery-view" id="galleryView">
           <div class="gallery-grid" id="galleryGrid"></div>
         </div>
@@ -378,18 +378,21 @@
   { group: 'Starter Explainer', id: 'stage', name: 'Cartoon Stage (Kartun Panggung)', path: './assets/starter-cartoon-stage.html', desc: 'Satu panggung hidup per adegan, rig sendi aditif, zoom logaritmik, nol caption', supportsDebug: true },
   { group: 'Starter Explainer', id: 'action', name: 'Continuous Action (Aksi Kontinu)', path: './assets/starter-continuous-action.html', desc: 'Dunia parallax mengalir D(t), kabin speedometer, simulasi peta, odometer', supportsDebug: true },
   { group: 'Starter Explainer', id: 'collage', name: 'Cartoon Collage (Kartun Kolase)', path: './assets/starter-cartoon-collage.html', desc: 'Kertas krem dinamis, cutout ber-drop-shadow, polaroid/stempel, push-through', supportsDebug: true },
-  { group: 'Referensi Visual (SVG)', id: 'gallery', name: '8 Lembar Diagram Beranotasi', path: './references/visuals/', desc: 'Single source of truth visual untuk kamera/9:16, skala 1 H, detail tangan/kepala/rambut, Good vs Bad, dan 3 gaya', isGallery: true }
+  { group: 'Referensi Visual (SVG)', id: 'gallery', name: '11 Lembar Diagram Beranotasi', path: './references/visuals/', desc: 'Single source of truth visual v2.2: kamera/9:16, skala 1 H, Color Script/cahaya/kurva gerak, arsitektur 2.5D, pose duduk/prop, & 3 gaya', isGallery: true }
 ];
 
 const GALLERY = [
   ['shared-scale-perspective.svg', 'Lintas Gaya · Skala 1 H, Camera Angle, & Perspektif', 'Tangga proporsi 1 H (anak 0,68 H, sedan 0,87 H, pintu 1,24 H, gedung 3+ H), 4 sudut kamera & cakrawala, 2.5D & parallax.'],
+  ['shared-color-lighting-motion.svg', 'Lintas Gaya · Color Script 70–20–10, Cahaya, & Kurva Gerak', '4 preset palet 70–20–10, Light Direction Anchor, 2-tone split shading, & grafik kurva Anticipation → Overshoot → Settle.'],
+  ['shared-camera-composition.svg', 'Lintas Gaya · Kamera, Reframing, & Safe Area 9:16', 'Katalog shot WS/MS/MCU/CU, Rule of Thirds, Lead Room, kontras crop paksa vs tumpuk vertikal 9:16, & pola kamera.'],
+  ['shared-good-vs-bad.svg', 'Lintas Gaya · Perbandingan Baik vs Buruk (F-01..F-12)', 'Kontras visual langsung 12 pola gagal kanonik vs standar benar untuk kalibrasi perencanaan & validasi QC.'],
   ['stage-anatomy.svg', 'Cartoon Stage · Anatomi Panggung', '3 bidang kedalaman flat, garis tanah y=0, ch.sdJ, ≥10 benda bergerak, teks diegetik saja, zoom 1,08–1,95×.'],
-  ['stage-poses-expressions.svg', 'Cartoon Stage · Rig Aditif J(), Pose, & Ekspresi', 'Hierarki sendi aditif anti-lepas, rentang sudut anatomis, 6 siluet pose + anticipation, dan 6 ekspresi wajah.'],
-  ['stage-character-details.svg', 'Cartoon Stage · Tangan Berjari, Kepala 3 Sudut, & Rambut Berlapis', '6 gestur tangan (+Y), arsitektur 3 lapis pegang HP/prop (handBack → handSlot → handFront), kepala front/3/4/side, dan 6 arketipe rambut.'],
-  ['continuous-viewpoints-continuity.svg', 'Continuous Action · 7 Sudut Pandang & Aliran D(t)', 'Z-order #deepObjs di belakang subjek, 3 Subject Anchors, arah kiri→kanan, dan katalog 7 viewpoint full-frame.'],
-  ['collage-spatial-blueprints.svg', 'Cartoon Collage · Spatial World Map & Akresi', 'Grid zig-zag dx=2600/dy=1700, sizeWorld(), akresi 3–5 elemen, jeda +0.1s pasca-home(), dan .cut/.cut-body.'],
-  ['shared-camera-composition.svg', 'Lintas Gaya · Kamera, Framing, & Safe Area 9:16', 'Katalog shot WS/MS/MCU/CU, Rule of Thirds, Lead Room, zona aman vertikal .safe, dan pola gerak kamera.'],
-  ['shared-good-vs-bad.svg', 'Lintas Gaya · Perbandingan Baik vs Buruk (F-01..F-07)', 'Kontras visual langsung pola gagal vs standar benar untuk kalibrasi perencanaan & validasi QC.']
+  ['stage-poses-expressions.svg', 'Cartoon Stage · Rig Aditif J(), Pose, & Ekspresi', 'Hierarki sendi aditif anti-lepas, rentang sudut anatomis, 4 sudut pose, 6 siluet + anticipation, dan 6 ekspresi wajah.'],
+  ['stage-character-details.svg', 'Cartoon Stage · 9 Gestur Tangan, Turnaround 4 Sudut, & Rambut', '9 gestur tangan (+Y, carry vs grip HP), arsitektur 3 lapis (handBack → handSlot → handFront), rig ~5 kepala 4 sudut (front/3/4/side/back), & 6 arketipe rambut.'],
+  ['stage-environments-architecture.svg', 'Cartoon Stage · Arsitektur 2.5D, Interior, & Alam 2-Tone', 'Eksterior gable 2.5D benar vs penyok, panel rata di atap, interior Window-Depth (meja 0,44H / kursi 0,27H), & pohon 3 lapis.'],
+  ['stage-interactions-props.svg', 'Cartoon Stage · Pose Duduk/Tidur, Prop, & 2 Karakter', 'Anatomi sendi sit()/stand(), pose tidur, katalog 5 pola pemasangan prop handSlot, & komposisi eye-line 2 tokoh.'],
+  ['continuous-viewpoints-continuity.svg', 'Continuous Action · 7 Sudut Pandang, Kurva VK, & 9:16', 'Z-order #deepObjs, kurva kecepatan VK (>0 saat baca), pita aman 9:16, 3 Subject Anchors, & katalog 7 viewpoint full-frame.'],
+  ['collage-spatial-blueprints.svg', 'Cartoon Collage · Spatial World Map (16:9 & 9:16) & Akresi', 'Grid zig-zag 16:9 (2600/1700) & 9:16 (2200/2600 + .safe), sizeWorld(), akresi 3–5 elemen, jeda +0.1s pasca-home(), & .cut/.cut-body.']
 ];
 
 const navEl = document.getElementById('nav');
@@ -405,17 +408,28 @@ const reloadBtn = document.getElementById('reloadBtn');
 const directLink = document.getElementById('directLink');
 const backGalleryBtn = document.getElementById('backGalleryBtn');
 
-galleryGrid.innerHTML = GALLERY.map(([file, title, desc]) => `
-  <button type="button" class="card" data-svg="${file}" data-title="${title}" style="text-align:left;cursor:pointer">
-    <img src="./references/visuals/${file}" alt="${title}" loading="lazy">
-    <div class="card-body"><strong>${title}</strong><p>${desc}</p></div>
-  </button>
-`).join('');
-
-galleryGrid.querySelectorAll('.card').forEach(card => {
+galleryGrid.textContent = '';
+GALLERY.forEach(([file, title, desc]) => {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'card';
+  card.style.textAlign = 'left';
+  card.style.cursor = 'pointer';
+  const img = document.createElement('img');
+  img.src = `./references/visuals/${file}`;
+  img.alt = title;
+  img.loading = 'lazy';
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  const strong = document.createElement('strong');
+  strong.textContent = title;
+  const p = document.createElement('p');
+  p.textContent = desc;
+  body.append(strong, p);
+  card.append(img, body);
   card.addEventListener('click', () => {
-    const svgPath = `./references/visuals/${card.dataset.svg}`;
-    titleEl.textContent = card.dataset.title;
+    const svgPath = `./references/visuals/${file}`;
+    titleEl.textContent = title;
     pathEl.textContent = svgPath;
     galleryView.classList.remove('open');
     frameEl.classList.remove('portrait');
@@ -425,33 +439,41 @@ galleryGrid.querySelectorAll('.card').forEach(card => {
     directLink.style.display = 'inline-block';
     directLink.href = svgPath;
   });
+  galleryGrid.appendChild(card);
 });
 
 let current = ITEMS[0];
+let activeRatio = '16:9';
 
 function renderNav() {
   const groups = [...new Set(ITEMS.map(i => i.group))];
-  navEl.innerHTML = groups.map(group => {
-    const buttons = ITEMS.filter(i => i.group === group).map(item => `
-      <button type="button" class="item ${item.id === current.id ? 'active' : ''}" data-id="${item.id}">
-        <strong>${item.name}</strong>
-        <span>${item.desc}</span>
-      </button>
-    `).join('');
-    return `<div class="section-title">${group}</div>${buttons}`;
-  }).join('');
-
-  navEl.querySelectorAll('.item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = ITEMS.find(i => i.id === btn.dataset.id);
-      if (next) selectItem(next);
+  navEl.textContent = '';
+  groups.forEach(group => {
+    const heading = document.createElement('div');
+    heading.className = 'section-title';
+    heading.textContent = group;
+    navEl.appendChild(heading);
+    ITEMS.filter(i => i.group === group).forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `item${item.id === current.id ? ' active' : ''}`;
+      const strong = document.createElement('strong');
+      strong.textContent = item.name;
+      const span = document.createElement('span');
+      span.textContent = item.desc;
+      btn.append(strong, span);
+      btn.addEventListener('click', () => selectItem(item));
+      navEl.appendChild(btn);
     });
   });
 }
 
 function buildUrl(item) {
   if (item.isGallery) return item.path;
-  return item.supportsDebug && optDebug.checked ? `${item.path}?debug=1` : item.path;
+  const params = [];
+  if (item.supportsDebug && optDebug.checked) params.push('debug=1');
+  if (activeRatio === '9:16') params.push('ratio=9:16');
+  return params.length ? `${item.path}?${params.join('&')}` : item.path;
 }
 
 function loadCurrent() {
@@ -474,6 +496,7 @@ function loadCurrent() {
   pathEl.textContent = url;
   galleryView.classList.remove('open');
   frameEl.style.display = 'block';
+  frameEl.classList.toggle('portrait', activeRatio === '9:16');
   reloadBtn.style.display = 'inline-block';
   directLink.style.display = 'inline-block';
   directLink.href = url;
@@ -490,7 +513,8 @@ ratioGroup.querySelectorAll('.ratio-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     ratioGroup.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    frameEl.classList.toggle('portrait', btn.dataset.ratio === '9:16');
+    activeRatio = btn.dataset.ratio === '9:16' ? '9:16' : '16:9';
+    loadCurrent();
   });
 });
 

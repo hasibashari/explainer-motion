@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="id">
-<!-- Dibuat dengan Bang Motion Skill v2.1.0 oleh Bang Tutorial (https://youtube.com/bangtutorial) · MIT -->
+<!-- Dibuat dengan Explainer Motion Skill v2.2.0 · MIT -->
 
 <head>
   <meta charset="utf-8">
-  <title>Bang Motion — Starter Continuous Action (Aksi Kontinu)</title>
+  <title>Explainer Motion — Starter Continuous Action (Aksi Kontinu)</title>
   <!--
-  GAYA 2: CONTINUOUS ACTION / AKSI KONTINU (baca: references/continuous-action.md, visuals/continuous-viewpoints-continuity.svg, & visuals/shared-scale-perspective.svg).
+  GAYA 2: CONTINUOUS ACTION / AKSI KONTINU (baca: references/continuous-action.md, references/visuals/continuous-viewpoints-continuity.svg, references/visuals/shared-scale-perspective.svg, & references/visuals/shared-color-lighting-motion.svg).
   CARA PAKAI OLEH AI AGENT (LANGKAH 4):
     - Salin berkas ini sebagai fondasi index.html output user.
     - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
@@ -17,6 +17,7 @@
     - Angka besar di #side berdiri di lapisan #deepObjs (di belakang subjek) agar tersapu keluar.
     - Arah layar konsisten kiri → kanan di #side dan #map; dunia tetap mengalir (~35–45%) saat angka dibaca.
     - Skala 1 H & parallax berbasis jarak: faktor strip() berjenjang (0.16 → 0.36 → 0.64 → 0.95 → 1.40) + perspektif 1-titik di #cabin.
+    - Mandiri tanpa server lokal, tetapi butuh koneksi internet saat pertama dibuka untuk GSAP 3.12.5 (SRI integrity + pesan ramah bila offline) & Google Fonts (tersedia font sistem cadangan).
   Autoplay + loop TANPA player; ?debug=1 panel scrub + QC HUD; ?clean=1 tahan di frame 0.
 -->
   <link
@@ -50,7 +51,7 @@
       height: 1080px;
       overflow: hidden;
       background: var(--sky);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink)
     }
 
@@ -69,7 +70,7 @@
     }
 
     .big {
-      font-family: 'Unbounded', sans-serif;
+      font-family: 'Unbounded', 'Arial Black', 'Impact', system-ui, sans-serif;
       font-weight: 900;
       font-variant-numeric: tabular-nums
     }
@@ -203,6 +204,28 @@
       background: #4c1d24;
       color: #fca5a5
     }
+
+    #dBeat {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      display: none;
+      max-width: min(92vw, 860px);
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(14, 16, 22, .88);
+      border: 1px solid rgba(56, 189, 248, .35);
+      color: #e2e8f0;
+      font: 500 12.5px/1.35 system-ui;
+      z-index: 50;
+      text-align: center
+    }
+
+    #dBeat strong {
+      color: #38bdf8;
+      margin-right: 6px
+    }
   </style>
 </head>
 
@@ -284,6 +307,7 @@
       </div>
     </div>
     <div id="safeGuide"></div>
+    <div id="dBeat"></div>
     <div id="dbg">
       <button id="dPlay" type="button">Jeda</button>
       <input id="dScrub" type="range" min="0" max="1000" value="0">
@@ -295,10 +319,17 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
-    /* [KANVAS — 16:9 (1920×1080) | 9:16 (1080×1920)] */
-const W=1920,H=1080;
+    if(typeof gsap==='undefined'){const st=document.getElementById('stage');if(st){st.textContent='';const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;padding:48px;text-align:center;background:#0f172a;color:#f8fafc;font:600 28px/1.5 system-ui,-apple-system,sans-serif';d.textContent='GSAP 3.12.5 gagal dimuat dari CDN. Buka berkas ini dengan koneksi internet saat pertama kali agar library animasi termuat di cache browser.';st.appendChild(d);}throw new Error('GSAP 3.12.5 tidak tersedia (offline atau diblokir CDN).');}
+    /* [KANVAS — Ubah DEFAULT_RATIO ke '9:16' untuk Reels/Shorts (1080×1920), atau '16:9' (1920×1080)] */
+const DEFAULT_RATIO='16:9';
+const q=new URLSearchParams(location.search);
+const RATIO=(q.get('ratio')||DEFAULT_RATIO)==='9:16'?'9:16':'16:9';
+const W=RATIO==='9:16'?1080:1920,H=RATIO==='9:16'?1920:1080;
+document.documentElement.dataset.ratio=RATIO;
 
 /* ============================================================================
    [ENGINE — PERTAHANKAN 100%]
@@ -320,9 +351,15 @@ function wobj(parent,f,x0,t0,w,t1=1e9){const g=S('g',{visibility:'hidden'},paren
    [CONTOH PLACEHOLDER — GANTI 100% DENGAN SUBJEK, VK, PETA, & KOREOGRAFI USER]
    ============================================================================ */
 const DUR=22;
+/* [DEBUG VO BEATS — Hanya tampil di HUD ?debug=1 untuk verifikasi sinkronisasi vo-script.md, 100% tersembunyi di mode normal & ?clean=1] */
+const BEATS=[
+  {t:0,label:'View 1 · #side',vo:'Kereta melaju nonstop menembus jalur viaduk dengan dunia parallax yang mengalir tanpa pernah membeku.'},
+  {t:7.6,label:'View 2 · #cabin',vo:'Masuk ke ruang kemudi, speedometer dan odometer digital membaca kecepatan secara langsung.'},
+  {t:13.8,label:'View 3 · #map',vo:'Pada simulasi peta lintas kota, rute tergambar mulus dari barat ke timur hingga titik tujuan.'}
+];
 const SUBJECT={body:'#f8fafc',shade:'#dce4f0',ink:'#162542',accent:'#e63946',glass:'#2563eb',wheel:'#d8dee9'};
 const VK=[[0,560],[1.6,960],[4.2,440],[6.4,440],[7.8,1140],[16.0,940],[19.5,420],[DUR+1,420]];
-const vAt=t=>{for(let i=1;i<VK.length;i++){if(t<=VK[i][0]){const [t0,v0]=VK[i-1],[t1,v1]=VK[i];return v0+(v1-v0)*(t-t0)/(t1-t0);}}return 0;};
+const vAt=t=>{for(let i=1;i<VK.length;i++){if(t<=VK[i][0]){const [t0,v0]=VK[i-1],[t1,v1]=VK[i];return v0+(v1-v0)*(t-t0)/(t1-t0);}}return VK.at(-1)[1];};
 const DT=1/240,DA=[0];for(let i=1;i<=(DUR+1)/DT;i++)DA[i]=DA[i-1]+vAt(i*DT)*DT;
 const D=t=>{const i=Math.max(0,Math.min(DA.length-2,t/DT)),k=Math.floor(i);return DA[k]+(DA[k+1]-DA[k])*(i-k);};
 
@@ -474,7 +511,7 @@ const views=[$('#side'),$('#cabin'),$('#map')],view={side:$('#side'),cabin:$('#c
 tl.set(view.side,{autoAlpha:1,y:0,filter:'blur(0px)'},0);
 tl.set([view.cabin,view.map],{autoAlpha:0},0);
 function whip(t,from,to,dir=1){
-  tl.to(from,{y:-120*dir,filter:'blur(18px)',duration:.28,ease:'power2.in'},t);
+  tl.fromTo(from,{y:0,filter:'blur(0px)'},{y:-120*dir,filter:'blur(18px)',duration:.28,ease:'power2.in',immediateRender:false},t);
   tl.set(from,{autoAlpha:0,y:0,filter:'none'},t+.28);
   tl.fromTo(to,{autoAlpha:1,y:120*dir,filter:'blur(18px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.36,ease:'power3.out',immediateRender:false},t+.28);
 }
@@ -515,41 +552,81 @@ function render(){
 }
 gsap.ticker.add(render);
 
-const q=new URLSearchParams(location.search);
 function activeViewName(){const v=views.find(el=>parseFloat(getComputedStyle(el).opacity)>.2&&getComputedStyle(el).visibility!=='hidden');return v?v.dataset.view:'-';}
+function beatAt(t){let b=BEATS[0];for(const x of BEATS)if(t>=x.t)b=x;return b;}
 function start(){tl.play(0);}
 tl.eventCallback('onComplete',()=>start());
+gsap.ticker.add(()=>{if(!tl.paused()&&tl.time()>=DUR)start();});
+
+function effectiveFontPx(el){
+  const raw=parseFloat(el.getAttribute('font-size')||getComputedStyle(el).fontSize);
+  if(!Number.isFinite(raw))return 0;
+  let scale=1,n=el;
+  while(n&&n.id!=='stage'){
+    if(n.id!=='sideCam'&&n.id!=='mapCam'&&!n.classList.contains('view')){
+      const tr=getComputedStyle(n).transform;
+      if(tr&&tr!=='none'){const m=new DOMMatrix(tr);const s=Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d));if(s>0.01)scale*=s;}
+      else{const attr=n.getAttribute('transform');if(attr){for(const k of attr.matchAll(/scale\(\s*([+-]?[\d.]+)(?:[\s,]+([+-]?[\d.]+))?\s*\)/g)){const sx=Math.abs(parseFloat(k[1])),sy=k[2]!==undefined?Math.abs(parseFloat(k[2])):sx,s=Math.min(sx,sy);if(Number.isFinite(s)&&s>0.01)scale*=s;}}}
+    }
+    n=n.parentElement;
+  }
+  return raw*scale;
+}
 
 function runAudit(){
   const issues=[],prevT=tl.time(),wasPaused=tl.paused();
-  $('#stage').querySelectorAll('text, .kick').forEach(el=>{const sz=parseFloat(el.getAttribute('font-size')||getComputedStyle(el).fontSize);
-    if(sz<30)issues.push(`Teks "${el.textContent.trim()}" berukuran ${sz}px (< 30px)`);});
+  if($('#stage').querySelector('section'))issues.push('Terdeteksi elemen <section> di dalam #stage (F-01: larangan pola slide)');
   if($('#stage').querySelector('.view [visibility="visible"]'))issues.push('Terdeteksi visibility="visible" pada anak .view (pakai removeAttribute agar tidak tembus antar-view)');
   let frozenReported=false,multiReported=false;
+  const stR=RATIO==='9:16'?$('#stage').getBoundingClientRect():null,seenSafe=new Set(),maxEff=new Map();
+  const txtNodes=[...$('#stage').querySelectorAll('text, .kick')];
   for(let i=0;i<=40;i++){
     const t=(DUR*i)/40;window.OPENER.seek(t);
+    txtNodes.forEach(el=>{const sz=effectiveFontPx(el);if(sz>(maxEff.get(el)||0))maxEff.set(el,sz);});
     const visViews=views.filter(el=>parseFloat(getComputedStyle(el).opacity)>.2&&getComputedStyle(el).visibility!=='hidden');
     if(!multiReported&&visViews.length>1){issues.push(`${visViews.length} view terlihat bersamaan pada t=${t.toFixed(2)}s`);multiReported=true;}
-    if(!frozenReported&&visViews.some(el=>el.dataset.view==='side')&&vAt(t)<=0){issues.push(`Kecepatan dunia vAt(${t.toFixed(2)}s) <= 0 di #side (F-04: dunia tidak boleh beku)`);frozenReported=true;}
+    if(!frozenReported&&visViews.some(el=>el.dataset.view==='side')&&vAt(t)<=0){issues.push(`Kecepatan dunia vAt(${t.toFixed(2)}s) <= 0 di #side (F-08: dunia tidak boleh beku)`);frozenReported=true;}
+    if(stR){
+      const checkSafe=(el,tag)=>{
+        if(getComputedStyle(el).visibility==='hidden'||parseFloat(getComputedStyle(el).opacity)<=.1)return;
+        const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+        if(r.right<stR.left||r.left>stR.right||r.bottom<stR.top||r.top>stR.bottom)return;
+        const topP=(r.top-stR.top)/stR.height,botP=(r.bottom-stR.top)/stR.height,rightP=(r.right-stR.left)/stR.width;
+        const lbl=el.textContent.trim().slice(0,18),k=`${tag}:${lbl}`;
+        if((topP<0.099||botP>0.879||rightP>0.84)&&!seenSafe.has(k)){
+          seenSafe.add(k);issues.push(`9:16 Safe Area (${tag} t=${t.toFixed(2)}s): teks "${lbl}" masuk zona UI (F-11)`);
+        }
+      };
+      $('#stage').querySelectorAll('.kick').forEach(el=>{
+        const host=el.closest('.top')||el;
+        if(parseFloat(getComputedStyle(host).opacity)>.1)checkSafe(el,'ui');
+      });
+      visViews.forEach(v=>v.querySelectorAll('text').forEach(el=>checkSafe(el,v.dataset.view)));
+    }
   }
+  txtNodes.forEach(el=>{const sz=maxEff.get(el)||0;
+    if(sz<30)issues.push(`Teks "${el.textContent.trim()}" berukuran efektif ${sz.toFixed(1)}px (< 30px pasca-transform/.safe, F-11)`);});
   window.OPENER.seek(prevT);if(!wasPaused)tl.play();
-  console.group('[Bang Motion Audit — Continuous Action v2.1]');
-  if(!issues.length)console.log('LOLOS: satu view aktif di seluruh durasi, vAt(t) > 0, nol visibility leak, semua teks ≥ 30px.');
+  console.group('[Explainer Motion Audit — Continuous Action v2.2]');
+  if(!issues.length)console.log(`LOLOS (${RATIO}): satu view aktif di seluruh durasi, nol <section>, vAt(t) > 0, nol visibility leak, semua teks efektif ≥ 30px.`);
   else issues.forEach(m=>console.warn(m));
   console.groupEnd();
   return issues;
 }
-window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);render();},play:start,audit:runAudit};
+window.OPENER={W,H,RATIO,DURATION:DUR,BEATS,tl,ready:false,seek(t){tl.pause(t,false);render();},play:start,audit:runAudit};
 
 addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
 if(q.has('debug')){
-  const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide');
-  dbg.style.display='flex';let drag=false;
+  const dbg=$('#dbg'),sc=$('#dScrub'),ck=$('#dClock'),info=$('#dInfo'),res=$('#dRes'),safe=$('#safeGuide'),beatEl=$('#dBeat');
+  const beatLbl=document.createElement('strong'),beatTxt=document.createTextNode('');
+  beatEl.textContent='';beatEl.append(beatLbl,beatTxt);let lastBeat=null;
+  dbg.style.display='flex';if(BEATS.length)beatEl.style.display='block';let drag=false;
   gsap.ticker.add(()=>{
     if(!drag)sc.value=String(tl.time()/DUR*1000);
     ck.textContent=tl.time().toFixed(2)+'s';
     $('#dPlay').textContent=tl.paused()?'Putar':'Jeda';
-    info.textContent=`view: ${activeViewName()} · ${Math.round(vAt(tl.time()))} px/s`;
+    info.textContent=`view: ${activeViewName()} · ${Math.round(vAt(tl.time()))} px/s · ${RATIO}`;
+    const b=beatAt(tl.time());if(b&&b!==lastBeat){lastBeat=b;beatLbl.textContent=b.label;beatTxt.nodeValue=b.vo;}
   });
   sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});
   addEventListener('pointerup',()=>drag=false);

@@ -22,7 +22,7 @@
 
   <!-- Header -->
   <text x="36" y="40" class="title">CONTINUOUS ACTION — 7 SUDUT PANDANG, ARAH GERAK, &amp; ALIRAN D(t)</text>
-  <text x="36" y="60" class="sub">Standar kanonik v2.1 · 100% full-frame per sudut pandang (NOL dashboard inset), angka hidup di #deepObjs, arah layar konsisten kiri → kanan</text>
+  <text x="36" y="60" class="sub">Standar kanonik v2.2 · 100% full-frame per sudut pandang (NOL dashboard inset), kurva VK &gt; 0, #deepObjs, &amp; arah kiri → kanan</text>
   <rect x="1030" y="22" width="214" height="32" rx="6" fill="#1e293b" stroke="#f97316" stroke-width="1.2"/>
   <text x="1137" y="42" text-anchor="middle" class="mono">ID: VIS-CONT-VIEW</text>
 
@@ -72,26 +72,31 @@
     <text x="20" y="264" class="note">• <tspan fill="#f8fafc" font-weight="700">Saat angka dibaca:</tspan> Turunkan kecepatan VK ke ~35–45% agar dunia TETAP mengalir (dilarang berhenti total seperti slide).</text>
   </g>
 
-  <!-- Top Right: 3 Subject Anchor Locks -->
+  <!-- Top Right: 3 Subject Anchors + VK Curve -->
   <g id="panel-anchors" transform="translate(836, 80)">
     <rect class="card" width="408" height="286" rx="12"/>
-    <text x="20" y="28" class="h2">2. Kunci Identitas Subjek (Lintas View)</text>
-    <text x="20" y="48" class="note">Wajib konsisten di semua sudut pandang agar tidak membingungkan:</text>
+    <text x="20" y="28" class="h2">2. Kunci Subjek &amp; Kurva Kecepatan VK (&gt; 0)</text>
 
-    <rect x="20" y="66" width="368" height="58" rx="8" fill="#0f172a" stroke="#f97316"/>
-    <circle cx="46" cy="95" r="14" fill="#f8fafc" stroke="#f97316" stroke-width="4"/>
-    <text x="72" y="88" class="lbl">1. Warna Bodi + Garis Aksen (--accent)</text>
-    <text x="72" y="106" class="note">Dipakai seragam di #side, jarum #cabin, &amp; titik #map.</text>
+    <rect x="20" y="42" width="368" height="44" rx="7" fill="#0f172a" stroke="#f97316"/>
+    <circle cx="42" cy="64" r="10" fill="#f8fafc" stroke="#f97316" stroke-width="3"/>
+    <text x="62" y="60" class="lbl">1. Warna Bodi + --accent · 2. Siluet Khas</text>
+    <text x="62" y="76" class="note">Konsisten di #side, #cabin, &amp; #map (arah kiri → kanan).</text>
 
-    <rect x="20" y="136" width="368" height="58" rx="8" fill="#0f172a" stroke="#38bdf8"/>
-    <path d="M32 172 L46 154 L62 154 L68 172 Z" fill="#38bdf8"/>
-    <text x="72" y="158" class="lbl">2. Siluet Khas yang Terbaca Instan</text>
-    <text x="72" y="176" class="note">Moncong/helm/bodi sama dari samping maupun depan.</text>
+    <!-- Mini VK Speed Curve Graph -->
+    <rect x="20" y="96" width="368" height="122" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="32" y="114" class="mono">KURVA VK(t): MELAMBAT ~45% SAAT BACA, NOL BEKU</text>
+    <line x1="42" y1="194" x2="372" y2="194" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="370" y="189" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="#fca5a5">v = 0 (DILARANG)</text>
+    <path d="M44 166 L96 132 L148 164 L216 164 L262 126 L366 144" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="144" y="122" width="76" height="70" fill="#f59e0b" opacity="0.14"/>
+    <text x="182" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#fde68a">FASE BACA</text>
+    <text x="182" y="152" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#86efac">440 px/s</text>
+    <text x="44" y="210" class="note">D(t) = integral vAt(t) · 100% deterministik saat scrub</text>
 
-    <rect x="20" y="206" width="368" height="58" rx="8" fill="#0f172a" stroke="#22c55e"/>
-    <path d="M34 236 L58 236" stroke="#22c55e" stroke-width="3" marker-end="url(#arr-green)"/>
-    <text x="72" y="228" class="lbl">3. Arah Layar + Transisi Palet paletteAt()</text>
-    <text x="72" y="246" class="note">Peta mengalir dominan kiri → kanan selaras #side.</text>
+    <!-- 9:16 Safe Subject Band -->
+    <rect x="20" y="228" width="368" height="44" rx="7" fill="#0f172a" stroke="#22c55e"/>
+    <text x="32" y="247" class="mono" fill="#86efac">MODE 9:16 (DEFAULT_RATIO='9:16'):</text>
+    <text x="32" y="263" class="note">Taruh subjek &amp; angka di pita y = 32%–64% (bebas UI kanan/bawah).</text>
   </g>
 
   <!-- Bottom Full Width: 7 Viewpoints Catalog & Rhythm Chain -->

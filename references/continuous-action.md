@@ -1,7 +1,7 @@
 # Continuous Action — Panduan Lengkap (Aksi Kontinu)
 
 Starter resmi: **`assets/starter-continuous-action.html`** · Diagram visual: **`references/visuals/continuous-viewpoints-continuity.svg`** · Studi kasus: **`examples/case-continuous-action.md`**.
-Cocok untuk explainer tentang kecepatan, rute, transportasi, olahraga, energi, manufaktur, atau alur proses di mana fakta disampaikan **tanpa menghentikan aksinya**. Dapat dibangun 100% dengan SVG vektor prosedural di JS tanpa bergantung pada gambar generate eksternal. **Larangan kritis (`F-03` — `examples/good-vs-bad.md`):** Jangan menempelkan mini-map atau gauge speedometer mengambang di atas `#side`; setiap sudut pandang wajib mengisi 100% frame lewat `whip()`.
+Cocok untuk explainer tentang kecepatan, rute, transportasi, olahraga, energi, manufaktur, atau alur proses di mana fakta disampaikan **tanpa menghentikan aksinya**. Dapat dibangun 100% dengan SVG vektor prosedural di JS tanpa bergantung pada gambar generate eksternal. **Larangan kritis (`F-07` — `references/anti-ppt.md`):** Jangan menempelkan mini-map atau gauge speedometer mengambang di atas `#side`; setiap sudut pandang wajib mengisi 100% frame lewat `whip()`.
 
 ---
 
@@ -65,15 +65,15 @@ Agar penonton langsung mengenali bahwa seluruh sudut pandang masih menceritakan 
 - **Adaptasi `9:16` (`1080×1920`):** Mengubah `W = 1080, H = 1920` saja akan memotong geometri `1920×1080` bawaan starter (`#cabin` kanan di `x = 1380` & hero di `HX = 1400`). Wajib sesuaikan ketiga view secara vertikal:
   - **`#side`:** Pindahkan posisi subjek ke `HX ≈ 660–720, HY ≈ 1240–1320`, perpanjang langit (`y: -300..1200`) & tanah/viaduk mengisi `H = 1920`, dan letakkan angka `#deepObjs` di `y ≈ 580–820` (bebas dari zona atas `190 px` & strip UI kanan `160 px`).
   - **`#cabin`:** Susun ulang kokpit dalam `viewBox="0 0 1080 1920"` — kaca depan panoramik di setengah atas (`x: 60..1020, y: 210..960`), speedometer utama terpusat di `(540, 1270)`, dan panel daya/status ditumpuk berdampingan di bawahnya (`y: 1410–1590`, lebar total `≤ 840 px` agar bebas dari margin bawah `230 px` & strip UI kanan).
-  - **`#map` & `#ui`:** Arahkan titik tengah `mapCam` ke `(540, 960)` dan posisikan `#numA` pada `top: 220px` (di bawah zona bahaya atas `190 px`) dengan font proporsional `≤ 150 px`. Verifikasi seluruh view memakai tombol **Safe** di `?debug=1`.
+  - **`#map` & `#ui`:** Arahkan titik tengah `mapCam` ke `(540, 960)` dan posisikan `#numA` pada `top: 220px` (di bawah zona bahaya atas `190 px`) dengan font proporsional `≤ 150 px` (seluruh teks tetap **efektif `≥ 30 px`**, atau `≥ 39 px` pra-scale bila memakai `.safe`, `F-11`). Verifikasi seluruh view memakai tombol **Safe** di `?debug=1`.
 
 ---
 
 ## Checklist QC Khusus Continuous Action
 
-- [ ] Jalankan `?debug=1` → klik **Audit**: nol teks `< 30 px` dan nol konflik view
-- [ ] Scrub mundur-maju melewati setiap `whip()` — tidak ada dua `<div class="view">` tampil bersamaan atau objek view lama tembus ke view baru
-- [ ] Subjek utama konsisten warna, siluet, arah gerak, dan proporsi terhadap tiang/pohon/jembatan (`F-04` & `F-07` lolos)
+- [ ] Jalankan `?debug=1` → klik **Audit**: nol teks efektif `< 30 px` (`F-11`), nol `<section>` (`F-01`), nol konflik view, `vAt(t) > 0` (`F-08`), dan (jika `DEFAULT_RATIO='9:16'`) nol `.kick` maupun `<text>` pada view aktif masuk zona UI
+- [ ] Scrub mundur-maju melewati setiap `whip()` — tidak ada dua `<div class="view">` tampil bersamaan, objek view lama tidak tembus, dan strip `BEATS` (`?debug=1`) sinkron dengan `vo-script.md`
+- [ ] Subjek utama konsisten warna, siluet, arah gerak, dan proporsi terhadap tiang/pohon/jembatan (`F-08` & `F-12` lolos)
 - [ ] Pemisahan kedalaman *Color Script* & arah cahaya/pantulan kaca konsisten antar lapis parallax dan lintas sudut pandang (`#side`, `#cabin`, `#map`, dll.)
 - [ ] Tidak ada 3 adegan berturut-turut dengan sudut pandang yang sama (minimal memakai 3 sudut/instrumen berbeda pada video ≥ 45 detik)
 - [ ] Dunia tetap mengalir (kecepatan > 0 atau melambat ~40%) saat angka/fakta ditampilkan — tidak ada detik yang beku total
