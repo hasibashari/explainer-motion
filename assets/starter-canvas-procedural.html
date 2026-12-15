@@ -131,20 +131,27 @@
       bottom: 18px;
       transform: translateX(-50%);
       display: none;
-      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: calc(100vw - 24px);
+      gap: 8px 10px;
       align-items: center;
       padding: 9px 14px;
       border-radius: 12px;
-      background: rgba(14, 16, 22, .92);
-      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(14, 16, 22, .86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
       color: #d7deec;
       font: 12.5px system-ui;
       z-index: 50;
-      white-space: nowrap;
+      user-select: none;
     }
 
     #dbg input {
-      width: 300px;
+      width: clamp(120px, 28vw, 300px);
+      accent-color: #38bdf8;
+      cursor: pointer;
     }
 
     #dbg span {
@@ -159,10 +166,23 @@
       padding: 4px 9px;
       font: inherit;
       cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
     }
 
     #dbg button:hover {
       border-color: #5ea0ff;
+    }
+
+    #dbg button:focus-visible,
+    #dbg input:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    #dbg button[aria-pressed="true"] {
+      background: #1e3a5f;
+      border-color: #38bdf8;
+      color: #bae6fd;
     }
 
     .badge {
@@ -215,15 +235,15 @@
       <div class="tag-title" id="titleLbl">Aliran Partikel Deterministik</div>
     </div>
     <div id="safeGuide"></div>
-    <div id="dBeat"></div>
-    <div id="dbg">
+    <div id="dBeat" aria-live="polite"></div>
+    <div id="dbg" role="region" aria-label="Kontrol Debug Animasi">
       <button id="dPlay" type="button">Jeda</button>
-      <input id="dScrub" type="range" min="0" max="1000" value="0">
+      <input id="dScrub" type="range" min="0" max="1000" value="0" aria-label="Geser waktu animasi">
       <span id="dClock">0.00s</span>
       <span class="badge ok" id="dInfo">canvas-2d</span>
-      <button id="dSafe" type="button">Safe</button>
+      <button id="dSafe" type="button" aria-pressed="false">Safe</button>
       <button id="dAudit" type="button">Audit</button>
-      <span class="badge" id="dRes" style="display:none"></span>
+      <span class="badge" id="dRes" style="display:none" aria-live="polite"></span>
     </div>
   </div>
 
@@ -447,7 +467,7 @@ if(q.has('debug')){
   addEventListener('pointerup',onPtrUp);
   sc.addEventListener('input',()=>{window.OPENER.seek(sc.value/1000*DUR);});
   $('#dPlay').onclick=()=>playing?pause():play(false);
-  $('#dSafe').onclick=()=>{safe.style.display=safe.style.display==='block'?'none':'block';};
+  $('#dSafe').onclick=()=>{const show=safe.style.display!=='block';safe.style.display=show?'block':'none';$('#dSafe').setAttribute('aria-pressed',String(show));};
   $('#dAudit').onclick=()=>{const iss=runAudit();res.style.display='inline-block';res.textContent=iss.length?`${iss.length} Peringatan`:'QC Lolos';res.className='badge '+(iss.length?'warn':'ok');};
 }
 

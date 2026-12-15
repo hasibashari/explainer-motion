@@ -1,12 +1,12 @@
 # Anti-PPT — Sumber Tunggal Pola Kegagalan (`F-01..F-10`) & Hukum Desain
 
-Dokumen ini adalah **satu-satunya sumber kebenaran (*single source of truth*)** untuk definisi kode kegagalan **`F-01` s.d. `F-10`**. Semua dokumen lain (`SKILL.md`, `examples/good-vs-bad.md`, `templates/qc-audit-scorecard.md`, dan `runAudit()` di starter) merujuk ke kode kanonik ini.
+Dokumen ini adalah **satu-satunya sumber kebenaran (*single source of truth*)** untuk definisi kode kegagalan **`F-01` s.d. `F-10`**. Semua dokumen lain (`SKILL.md` dan `runAudit()` di starter) merujuk ke kode kanonik ini.
 
 ## Kenapa Animasi Web Sering Jatuh ke Pola Slide
 
 Model terbiasa menyusun informasi seperti dokumen: judul → sub-judul → daftar poin → kotak pendukung. Struktur itu bagus untuk slide, tetapi mematikan ritme video. Dalam explainer motion graphic, **dunia dan aksi visual** adalah pembawa cerita utama; teks (bila dipakai) hanya menjadi penegas.
 
-> **Referensi Visual & Contoh:** Lihat **`references/visuals/shared-good-vs-bad.svg`**, **`references/visuals/shared-scale-perspective.svg`**, **`examples/good-vs-bad.md`**, dan **`examples/before-after.md`**.
+> **Referensi Ringkas & Contoh:** Lihat **`references/visuals-digest.md`** dan **`examples/before-after.md`**.
 
 ## Tabel Kanonik 10 Pola Kegagalan (`F-01..F-10`) → Perbaikan → Cek `?debug=1`
 
