@@ -3,10 +3,10 @@ name: explainer-motion
 description: Build deterministic code-based animated explainer videos and motion graphics in HTML/CSS/WAAPI, Inline SVG + GSAP pseudo-2.5D, Canvas 2D procedural, and modular WebGL2/GLSL/Three.js (16:9 & 9:16). Use when the user asks to create or fix an "explainer video", "motion graphic", "kinetic typography", "animated explainer", "procedural canvas animation", "cartoon stage", "continuous action", "video penjelasan", "kartun edukasi", "tipografi kinetik", or web animations that feel like static PowerPoint slides.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
-# Explainer Motion — Multi-Engine Code-Based Video Skill (v3.0.0)
+# Explainer Motion — Multi-Engine Code-Based Video Skill (v3.1.0)
 
 > **[WAJIB — PROTOKOL 2 FASE / HARD STOP GATE]**
 > 1. **Proyek Baru — Wajib 2 Fase (Minimal 2 Giliran Chat):**
@@ -20,7 +20,7 @@ metadata:
 Dokumen ini adalah **router utama** dan **satu-satunya berkas wajib di giliran awal** (pemuatan bertahap untuk menjaga konteks ramping):
 - **Langkah 0 (Intake):** Cukup baca **`SKILL.md` ini** (tabel *Tech Selection Gate* Tier 1–6 sudah tertanam di bawah).
 - **Fase 1 (Pra-Produksi — ketat `≤ 4 berkas tambahan`):** Muat `references/explainer-core.md` + `templates/production-brief.md` + **1 berkas jalur utama** (`references/cartoon-stage.md` / `references/continuous-action.md` / `references/tech-selection-matrix.md`) + **maks. 1 berkas kondisional** (`references/asset-consistency.md` jika ada multi-tokoh/referensi eksternal, atau `references/webgl-three-standards.md` untuk Tier 4–5). *(Tidak perlu memuat `reference-index.md` bila resep di sini sudah cukup.)*
-- **Fase 2 (Bangun Output — Hemat Token & Anti-Copy Bias):** Muat starter resmi di `assets/` (atau `references/webgl-three-standards.md` untuk Tier 4–5) + **`references/visuals-digest.md`** *(ringkasan 10 diagram tanpa koordinat/hex mentah — hemat >95% token & cegah Copy Bias)*. Muat maksimal **1 berkas** `references/visuals/*.svg` mentah *hanya* jika agent memiliki kapabilitas *vision* dan butuh inspeksi spasial khusus.
+- **Fase 2 (Bangun Output — Hemat Token & Anti-Copy Bias):** Muat starter resmi di `assets/` (atau `references/webgl-three-standards.md` untuk Tier 4–5) + **`references/visuals-digest.md`** *(ringkasan semantik 10 panduan visual `VIS-*` dalam format Markdown tanpa koordinat/hex mentah — hemat >95% token & cegah Copy Bias)*.
 - **Fase 2 (3 Audit Independen / Revisi):** Muat `references/anti-ppt.md` (sumber tunggal `F-01..F-10`) + `templates/qc-audit-scorecard.md` (+ `examples/good-vs-bad.md` / `examples/before-after.md` bila perlu).
 
 ## 1. Decision Tree & *Tech Selection Gate* (Right-Sizing Multi-Engine · Tier 1–6)
@@ -44,7 +44,7 @@ Jika user belum menyebutkannya, ajukan **SATU pertanyaan ringkas** (lewati yang 
 2. **Rasio:** `16:9` *(default — layar/YouTube)* · `9:16` *(Reels/TikTok/Shorts)*.
 3. **Durasi:** bebas sesuai kebutuhan (contoh umum: `15 dtk`, `30 dtk`, `60 dtk` *default*, `90 dtk`, atau durasi khusus mengikuti rumus `2,2–2,5 kata/dtk`).
 
-*Tidak perlu ditanyakan:* audio (output visual murni, `vo-script.md` disiapkan untuk sinkronisasi manual di video editor), caption (nol subtitle bawah di Stage), dan player (autoplay + loop tanpa kontrol; `?clean=1` tahan frame 0; `?debug=1` QC HUD).
+*Tidak perlu ditanyakan:* audio (mode `?clean=1` senyap murni; `const SFX` memuat URL/CDN audio *open-source* CC0 via `HTMLAudioElement`, dapat diuji di `?debug=1` lewat tombol `Audio: Mati/Aktif`), caption (nol subtitle bawah di Stage), dan player (autoplay + loop tanpa kontrol; `?clean=1` tahan frame 0; `?debug=1` QC HUD). Untuk durasi `> 90 dtk` / `> 6 panggung`, rekomendasikan **Mode *Multi-Chapter*** (`ch01-*.html`..`chNN-*.html`, 3–5 panggung/bab + `shared-assets.js`).
 
 ## 2. Protokol Validasi Referensi Visual, Pseudo-2.5D, Identity Lock, & Anti-Copy
 
@@ -62,7 +62,7 @@ Jangan memuat seluruh folder `references/` atau `examples/` sekaligus, **dilaran
      - **Identitas Inti (TIDAK BOLEH HILANG):** siluet primer, komponen fungsional wajib, proporsi relatif terhadap `1 H` (`342 px`), dan sumbu/mekanika gerak fisik.
      - **Lapisan Gaya (DIADAPTASI KE TEMA PROYEK):** palet *Color Script 70–20–10*, penyederhanaan bentuk vektor, *2-tone split shading* searah cahaya, dan *micro-geometry* sesuai gaya terpilih.
    - **Dilarang** menghapus bagian pengenal objek demi tema (mis. kipas wajib mempertahankan *hub*, bilah berkurva/meruncing, dan sangkar/rangka pelindung — bukan tanda `+` atau kotak silang polos).
-4. **Select, Hemat Token, & Anti-Copy Internal:** Buang 100% subjek, nama tokoh, teks, dan palet mentah dari `examples/` maupun `references/visuals/`; ekstrak hanya prinsip struktural. Pada Fase 2 berbasis teks, prioritaskan **`references/visuals-digest.md`** (bebas kode hex & koordinat `<path>`) daripada memuat 2–3 SVG mentah bersamaan agar tidak memicu *Copy Bias* maupun pemborosan token. Muat **maksimal 4 berkas tambahan per fase** sesuai `references/reference-index.md`.
+4. **Select, Hemat Token, & Anti-Copy Internal:** Buang 100% subjek, nama tokoh, teks, dan palet mentah dari `examples/` maupun contoh referensi; ekstrak hanya prinsip struktural. Pada Fase 2, prioritaskan **`references/visuals-digest.md`** (bebas kode hex & koordinat `<path>`). Muat **maksimal 4 berkas tambahan per fase** sesuai `references/reference-index.md`.
 5. **Apply & Verify:** Terapkan pada topik asli user dan audit terhadap **`F-01` s.d. `F-10`** (`references/anti-ppt.md`) serta **`Ref-01` s.d. `Ref-05`** (`templates/qc-audit-scorecard.md`).
 
 ## 3. Empat Hukum Inti & Prasyarat Runtime
@@ -72,7 +72,7 @@ Jangan memuat seluruh folder `references/` atau `examples/` sekaligus, **dilaran
 3. **Lifecycle, Reduced Motion, & Profil Output:**
    - **Single-File Standalone (Default Tier 1–3):** Satu berkas `index.html` via `file://` tanpa server lokal. Starter Tier 1 (CSS/WAAPI) dan Tier 3 (Canvas 2D) **0 dependensi (100% offline)**. Starter Tier 2A/2B (Cartoon Stage & Continuous Action) memuat GSAP `3.12.5` (SRI `integrity`) dari CDN saat pertama dibuka (tersedia pesan ramah bila offline).
    - **Modular Project (Tier 4–6 WebGL2/GLSL/Three.js/React):** Struktur `src/` modular dengan `dispose()` GPU penuh & cek versi API resmi (`references/webgl-three-standards.md`).
-   - Seluruh starter wajib mendukung `DEFAULT_RATIO` (`16:9`/`9:16`), `BEATS`, `prefers-reduced-motion` *(nonaktif saat `?clean=1`)*, `dispose()`, pintasan `R`/`Space`, `?debug=1`, dan `?clean=1`.
+   - Seluruh starter wajib mendukung `DEFAULT_RATIO` (`16:9`/`9:16`), `BEATS`, `SFX` + `audio` (muat file audio eksternal *open-source* CC0 via `HTMLAudioElement`), `prefers-reduced-motion` *(nonaktif saat `?clean=1`)*, `dispose()`, pintasan `R`/`Space`, `?debug=1` (termasuk tombol toggle `Audio: Mati/Aktif`), dan `?clean=1`.
 4. **Kejujuran Verifikasi (*Zero-Fabrication Telemetry*):** **Dilarang keras** mengklaim kode sudah dijalankan di browser nyata, lolos inspeksi screenshot, atau sudah dirender/diekspor ke MP4 bila proses tersebut tidak benar-benar dijalankan. Jika tanpa browser runner/FFmpeg, jalankan Audit Statis penuh dan nyatakan status jujur **`VERIFIED_STATIC`** + **`MANUAL_BROWSER_CHECK_REQUIRED`**.
 
 ## 4. Larangan Struktural (Gagal 1 Poin → Rombak)
@@ -110,4 +110,4 @@ Seluruh definisi rinci kode `F-01..F-10` bersumber tunggal di **`references/anti
 
 ## 7. Peta Folder Inti
 
-`references/` (`tech-selection-matrix.md`, `webgl-three-standards.md`, `anti-ppt.md`, `explainer-core.md`, `asset-consistency.md`, `reference-index.md`, `visuals-digest.md`, 2 panduan gaya SVG, & 10 diagram SVG galeri di `references/visuals/`) · `examples/` (`good-vs-bad.md`, `before-after.md`, 2 studi kasus `case-*.md`) · `templates/` (`production-brief.md`, `qc-audit-scorecard.md`) · `assets/` (4 starter HTML: `starter-css-motion.html`, `starter-cartoon-stage.html`, `starter-continuous-action.html`, `starter-canvas-procedural.html`) · `scripts/` (`validate-skill.mjs`). Rincian pemuatan selektif ada di `references/reference-index.md`.
+`references/` (`tech-selection-matrix.md`, `webgl-three-standards.md`, `anti-ppt.md`, `explainer-core.md`, `asset-consistency.md`, `reference-index.md`, `visuals-digest.md`, `cartoon-stage.md`, & `continuous-action.md`) · `examples/` (`good-vs-bad.md`, `before-after.md`, 2 studi kasus `case-*.md`) · `templates/` (`production-brief.md`, `qc-audit-scorecard.md`) · `assets/` (4 starter HTML: `starter-css-motion.html`, `starter-cartoon-stage.html`, `starter-continuous-action.html`, `starter-canvas-procedural.html`). Rincian pemuatan selektif ada di `references/reference-index.md`.

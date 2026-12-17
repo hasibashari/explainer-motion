@@ -359,7 +359,8 @@
             <button type="button" class="ratio-btn active" data-ratio="16:9">16:9</button>
             <button type="button" class="ratio-btn" data-ratio="9:16">9:16</button>
           </div>
-          <label class="toggle" id="debugWrap"><input type="checkbox" id="optDebug" checked> <span>?debug=1 (scrub &amp; QC)</span></label>
+          <label class="toggle" id="debugWrap"><input type="checkbox" id="optDebug" checked> <span>?debug=1 (scrub &amp;
+              QC)</span></label>
           <button class="btn" id="reloadBtn" type="button">Muat Ulang</button>
           <a class="btn" id="directLink" href="#" target="_self">Buka Langsung</a>
         </div>
@@ -375,154 +376,143 @@
 
   <script>
     const ITEMS = [
-  { group: 'Starter Explainer SVG (GSAP)', id: 'stage', name: 'Cartoon Stage (Kartun Panggung)', path: './assets/starter-cartoon-stage.html', desc: 'Satu panggung hidup per adegan, rig sendi aditif, pseudo-2.5D vektor, zoom logaritmik', supportsDebug: true },
-  { group: 'Starter Explainer SVG (GSAP)', id: 'action', name: 'Continuous Action (Aksi Kontinu)', path: './assets/starter-continuous-action.html', desc: 'Dunia parallax mengalir D(t), kabin speedometer, simulasi peta, odometer', supportsDebug: true },
-  { group: 'Starter Zero-Dep (Offline)', id: 'css-motion', name: 'CSS / WAAPI Motion', path: './assets/starter-css-motion.html', desc: '0-dependensi offline 100%, kinetic typography, kartu UI & transisi WAAPI deterministik', supportsDebug: true },
-  { group: 'Starter Zero-Dep (Offline)', id: 'canvas-proc', name: 'Canvas 2D Procedural', path: './assets/starter-canvas-procedural.html', desc: '0-dependensi offline 100%, partikel & gelombang generatif ber-seed createRng(seed)', supportsDebug: true },
-  { group: 'Referensi Visual (SVG)', id: 'gallery', name: '10 Lembar Diagram Beranotasi', path: './references/visuals/', desc: 'Single source of truth visual v3.0: kamera/9:16, skala 1 H, Color Script/cahaya/kurva gerak, arsitektur 2.5D, pose duduk/prop, & 2 gaya', isGallery: true }
-];
+      { group: 'Starter Explainer SVG (GSAP)', id: 'stage', name: 'Cartoon Stage (Kartun Panggung)', path: './assets/starter-cartoon-stage.html', desc: 'Satu panggung hidup per adegan, rig sendi aditif, pseudo-2.5D vektor, zoom logaritmik', supportsDebug: true },
+      { group: 'Starter Explainer SVG (GSAP)', id: 'action', name: 'Continuous Action (Aksi Kontinu)', path: './assets/starter-continuous-action.html', desc: 'Dunia parallax mengalir D(t), kabin speedometer, simulasi peta, odometer', supportsDebug: true },
+      { group: 'Starter Zero-Dep (Offline)', id: 'css-motion', name: 'CSS / WAAPI Motion', path: './assets/starter-css-motion.html', desc: '0-dependensi offline 100%, kinetic typography, kartu UI & transisi WAAPI deterministik', supportsDebug: true },
+      { group: 'Starter Zero-Dep (Offline)', id: 'canvas-proc', name: 'Canvas 2D Procedural', path: './assets/starter-canvas-procedural.html', desc: '0-dependensi offline 100%, partikel & gelombang generatif ber-seed createRng(seed)', supportsDebug: true },
+      { group: 'Referensi Visual (Markdown)', id: 'vdigest', name: 'Visuals Semantic Digest (MD)', path: './references/visuals-digest.md', desc: 'Single source of truth visual v3.0 dalam Markdown: kamera/9:16, skala 1 H, Color Script, arsitektur 2.5D, pose & 2 gaya' }
+    ];
 
-const GALLERY = [
-  ['shared-scale-perspective.svg', 'Lintas Gaya · Skala 1 H, Camera Angle, & Perspektif', 'Tangga proporsi 1 H (anak 0,68 H, sedan 0,87 H, pintu 1,24 H, gedung 3+ H), 4 sudut kamera & cakrawala, 2.5D & parallax.'],
-  ['shared-color-lighting-motion.svg', 'Lintas Gaya · Color Script 70–20–10, Cahaya, & Kurva Gerak', '4 preset palet 70–20–10, Light Direction Anchor, 2-tone split shading, & grafik kurva Anticipation → Overshoot → Settle.'],
-  ['shared-camera-composition.svg', 'Lintas Gaya · Kamera, Reframing, & Safe Area 9:16', 'Katalog shot WS/MS/MCU/CU, Rule of Thirds, Lead Room, kontras crop paksa vs tumpuk vertikal 9:16, & pola kamera.'],
-  ['shared-good-vs-bad.svg', 'Lintas Gaya · Perbandingan Baik vs Buruk (F-01..F-10)', 'Kontras visual langsung 10 pola gagal kanonik vs standar benar untuk kalibrasi perencanaan & validasi QC.'],
-  ['stage-anatomy.svg', 'Cartoon Stage · Anatomi Panggung', '3 bidang kedalaman flat, garis tanah y=0, ch.sdJ, ≥10 benda bergerak, teks diegetik saja, zoom 1,08–1,95×.'],
-  ['stage-poses-expressions.svg', 'Cartoon Stage · Rig Aditif J(), Pose, & Ekspresi', 'Hierarki sendi aditif anti-lepas, rentang sudut anatomis, 4 sudut pose, 6 siluet + anticipation, dan 6 ekspresi wajah.'],
-  ['stage-character-details.svg', 'Cartoon Stage · 9 Gestur Tangan, Turnaround 4 Sudut, & Rambut', '9 gestur tangan (+Y, carry vs grip HP), arsitektur 3 lapis (handBack → handSlot → handFront), rig ~5 kepala 4 sudut (front/3/4/side/back), & 6 arketipe rambut.'],
-  ['stage-environments-architecture.svg', 'Cartoon Stage · Arsitektur 2.5D, Interior, & Alam 2-Tone', 'Eksterior gable 2.5D benar vs penyok, panel rata di atap, interior Window-Depth (meja 0,44H / kursi 0,27H), & pohon 3 lapis.'],
-  ['stage-interactions-props.svg', 'Cartoon Stage · Pose Duduk/Tidur, Prop, & 2 Karakter', 'Anatomi sendi sit()/stand(), pose tidur, katalog 5 pola pemasangan prop handSlot, & komposisi eye-line 2 tokoh.'],
-  ['continuous-viewpoints-continuity.svg', 'Continuous Action · 7 Sudut Pandang, Kurva VK, & 9:16', 'Z-order #deepObjs, kurva kecepatan VK (>0 saat baca), pita aman 9:16, 3 Subject Anchors, & katalog 7 viewpoint full-frame.']
-];
+    const GALLERY = [];
 
-const navEl = document.getElementById('nav');
-const frameEl = document.getElementById('frame');
-const galleryView = document.getElementById('galleryView');
-const galleryGrid = document.getElementById('galleryGrid');
-const titleEl = document.getElementById('title');
-const pathEl = document.getElementById('path');
-const debugWrap = document.getElementById('debugWrap');
-const ratioGroup = document.getElementById('ratioGroup');
-const optDebug = document.getElementById('optDebug');
-const reloadBtn = document.getElementById('reloadBtn');
-const directLink = document.getElementById('directLink');
-const backGalleryBtn = document.getElementById('backGalleryBtn');
+    const navEl = document.getElementById('nav');
+    const frameEl = document.getElementById('frame');
+    const galleryView = document.getElementById('galleryView');
+    const galleryGrid = document.getElementById('galleryGrid');
+    const titleEl = document.getElementById('title');
+    const pathEl = document.getElementById('path');
+    const debugWrap = document.getElementById('debugWrap');
+    const ratioGroup = document.getElementById('ratioGroup');
+    const optDebug = document.getElementById('optDebug');
+    const reloadBtn = document.getElementById('reloadBtn');
+    const directLink = document.getElementById('directLink');
+    const backGalleryBtn = document.getElementById('backGalleryBtn');
 
-galleryGrid.textContent = '';
-GALLERY.forEach(([file, title, desc]) => {
-  const card = document.createElement('button');
-  card.type = 'button';
-  card.className = 'card';
-  card.style.textAlign = 'left';
-  card.style.cursor = 'pointer';
-  const img = document.createElement('img');
-  img.src = `./references/visuals/${file}`;
-  img.alt = title;
-  img.loading = 'lazy';
-  const body = document.createElement('div');
-  body.className = 'card-body';
-  const strong = document.createElement('strong');
-  strong.textContent = title;
-  const p = document.createElement('p');
-  p.textContent = desc;
-  body.append(strong, p);
-  card.append(img, body);
-  card.addEventListener('click', () => {
-    const svgPath = `./references/visuals/${file}`;
-    titleEl.textContent = title;
-    pathEl.textContent = svgPath;
-    galleryView.classList.remove('open');
-    frameEl.classList.remove('portrait');
-    frameEl.style.display = 'block';
-    frameEl.src = svgPath;
-    backGalleryBtn.style.display = 'inline-block';
-    directLink.style.display = 'inline-block';
-    directLink.href = svgPath;
-  });
-  galleryGrid.appendChild(card);
-});
-
-let current = ITEMS[0];
-let activeRatio = '16:9';
-
-function renderNav() {
-  const groups = [...new Set(ITEMS.map(i => i.group))];
-  navEl.textContent = '';
-  groups.forEach(group => {
-    const heading = document.createElement('div');
-    heading.className = 'section-title';
-    heading.textContent = group;
-    navEl.appendChild(heading);
-    ITEMS.filter(i => i.group === group).forEach(item => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `item${item.id === current.id ? ' active' : ''}`;
+    galleryGrid.textContent = '';
+    GALLERY.forEach(([file, title, desc]) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'card';
+      card.style.textAlign = 'left';
+      card.style.cursor = 'pointer';
+      const img = document.createElement('img');
+      img.src = file;
+      img.alt = title;
+      img.loading = 'lazy';
+      const body = document.createElement('div');
+      body.className = 'card-body';
       const strong = document.createElement('strong');
-      strong.textContent = item.name;
-      const span = document.createElement('span');
-      span.textContent = item.desc;
-      btn.append(strong, span);
-      btn.addEventListener('click', () => selectItem(item));
-      navEl.appendChild(btn);
+      strong.textContent = title;
+      const p = document.createElement('p');
+      p.textContent = desc;
+      body.append(strong, p);
+      card.append(img, body);
+      card.addEventListener('click', () => {
+        const svgPath = file;
+        titleEl.textContent = title;
+        pathEl.textContent = svgPath;
+        galleryView.classList.remove('open');
+        frameEl.classList.remove('portrait');
+        frameEl.style.display = 'block';
+        frameEl.src = svgPath;
+        backGalleryBtn.style.display = 'inline-block';
+        directLink.style.display = 'inline-block';
+        directLink.href = svgPath;
+      });
+      galleryGrid.appendChild(card);
     });
-  });
-}
 
-function buildUrl(item) {
-  if (item.isGallery) return item.path;
-  const params = [];
-  if (item.supportsDebug && optDebug.checked) params.push('debug=1');
-  if (activeRatio === '9:16') params.push('ratio=9:16');
-  return params.length ? `${item.path}?${params.join('&')}` : item.path;
-}
+    let current = ITEMS[0];
+    let activeRatio = '16:9';
 
-function loadCurrent() {
-  titleEl.textContent = current.name;
-  debugWrap.style.display = current.supportsDebug ? 'inline-flex' : 'none';
-  ratioGroup.style.display = current.isGallery ? 'none' : 'inline-flex';
-  backGalleryBtn.style.display = 'none';
+    function renderNav() {
+      const groups = [...new Set(ITEMS.map(i => i.group))];
+      navEl.textContent = '';
+      groups.forEach(group => {
+        const heading = document.createElement('div');
+        heading.className = 'section-title';
+        heading.textContent = group;
+        navEl.appendChild(heading);
+        ITEMS.filter(i => i.group === group).forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `item${item.id === current.id ? ' active' : ''}`;
+          const strong = document.createElement('strong');
+          strong.textContent = item.name;
+          const span = document.createElement('span');
+          span.textContent = item.desc;
+          btn.append(strong, span);
+          btn.addEventListener('click', () => selectItem(item));
+          navEl.appendChild(btn);
+        });
+      });
+    }
 
-  if (current.isGallery) {
-    pathEl.textContent = './references/visuals/';
-    frameEl.style.display = 'none';
-    frameEl.src = 'about:blank';
-    galleryView.classList.add('open');
-    reloadBtn.style.display = 'none';
-    directLink.style.display = 'none';
-    return;
-  }
+    function buildUrl(item) {
+      if (item.isGallery) return item.path;
+      const params = [];
+      if (item.supportsDebug && optDebug.checked) params.push('debug=1');
+      if (activeRatio === '9:16') params.push('ratio=9:16');
+      return params.length ? `${item.path}?${params.join('&')}` : item.path;
+    }
 
-  const url = buildUrl(current);
-  pathEl.textContent = url;
-  galleryView.classList.remove('open');
-  frameEl.style.display = 'block';
-  frameEl.classList.toggle('portrait', activeRatio === '9:16');
-  reloadBtn.style.display = 'inline-block';
-  directLink.style.display = 'inline-block';
-  directLink.href = url;
-  frameEl.src = url;
-}
+    function loadCurrent() {
+      titleEl.textContent = current.name;
+      debugWrap.style.display = current.supportsDebug ? 'inline-flex' : 'none';
+      ratioGroup.style.display = current.isGallery ? 'none' : 'inline-flex';
+      backGalleryBtn.style.display = 'none';
 
-function selectItem(item) {
-  current = item;
-  renderNav();
-  loadCurrent();
-}
+      if (current.isGallery) {
+        pathEl.textContent = './references/visuals-digest.md';
+        frameEl.style.display = 'none';
+        frameEl.src = 'about:blank';
+        galleryView.classList.add('open');
+        reloadBtn.style.display = 'none';
+        directLink.style.display = 'none';
+        return;
+      }
 
-ratioGroup.querySelectorAll('.ratio-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    ratioGroup.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeRatio = btn.dataset.ratio === '9:16' ? '9:16' : '16:9';
-    loadCurrent();
-  });
-});
+      const url = buildUrl(current);
+      pathEl.textContent = url;
+      galleryView.classList.remove('open');
+      frameEl.style.display = 'block';
+      frameEl.classList.toggle('portrait', activeRatio === '9:16');
+      reloadBtn.style.display = 'inline-block';
+      directLink.style.display = 'inline-block';
+      directLink.href = url;
+      frameEl.src = url;
+    }
 
-backGalleryBtn.addEventListener('click', loadCurrent);
-optDebug.addEventListener('change', loadCurrent);
-reloadBtn.addEventListener('click', loadCurrent);
+    function selectItem(item) {
+      current = item;
+      renderNav();
+      loadCurrent();
+    }
 
-selectItem(ITEMS[0]);
+    ratioGroup.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ratioGroup.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeRatio = btn.dataset.ratio === '9:16' ? '9:16' : '16:9';
+        loadCurrent();
+      });
+    });
+
+    backGalleryBtn.addEventListener('click', loadCurrent);
+    optDebug.addEventListener('change', loadCurrent);
+    reloadBtn.addEventListener('click', loadCurrent);
+
+    selectItem(ITEMS[0]);
   </script>
 </body>
 

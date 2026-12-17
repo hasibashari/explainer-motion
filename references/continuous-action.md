@@ -1,6 +1,6 @@
 # Continuous Action — Panduan Lengkap (Aksi Kontinu)
 
-Starter resmi: **`assets/starter-continuous-action.html`** · Diagram visual: **`references/visuals/continuous-viewpoints-continuity.svg`** · Studi kasus: **`examples/case-continuous-action.md`**.
+Starter resmi: **`assets/starter-continuous-action.html`** · Panduan visual (Markdown): **`references/visuals-digest.md`** (`VIS-CONT-VIEW`) · Studi kasus: **`examples/case-continuous-action.md`**.
 Cocok untuk explainer tentang kecepatan, rute, transportasi, olahraga, energi, manufaktur, atau alur proses di mana fakta disampaikan **tanpa menghentikan aksinya**. Dapat dibangun 100% dengan SVG vektor prosedural di JS tanpa bergantung pada gambar generate eksternal. **Larangan kritis (`F-07` — `references/anti-ppt.md`):** Jangan menempelkan mini-map atau gauge speedometer mengambang di atas `#side`; setiap sudut pandang wajib mengisi 100% frame lewat `whip()`.
 
 ---
@@ -21,15 +21,15 @@ Cocok untuk explainer tentang kecepatan, rute, transportasi, olahraga, energi, m
 
 Gunakan variasi sudut ini untuk menjaga ritme tetap segar sepanjang 30–90 detik:
 
-| Jenis Fakta | Sudut / Instrumen | Elemen Kunci Deterministik |
-|---|---|---|
-| **Pembuka & Penutup** | **Samping (`#side`)** *(jangkar visual)* | 3 lapis strip parallax `D(t)`, garis kecepatan, hero bergoyang halus + roda berputar |
-| **Kecepatan / Tenaga** | **Kabin / Speedometer (`#cabin`)** | Jarum speedometer menyapu sesuai `vAt(t)`, angka digital `tabular-nums`, garis lintasan mengalir di kaca depan |
-| **Rute / Jarak / Titik Henti** | **Simulasi Peta (`#map`)** | Path rute tergambar (`stroke-dasharray`), penanda melaju via `getPointAtLength` & diputar mengikuti tangen, titik stasiun pop, kamera zoom awal `2,3×` → seluruh rute |
-| **Medan / Tanjakan / Terowongan** | **Profil Ketinggian** | Grafik kontur tanah, rute memotong bukit, terowongan berongga disorot lalu di-zoom |
-| **Perbandingan Waktu / Efisiensi** | **Balapan di Peta** | 2–3 penanda berangkat bersamaan di jalur masing-masing dengan 1 jam tempuh berjalan |
-| **Kapasitas / Jumlah Unit** | **Interior Perspektif** | Lorong kabin/pabrik perspektif, deretan unit/kursi menyala berurutan, jendela menampilkan latar mengalir |
-| **Skala / Momen Klimaks** | **Tampak Depan (Head-On)** | Subjek mendekat dari titik hilang (`scale` dari pusat lokal) hingga memenuhi frame |
+| Jenis Fakta                        | Sudut / Instrumen                        | Elemen Kunci Deterministik                                                                                                                                            |
+| ---------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pembuka & Penutup**              | **Samping (`#side`)** _(jangkar visual)_ | 3 lapis strip parallax `D(t)`, garis kecepatan, hero bergoyang halus + roda berputar                                                                                  |
+| **Kecepatan / Tenaga**             | **Kabin / Speedometer (`#cabin`)**       | Jarum speedometer menyapu sesuai `vAt(t)`, angka digital `tabular-nums`, garis lintasan mengalir di kaca depan                                                        |
+| **Rute / Jarak / Titik Henti**     | **Simulasi Peta (`#map`)**               | Path rute tergambar (`stroke-dasharray`), penanda melaju via `getPointAtLength` & diputar mengikuti tangen, titik stasiun pop, kamera zoom awal `2,3×` → seluruh rute |
+| **Medan / Tanjakan / Terowongan**  | **Profil Ketinggian**                    | Grafik kontur tanah, rute memotong bukit, terowongan berongga disorot lalu di-zoom                                                                                    |
+| **Perbandingan Waktu / Efisiensi** | **Balapan di Peta**                      | 2–3 penanda berangkat bersamaan di jalur masing-masing dengan 1 jam tempuh berjalan                                                                                   |
+| **Kapasitas / Jumlah Unit**        | **Interior Perspektif**                  | Lorong kabin/pabrik perspektif, deretan unit/kursi menyala berurutan, jendela menampilkan latar mengalir                                                              |
+| **Skala / Momen Klimaks**          | **Tampak Depan (Head-On)**               | Subjek mendekat dari titik hilang (`scale` dari pusat lokal) hingga memenuhi frame                                                                                    |
 
 **Contoh urutan ritme 60 detik:** `samping → kabin → peta → profil ketinggian → balapan peta → tampak depan → samping`.
 
@@ -37,18 +37,19 @@ Gunakan variasi sudut ini untuk menjaga ritme tetap segar sepanjang 30–90 deti
 
 ## Kontinuitas Visual, Skala `1 H`, & Perspektif Parallax
 
-*(Rujuk **`references/visuals/shared-scale-perspective.svg`** untuk acuan skala dan sudut kamera.)*
+_(Rujuk **`references/visuals-digest.md`** `VIS-SHARED-SCALE` untuk acuan skala dan sudut kamera.)_
 
 Agar penonton langsung mengenali bahwa seluruh sudut pandang masih menceritakan **subjek yang sama** dengan skala lingkungan yang meyakinkan:
+
 - **Kunci 3 Penanda Identitas Subjek:** (1) Warna bodi + garis aksen identik (`var(--accent)`), (2) Siluet khas (bentuk moncong, helm, atau bodi), (3) Ikon penanda peta memakai warna dan bentuk yang diturunkan dari subjek.
 - **Skala Subjek vs Lingkungan (`1 H`):** Sesuaikan ukuran tiang listrik, rambu, pohon, dan jembatan di `#hills`/`#ground`/`#frontObjs` terhadap ukuran subjek sebenarnya:
-  - *Kereta / Truk (`~3,2–4,0 m`):* Tinggi bodi `140–170 px`; tiang listrik/lampu ~`1,8×` tinggi bodi.
-  - *Mobil Sedan / Van (`~1,5–2,0 m`):* Tinggi bodi `115–145 px` (panjang `2,6–2,85×` tinggi); pohon/tiang ~`3,0–3,5×` tinggi mobil.
-  - *Pelari / Pesepeda (`~1,7 m`):* Tinggi figur `180–230 px`; bangku taman/pagar setinggi pinggang (`0,5 H`).
+  - _Kereta / Truk (`~3,2–4,0 m`):_ Tinggi bodi `140–170 px`; tiang listrik/lampu ~`1,8×` tinggi bodi.
+  - _Mobil Sedan / Van (`~1,5–2,0 m`):_ Tinggi bodi `115–145 px` (panjang `2,6–2,85×` tinggi); pohon/tiang ~`3,0–3,5×` tinggi mobil.
+  - _Pelari / Pesepeda (`~1,7 m`):_ Tinggi figur `180–230 px`; bangku taman/pagar setinggi pinggang (`0,5 H`).
 - **Rasio Kecepatan Parallax Berbasis Jarak Nyata:** Urutan faktor `f` pada `strip()` wajib meningkat konsisten dari belakang ke depan agar ilusi kedalaman terasa optik nyata:
   `Awan/langit (0,06)` → `Gunung jauh (0,16)` → `Bukit/kota (0,36)` → `Ladang/gedung menengah (0,64)` → `Jalur/viaduk (0,95–1,00)` → `Tiang/semak FG dekat lensa (1,35–1,60)`.
-- **Perspektif 1-Titik & Low-Angle:** Di `#cabin` dan *Tampak Depan*, gunakan kurva percepatan kuadratik (`p = q*q`) dari titik hilang ke tepi bawah layar; pada momen klimaks kecepatan, turunkan garis cakrawala (Low-Angle) dan tambahkan *banking* tikungan `6–12°` pada `#sideCam`.
-- **Color Script 70–20–10 & *Vector Craft* Lintas-View:** Terapkan *4-Plane Atmospheric Attenuation* agar lapis jauh (`f = 0,06–0,16`) berupa siluet datar sewarna langit tanpa detail jendela, lapis menengah (`f = 0,36–0,64`) memakai *2-tone split* berkontras sedang, subjek utama memiliki kontras & suhu warna paling tajam, dan lapis FG (`f = 1,35–1,60`) berupa siluet gelap pengunci kedalaman. Jaga **Light Direction Anchor** dan arah garis pantulan kaca diagonal tetap seragam di `#side`, `#cabin`, maupun view *Interior Perspektif* (gunakan *window depth* dengan latar mengalir ber-kontras rendah di balik jendela).
+- **Perspektif 1-Titik & Low-Angle:** Di `#cabin` dan _Tampak Depan_, gunakan kurva percepatan kuadratik (`p = q*q`) dari titik hilang ke tepi bawah layar; pada momen klimaks kecepatan, turunkan garis cakrawala (Low-Angle) dan tambahkan _banking_ tikungan `6–12°` pada `#sideCam`.
+- **Color Script 70–20–10 & _Vector Craft_ Lintas-View:** Terapkan _4-Plane Atmospheric Attenuation_ agar lapis jauh (`f = 0,06–0,16`) berupa siluet datar sewarna langit tanpa detail jendela, lapis menengah (`f = 0,36–0,64`) memakai _2-tone split_ berkontras sedang, subjek utama memiliki kontras & suhu warna paling tajam, dan lapis FG (`f = 1,35–1,60`) berupa siluet gelap pengunci kedalaman. Jaga **Light Direction Anchor** dan arah garis pantulan kaca diagonal tetap seragam di `#side`, `#cabin`, maupun view _Interior Perspektif_ (gunakan _window depth_ dengan latar mengalir ber-kontras rendah di balik jendela).
 - **Konsistensi Arah Gerak:** Di tampilan samping, subjek selalu menghadap dan melaju dari **kiri ke kanan** (dunia mengalir kanan → kiri). Di tampilan peta, usahakan jalur utama juga mengalir dominan kiri → kanan atau barat → timur agar selaras dengan arah layar.
 
 ---
@@ -74,7 +75,7 @@ Agar penonton langsung mengenali bahwa seluruh sudut pandang masih menceritakan 
 - [ ] Jalankan `?debug=1` → klik **Audit**: nol teks efektif `< 30 px` (`F-09`), nol `<section>` (`F-01`), nol konflik view, `vAt(t) > 0` (`F-08`), dan (jika `DEFAULT_RATIO='9:16'`) nol `.kick` maupun `<text>` pada view aktif masuk zona UI
 - [ ] Scrub mundur-maju melewati setiap `whip()` — tidak ada dua `<div class="view">` tampil bersamaan, objek view lama tidak tembus, dan strip `BEATS` (`?debug=1`) sinkron dengan `vo-script.md`
 - [ ] Subjek utama konsisten warna, siluet, arah gerak, dan proporsi terhadap tiang/pohon/jembatan (`F-08` & `F-10` lolos)
-- [ ] Pemisahan kedalaman *Color Script* & arah cahaya/pantulan kaca konsisten antar lapis parallax dan lintas sudut pandang (`#side`, `#cabin`, `#map`, dll.)
+- [ ] Pemisahan kedalaman _Color Script_ & arah cahaya/pantulan kaca konsisten antar lapis parallax dan lintas sudut pandang (`#side`, `#cabin`, `#map`, dll.)
 - [ ] Tidak ada 3 adegan berturut-turut dengan sudut pandang yang sama (minimal memakai 3 sudut/instrumen berbeda pada video ≥ 45 detik)
 - [ ] Dunia tetap mengalir (kecepatan > 0 atau melambat ~40%) saat angka/fakta ditampilkan — tidak ada detik yang beku total
 - [ ] Angka yang berubah (speedometer, odometer, jarak) memakai `font-variant-numeric: tabular-nums` dan muncul **setelah** zoom-out peta/kamera selesai
