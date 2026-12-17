@@ -30,7 +30,7 @@ Urutan evaluasi selalu bergerak dari **atas ke bawah** (paling ringan → paling
 
 ## 3. Aturan Verifikasi Versi Pustaka & Anti-Dependensi Berlebih
 
-1. **Justifikasi Wajib di Fase 1:** Setiap library eksternal yang dipasang wajib dicatat di `templates/production-brief.md`. Jika tidak ada kebutuhan teknis yang membenarkannya, **hapus dependensi tersebut**.
+1. **Justifikasi Wajib di Fase 1:** Setiap library eksternal yang dipasang wajib dicatat alasannya di `templates/production-brief.md` §1C. Jika tidak ada kebutuhan teknis yang membenarkannya, **hapus dependensi tersebut**.
 2. **Cek Versi & API Resmi Sebelum Coding:**
    - **GSAP (`3.12.5+`):** Gunakan `gsap.timeline()`, `gsap.to()`, `gsap.fromTo()`, `gsap.context()`. **Dilarang** memakai API usang v2 (`TweenMax`, `TimelineMax`, `Power2.easeOut`).
    - **Three.js (`r160+`):** Gunakan `renderer.outputColorSpace = THREE.SRGBColorSpace` dan `THREE.ColorManagement.enabled = true`. **Dilarang** memakai properti usang (`THREE.sRGBEncoding`, `Geometry` lama, atau `OrbitControls` tanpa `dispose()`).
@@ -43,6 +43,6 @@ Urutan evaluasi selalu bergerak dari **atas ke bawah** (paling ringan → paling
 | Situasi / Error | Tindakan Wajib Agent |
 |---|---|
 | **Konflik Persyaratan User** *(mis. "3D realistis 100.000 partikel dalam satu file HTML tanpa library")* | Hentikan asumsi di Fase 1; jelaskan konflik dalam 1–2 kalimat lalu tawarkan pilihan realistis (mis. **Pseudo-2.5D vektor ringan** vs **Modular Three.js/InstancedMesh**). |
-| **Referensi Tidak Valid / Bertentangan** | Minta klarifikasi atau referensi pengganti di Fase 1 sebelum coding. |
-| **Bug Sintaks / Determinisme / Shader** | Isolasi akar penyebab (jangan menambal dengan `try/catch` bisu), perbaiki tanpa merusak adegan lain, lalu jalankan **Uji Regresi** pada fungsi/adegan yang sebelumnya berjalan baik (`examples/before-after.md`). |
+| **Referensi Tidak Valid / Bertentangan** | Tandai `[CONFLICTING]` atau `[INVALID/INSUFFICIENT]` di `production-brief.md` §1B; minta klarifikasi sebelum coding. |
+| **Bug Sintaks / Determinisme / Shader** | Isolasi akar penyebab (jangan menambal dengan `try/catch` bisu), perbaiki tanpa merusak adegan lain, lalu jalankan **Uji Regresi** pada checklist yang sebelumnya lolos (`templates/qc-audit-scorecard.md` Audit 3). |
 | **Keterbatasan Verifikasi Lingkungan** *(tanpa browser runner / tanpa FFmpeg)* | Jalankan Audit Statis penuh dan tandai laporan dengan jujur sebagai **`VERIFIED_STATIC`** + **`MANUAL_BROWSER_CHECK_REQUIRED`**. **Dilarang keras** mengklaim kode sudah diuji di browser nyata atau video MP4 sudah dirender/diekspor bila proses tersebut tidak benar-benar dieksekusi. |

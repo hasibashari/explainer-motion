@@ -1,6 +1,6 @@
 # Visuals Semantic Digest — Ringkasan 10 Diagram `VIS-*` (v3.0.0)
 
-> **Hemat Token & Anti-Copy Bias:** Berkas ini merangkum **seluruh angka, rasio, batas sendi, dan aturan spasial dari 10 diagram `VIS-*`** secara ringkas tanpa koordinat `<path>` maupun kode hex dekoratif agar hemat token dan mencegah *Copy Bias*.
+> **Hemat Token & Anti-Copy Bias:** Berkas ini adalah **pengganti default untuk AI Coding Agent berbasis teks** agar tidak perlu memuat `2.600+` baris SVG mentah (`references/visuals/*.svg`) yang penuh koordinat `<path>` dan kode hex dekoratif. **Seluruh angka, rasio, batas sendi, dan aturan spasial dari 10 diagram diringkas di sini tanpa warna/geometri mentah.** Muat berkas `.svg` mentah (`maks. 1 file`) *hanya* jika agent memiliki kapabilitas *vision* dan butuh verifikasi spasial visual — untuk manusia, seluruh 10 diagram tetap dapat dibuka di galeri `index.html`.
 
 ---
 

@@ -27,7 +27,7 @@ Saat proyek menggunakan **≥ 1 karakter**, kunci spesifikasi identitas setiap t
 - **Perubahan yang dilarang tanpa izin user:** mengubah proporsi `1 H` relatif antar-tokoh, warna kulit, bentuk/warna rambut, ciri siluet identitas utama, atau mengganti palet identitas secara acak antar-panggung.
 
 ### Style Lock Prompt — Kepala Karakter Cartoon Stage *(Opsional · Anti-Campur)*
-> **Aturan Anti-Campur Gaya Kepala:** Dalam satu video, pilih **satu** sistem saja — **100% kepala vektor `character()`** (mata ber-kilau + sklera kaget + hidung + 2-tone) **ATAU** **100% kepala raster `HEADS`** (minimalis titik mata polos). **Dilarang mencampur** karakter ber-`HEADS` dengan karakter berkepala vektor pada panggung yang sama.
+> **Aturan Anti-Campur Gaya Kepala (`Ref-05`):** Dalam satu video, pilih **satu** sistem saja — **100% kepala vektor `character()`** (mata ber-kilau + sklera kaget + hidung + 2-tone) **ATAU** **100% kepala raster `HEADS`** (minimalis titik mata polos). **Dilarang mencampur** karakter ber-`HEADS` dengan karakter berkepala vektor pada panggung yang sama.
 
 Jika menggunakan kepala raster (`HEADS`), generate seluruh tokoh memakai **Style Lock Prefix identik** ini (ganti hanya blok `[IDENTITY]`):
 

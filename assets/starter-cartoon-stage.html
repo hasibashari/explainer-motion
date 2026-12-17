@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <title>Explainer Motion — Starter Cartoon Stage (Kartun Panggung)</title>
   <!--
-  GAYA 1: CARTOON STAGE / KARTUN PANGGUNG (baca: references/cartoon-stage.md & references/visuals-digest.md).
+  GAYA 1: CARTOON STAGE / KARTUN PANGGUNG (baca: references/cartoon-stage.md, references/visuals/stage-*.svg, references/visuals/shared-scale-perspective.svg, & references/visuals/shared-color-lighting-motion.svg).
   CARA PAKAI OLEH AI AGENT (LANGKAH 4):
     - Salin berkas ini sebagai fondasi index.html output user.
     - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
@@ -96,27 +96,20 @@
       bottom: 18px;
       transform: translateX(-50%);
       display: none;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: calc(100vw - 24px);
-      gap: 8px 10px;
+      gap: 10px;
       align-items: center;
       padding: 9px 14px;
       border-radius: 12px;
-      background: rgba(14, 16, 22, .86);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, .14);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, .45);
+      background: rgba(14, 16, 22, .92);
+      border: 1px solid rgba(255, 255, 255, .12);
       color: #d7deec;
       font: 12.5px system-ui;
       z-index: 50;
-      user-select: none
+      white-space: nowrap
     }
 
     #dbg input {
-      width: clamp(120px, 28vw, 300px);
-      accent-color: #38bdf8;
-      cursor: pointer
+      width: 300px
     }
 
     #dbg span {
@@ -130,24 +123,11 @@
       border-radius: 6px;
       padding: 4px 9px;
       font: inherit;
-      cursor: pointer;
-      transition: border-color .15s ease, background .15s ease
+      cursor: pointer
     }
 
     #dbg button:hover {
       border-color: #5ea0ff
-    }
-
-    #dbg button:focus-visible,
-    #dbg input:focus-visible {
-      outline: 2px solid #38bdf8;
-      outline-offset: 2px
-    }
-
-    #dbg button[aria-pressed="true"] {
-      background: #1e3a5f;
-      border-color: #38bdf8;
-      color: #bae6fd
     }
 
     .badge {
@@ -196,15 +176,15 @@
     <div id="world"><svg id="scene" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0"
         font-family='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'></svg></div>
     <div id="safeGuide"></div>
-    <div id="dBeat" aria-live="polite"></div>
-    <div id="dbg" role="region" aria-label="Kontrol Debug Animasi">
+    <div id="dBeat"></div>
+    <div id="dbg">
       <button id="dPlay" type="button">Jeda</button>
-      <input id="dScrub" type="range" min="0" max="1000" value="0" aria-label="Geser waktu animasi">
+      <input id="dScrub" type="range" min="0" max="1000" value="0">
       <span id="dClock">0.00s</span>
       <span class="badge" id="dInfo">-</span>
-      <button id="dSafe" type="button" aria-pressed="false">Safe</button>
+      <button id="dSafe" type="button">Safe</button>
       <button id="dAudit" type="button">Audit</button>
-      <span class="badge" id="dRes" style="display:none" aria-live="polite"></span>
+      <span class="badge" id="dRes" style="display:none"></span>
     </div>
   </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
@@ -736,69 +716,307 @@ function lean(ch,at,deg=10,dur=.4){
      - P2 (Low-Angle, horizon y≈840): Gardu industri menjulang (Architectural Cropping)
        + sisi 2.5D + light shaft diagonal + teknisi referensi skala + Vertical Tilt kamera.
    ============================================================================ */
-const DUR=8;
+const DUR=12;
+/* [DEBUG VO BEATS — Hanya tampil di HUD ?debug=1 untuk verifikasi sinkronisasi vo-script.md, 100% tersembunyi di mode normal & ?clean=1] */
 const BEATS=[
-  {t:0,label:'P1 · Panggung Awal',vo:'Contoh panggung pertama dengan tokoh bergerak, kamera, dan elemen hidup.'},
-  {t:4.2,label:'P2 · Panggung Kedua',vo:'Contoh transisi slide ke panggung kedua dengan kipas, aliran, dan label diegetik.'}
+  {t:0,label:'P1 · Halaman Rumah Surya',vo:'Setiap pagi, panel surya di atap mengubah cahaya matahari menjadi listrik bersih untuk rumah dan mobil listrik.'},
+  {t:5.8,label:'P2 · Gardu Energi',vo:'Kelebihan dayanya mengalir otomatis ke gardu energi agar pasokan tetap stabil sepanjang hari.'}
 ];
 const C={cream:'#FFF9EE',white:'#FFFDF9',navy:'#223B4E',deep:'#132634',teal:'#0F9D9A',mint:'#7AD7C6',blue:'#5FA8D3',gold:'#F59E0B',
-  coral:'#D96B4B',ink:'#182838',grass:'#9AC2AD',grass2:'#7DA894',sand:'#DCE2DC',wall:'#F5F0E6',wall2:'#E2D9C9',metal:'#93A8B2',
-  skyA:'#C4E2EB',skyB:'#EFF6F1',hillA:'#CFE3DF',hillB:'#A9CBC6',leaf:'#3F8C65',leaf2:'#1D4B43'};
+  coral:'#D96B4B',ink:'#182838',grass:'#9AC2AD',grass2:'#7DA894',sand:'#DCE2DC',road:'#C6D3D8',road2:'#A5B7BF',
+  wall:'#F5F0E6',wall2:'#E2D9C9',wallSide:'#D4C9B6',metal:'#93A8B2',steam:'#F9F7F2',
+  skyA:'#C4E2EB',skyB:'#EFF6F1',hillA:'#CFE3DF',hillB:'#A9CBC6',leaf:'#3F8C65',leafHi:'#59AC7D',leaf2:'#1D4B43'};
 const grad=N('linearGradient',{id:'skyG',x1:0,y1:0,x2:0,y2:1},defsS);
 N('stop',{offset:0,'stop-color':C.skyA},grad);N('stop',{offset:1,'stop-color':C.skyB},grad);
 const skyOf=(p,y0=-1400,y1=Math.max(1080,H))=>R(-600,y0,3200,y1-y0,'url(#skyG)',0,p);
 const hillsOf=(p,b)=>{
   const btm=Math.max(1400,H+320);
+  // Siluet jauh tanpa detail (atmospheric attenuation) → bukit menengah 2-tone
   PA(`M-600 ${b} Q-80 ${b-150} 440 ${b-55} T1420 ${b-115} T2500 ${b-60} L2500 ${btm} L-600 ${btm} Z`,C.hillA,p);
   PA(`M-600 ${b+48} Q200 ${b-36} 840 ${b+22} T1860 ${b-28} T2500 ${b+18} L2500 ${btm} L-600 ${btm} Z`,C.hillB,p);
+  // Siluet pepohonan jauh kontras rendah untuk kedalaman skala
+  [920,1040,1260,1520,1640].forEach((tx,i)=>{const s=.7+(i%3)*.18;
+    PA(`M ${tx} ${b+28} C ${tx-36*s} ${b+28} ${tx-40*s} ${b-54*s} ${tx} ${b-96*s} C ${tx+40*s} ${b-54*s} ${tx+36*s} ${b+28} ${tx} ${b+28} Z`,'#96BEB8',p,{opacity:.65});});
 };
 const groundOf=(p,hy,gy)=>{
   const gH=Math.max(360,H-gy+360);
-  R(-600,hy,3200,gy-hy+gH,C.grass,0,p);R(-600,gy-52,3200,56,C.grass2,0,p);R(-600,gy,3200,gH,C.sand,0,p);
+  R(-600,hy,3200,gy-hy+gH,C.grass,0,p);
+  R(-600,gy-52,3200,56,C.grass2,0,p);
+  R(-600,gy,3200,gH,C.sand,0,p);
+};
+// Helper pohon asimetris 2-tone + rantai gerak hierarkis angin (tajuk utama → lapis daun atas ber-fase)
+const drawTree=(p,x,y,sc=1)=>{
+  const tr=G({transform:`translate(${x},${y}) scale(${sc})`},p);
+  shadow(16,4,108,tr);
+  PA('M -22 0 L -18 -410 L 18 -410 L 26 0 Z','#76533D',tr);
+  PA('M 4 -405 L 18 -405 L 26 0 L 8 0 Z','#5E402E',tr); // sisi kanan batang teredup
+  LN('M 0 -290 L -54 -355 M 2 -325 L 58 -382','#76533D',16,tr);
+  const crown=G({},tr),j=J(crown,0,-395);
+  // Lapis bayangan kanan-bawah
+  PA('M -148 -24 C -164 -118 -84 -234 20 -244 C 122 -252 192 -156 172 -58 C 156 18 68 38 -36 30 C -104 26 -140 12 -148 -24 Z',sh(C.leaf,.84),crown);
+  // Lapis utama tengah
+  PA('M -154 -44 C -166 -136 -82 -246 14 -252 C 98 -258 156 -184 140 -98 C 122 -26 42 4 -48 2 C -112 0 -148 -14 -154 -44 Z',C.leaf,crown);
+  // Lapis terang sisi kiri-atas (Light Direction Anchor) sebagai sub-sendi ber-fase angin
+  const hiG=G({},crown),hiJ=J(hiG,0,-80);
+  PA('M -138 6 C -144 -74 -70 -158 14 -164 C 66 -166 98 -126 84 -74 C 68 -20 -18 26 -94 28 C -122 28 -136 20 -138 6 Z',C.leafHi,hiG);
+  // Aksen ranting dalam tipis
+  LN('M -12 8 L -10 -72 M -10 -46 L -48 -84 M -10 -56 L 34 -94','#5E402E',8,crown,{opacity:.55});
+  j.hi=hiJ;
+  return j;
 };
 
-const isV=RATIO==='9:16';
+/* PANGGUNG 1 — Halaman Rumah Panel Surya (Eye-Level horizon y=680, skala kanonik 1 H = 342 px, Wind Anchor: kiri→kanan, ≥13 gerak) */
+const P1=scene('halaman');{
+  const p=P1.g,hy=680,gy=960;skyOf(p);
+  // BG atmosferik: matahari berdenyut di kiri-atas (Light Direction Anchor) + awan rim-lit + burung
+  const sunG=G({},p);P1.sun=J(sunG,250,150);CI(0,0,118,C.gold,sunG,{opacity:.18});CI(0,0,72,C.gold,sunG,{opacity:.92});
+  P1.clouds=[[520,165,1],[1160,130,.82],[1680,225,.72]].map(([x,y,s])=>{
+    const g=G({},p);
+    PA(`M ${-98*s} ${18*s} C ${-108*s} ${-16*s} ${-52*s} ${-44*s} ${-10*s} ${-30*s} C ${14*s} ${-58*s} ${78*s} ${-42*s} ${84*s} ${-6*s} C ${114*s} ${-2*s} ${116*s} ${24*s} ${88*s} ${26*s} L ${-86*s} ${26*s} Z`,'#E4F1F4',g,{opacity:.92});
+    PA(`M ${-92*s} ${14*s} C ${-96*s} ${-14*s} ${-48*s} ${-38*s} ${-10*s} ${-26*s} C ${14*s} ${-52*s} ${70*s} ${-38*s} ${78*s} ${-6*s} C ${34*s} ${-2*s} ${-38*s} ${6*s} ${-92*s} ${14*s} Z`,C.white,g,{opacity:.95});
+    return J(g,x,y);
+  });
+  P1.birds=[[780,195,1],[865,232,.75]].map(([x,y,s])=>{
+    const g=G({},p);LN(`M${-18*s} 0 Q${-9*s} ${-14*s} 0 0 Q${9*s} ${-14*s} ${18*s} 0`,C.navy,4*s,g,{opacity:.55});return J(g,x,y);
+  });
+  hillsOf(p,hy);groundOf(p,hy,gy);
 
-/* PANGGUNG 1 */
-const P1=scene('panggung1');{
-  const p=P1.g,hy=isV?1040:680,gy=isV?1380:960,wx=isV?120:320;
-  skyOf(p);hillsOf(p,hy);groundOf(p,hy,gy);
-  const sunG=G({},p);P1.sun=J(sunG,isV?180:250,isV?320:160);CI(0,0,72,C.gold,sunG,{opacity:.92});
-  P1.clouds=(isV?[[460,340],[780,290]]:[[560,165],[1240,140]]).map(([x,y])=>{const g=G({},p);EL(0,0,90,30,C.white,g,{opacity:.92});return J(g,x,y);});
-  const treeG=G({transform:`translate(${isV?760:1480},${gy-40})`},p);P1.tree=J(treeG,0,0);
-  R(-16,-280,32,280,'#76533D',4,treeG);CI(0,-330,115,C.leaf,treeG);
-  R(wx,gy-420,420,420,C.wall,8,p);R(wx+36,gy-368,232,104,C.navy,10,p);TX(wx+152,gy-304,'STAGE 01',34,C.gold,p);
-  P1.dots=Array.from({length:5},()=>CI(0,0,8,C.gold,p,{opacity:0}));
-  P1.dotPath=`M ${wx+268} ${gy-240} L ${isV?840:1160} ${gy-240}`;LN(P1.dotPath,C.navy,12,p);
-  P1.w=character(p,isV?340:640,gy,0.60,{who:'tokoh',facing:1,pose:'3/4',shirt:'#2563EB',accent:'#F59E0B'});
+  // Jalan & trotoar perspektif S-curve + garis sambung paving (micro-geometry)
+  PA(`M 620 ${gy} C 760 ${gy-70} 880 ${hy+135} 990 ${hy+88} L 2360 ${hy+88} L 2360 ${gy+240} L 420 ${gy+240} Z`,C.road,p);
+  PA(`M 540 ${gy} C 690 ${gy-72} 845 ${hy+136} 950 ${hy+88} L 1002 ${hy+88} C 895 ${hy+142} 775 ${gy-68} 640 ${gy} Z`,C.road2,p);
+  PA(`M -120 ${gy} L 860 ${gy} L 900 ${gy+42} L -120 ${gy+42} Z`,'#D3DBD6',p);
+  [80,260,440,620,780].forEach(px=>LN(`M ${px} ${gy} L ${px+14} ${gy+42}`,'#B4C1BC',3,p,{opacity:.7}));
+  LN(`M 1020 ${gy+20} L 1220 ${hy+110} M 1500 ${gy+20} L 1540 ${hy+110}`,C.white,5,p,{opacity:.45,'stroke-dasharray':'28 24'});
+
+  // Pohon MG asimetris 2-tone (~2,4 H, melampaui tepi atas secara alami)
+  P1.tree=drawTree(p,1860,gy-44,1);
+
+  // Rumah modern 2.5D: dinding 1,58 H (540 px) + atap miring (puncak 2,12 H / 720 px utuh dalam frame), pintu 1,16 H (396 px) > tinggi Raka!
+  const h=G({transform:`translate(-20,${gy})`},p);
+  shadow(430,10,480,h);
+  // Semak taman organik 2-tone di sudut belakang-kanan rumah (anti-primitif lingkaran polos)
+  PA('M 796 -42 C 796 -86 824 -106 854 -92 C 874 -82 886 -62 880 -42 Z',sh(C.leaf,.85),h);
+  PA('M 796 -42 C 798 -78 820 -98 846 -88 C 858 -82 862 -64 854 -42 Z',C.leaf,h);
+  PA('M 804 -54 C 806 -76 822 -90 838 -84 C 844 -76 840 -60 822 -54 Z',C.leafHi,h);
+  // Fasad depan (krem) + sisi kanan 2.5D dengan puncak gable yang presisi perspektif (horizon y = -280)
+  R(20,-540,680,540,C.wall,0,h);
+  PA('M 700 -540 L 772 -680 L 842 -496 L 842 -46 L 700 0 Z',C.wallSide,h);
+  // Plint fondasi menerus mulus dari fasad depan ke sisi kanan 2.5D
+  R(20,-28,680,28,C.wall2,0,h);
+  PA('M 700 -28 L 842 -72 L 842 -46 L 700 0 Z',sh(C.wallSide,.86),h);
+  // Micro-geometry aksen bata/panel dinding parsial (bersih tanpa noise)
+  [[46,-468,62],[122,-468,42],[64,-446,52],[46,-132,68],[128,-132,44],[618,-168,54]].forEach(([bx,by,bw])=>R(bx,by,bw,12,C.wall2,3,h,{opacity:.65}));
+  // Bayangan jatuh atap pada dinding depan & bawah lisplang miring dinding samping 2.5D
+  PA('M 20 -532 L 700 -532 L 700 -506 L 20 -516 Z',C.wall2,h,{opacity:.82});
+  PA('M 700 -540 L 772 -680 L 842 -496 L 842 -480 L 772 -658 L 700 -520 Z',sh(C.wallSide,.80),h,{opacity:.75});
+  // Detail arsitektur sisi samping 2.5D: ventilasi loteng bundar & jendela samping perspektif
+  EL(772,-568,16,20,C.navy,h);EL(772,-568,10,14,'#2C4B63',h);
+  LN('M 762 -574 L 782 -574 M 761 -568 L 783 -568 M 762 -562 L 782 -562',C.navy,2.6,h);
+  PA('M 744 -362 L 806 -344 L 806 -222 L 744 -232 Z',C.navy,h);
+  PA('M 751 -353 L 799 -339 L 799 -232 L 751 -240 Z','#AED9EB',h);
+  PA('M 760 -350 L 778 -345 L 760 -239 L 751 -240 Z',C.white,h,{opacity:.42});
+  LN('M 775 -346 L 775 -236 M 751 -296 L 799 -286',C.navy,5,h);
+  PA('M 738 -234 L 812 -220 L 812 -208 L 738 -222 Z',sh(C.wallSide,.82),h); // ambang jendela samping
+  // Cerobong 2.5D di belakang bubungan (utuh dengan ruang langit di atasnya) + 6 kepulan asap
+  R(664,-738,42,68,sh(C.coral,.88),4,h);R(706,-738,14,68,sh(C.coral,.74),2,h);R(658,-744,68,11,sh(C.coral,.72),3,h);
+  P1.smokes=[];for(let i=0;i<6;i++){const sg=G({opacity:0},h);CI(0,0,20+i*4,C.white,sg);P1.smokes.push(J(sg,692,-748));}
+  // Atap miring 2.5D sejati: bidang atap depan trapesium lebar + lisplang miring gable kanan + list putih rapi
+  PA('M -14 -540 L 42 -696 L 778 -696 L 716 -540 Z',C.coral,h);
+  // Aksen jalur genteng horizontal halus (micro-geometry atap)
+  [[-652,26,760],[-608,10,742],[-566,-6,725]].forEach(([ry,rx0,rx1])=>LN(`M ${rx0} ${ry} L ${rx1} ${ry}`,sh(C.coral,.88),4,h,{opacity:.45}));
+  // Lisplang atap sisi kanan 2.5D (tebal solid mengapit puncak gable, tanpa ujung runcing aneh)
+  PA('M 778 -696 L 856 -494 L 840 -488 L 770 -676 L 716 -540 L 700 -540 L 770 -696 Z',sh(C.coral,.78),h);
+  // Bubungan atas & lisplang depan putih bersih
+  R(36,-704,746,12,sh(C.coral,.84),4,h);
+  R(-16,-546,734,14,C.white,3,h);
+  // 2 Panel Surya duduk rata & presisi di atas bidang miring atap (100% di dalam atap, tidak keluar ke dinding)
+  PA('M 276 -568 L 314 -668 L 466 -668 L 428 -568 Z','#0F172A',h,{opacity:.26}); // bayangan rangka panel 1
+  PA('M 282 -572 L 320 -672 L 470 -672 L 432 -572 Z','#1A344B',h,{stroke:'#CBD5E1','stroke-width':4,'stroke-linejoin':'round'});
+  LN('M 332 -572 L 370 -672 M 382 -572 L 420 -672 M 295 -605 L 445 -605 M 307 -638 L 457 -638',C.mint,2.6,h,{opacity:.72});
+  PA('M 452 -568 L 490 -668 L 642 -668 L 604 -568 Z','#0F172A',h,{opacity:.26}); // bayangan rangka panel 2
+  PA('M 458 -572 L 496 -672 L 646 -672 L 608 -572 Z','#1A344B',h,{stroke:'#CBD5E1','stroke-width':4,'stroke-linejoin':'round'});
+  LN('M 508 -572 L 546 -672 M 558 -572 L 596 -672 M 471 -605 L 621 -605 M 483 -638 L 633 -638',C.mint,2.6,h,{opacity:.72});
+  P1.glint=PA('M 340 -668 L 392 -668 L 356 -576 L 304 -576 Z',C.white,h,{opacity:0});
+  // Jendela depan proporsional (100% utuh di dalam frame kamera) + bingkai putih + bak bunga
+  R(178,-382,176,184,C.white,10,h);R(186,-374,160,168,C.navy,8,h);R(198,-362,136,144,'#D9EFF7',5,h);
+  PA('M 218 -362 L 254 -362 L 204 -218 L 198 -218 L 198 -296 Z',C.white,h,{opacity:.52});
+  PA('M 274 -362 L 294 -362 L 244 -218 L 224 -218 Z',C.white,h,{opacity:.34});
+  LN('M 266 -362 L 266 -218 M 198 -290 L 334 -290',C.navy,7,h);
+  R(170,-200,192,16,C.wall2,4,h); // ambang jendela
+  // Bak bunga terakota mungil dengan dedaunan organik 2-tone di bawah jendela
+  PA('M 198 -184 C 202 -208 228 -216 248 -208 C 266 -220 294 -216 306 -202 C 322 -208 336 -196 334 -184 Z',C.leaf,h);
+  PA('M 204 -184 C 208 -204 230 -212 248 -204 C 262 -214 282 -210 292 -196 C 270 -190 228 -184 204 -184 Z',C.leafHi,h);
+  CI(242,-200,4.5,C.gold,h);CI(288,-201,4.5,C.coral,h);
+  PA('M 192 -184 L 340 -184 L 332 -156 L 200 -156 Z',C.coral,h);
+  R(188,-188,156,9,sh(C.coral,.84),3,h);
+  // Lampu teras diegetik di antara jendela & pintu
+  R(366,-348,16,24,C.navy,4,h);CI(374,-334,5.5,'#FDE68A',h);CI(374,-334,16,'#FDE68A',h,{opacity:.20});
+  // Pintu masuk 1,16 H (396 px × 176 px) + kusen putih + undakan teras + kanopi 2.5D berpenyangga
+  R(398,-404,196,404,C.white,10,h);
+  R(408,-396,176,396,C.navy,8,h);
+  R(428,-374,136,164,'#BFE4F2',5,h); // kaca atas pintu
+  PA('M 448 -374 L 486 -374 L 438 -210 L 428 -210 L 428 -302 Z',C.white,h,{opacity:.48});
+  R(428,-178,136,140,sh(C.navy,.84),5,h); // panel bawah pintu
+  CI(562,-194,9.5,C.gold,h);
+  R(394,-16,204,16,'#C9D2CE',3,h);R(394,-16,204,5,'#E4EAE7',2,h); // undakan teras rapi
+  PA('M 398 -404 L 594 -404 L 594 -384 L 398 -394 Z',C.deep,h,{opacity:.25}); // bayangan kanopi
+  LN('M 404 -398 L 418 -372 M 588 -398 L 574 -372',C.navy,6,h); // penyangga baja kanopi
+  PA('M 380 -408 L 402 -430 L 590 -430 L 612 -408 Z',C.coral,h); // atap miring kanopi 2.5D
+  R(380,-408,232,12,sh(C.coral,.82),3,h);
+  // Papan diegetik pada fasad rumah (padding lega kanan-kiri, SATU-SATUNYA TEKS P1 — 34 px)
+  R(338,-500,316,58,C.navy,12,h);R(344,-494,304,46,'none',8,h,{stroke:'#33536B','stroke-width':2});
+  TX(496,-460,'RUMAH SURYA',34,C.gold,h,{'letter-spacing':1.5});
+
+  // Tiang Charger EV (0,78 H = 262 px) + sisi gelap 2.5D + kabel daya animasi ke sedan listrik
+  const ev=G({transform:`translate(920,${gy-12})`},p);
+  shadow(4,14,50,ev);R(-28,-262,56,262,C.navy,12,ev);R(12,-262,16,262,C.deep,8,ev);R(-16,-242,32,76,C.deep,6,ev);
+  P1.evGlow=R(-10,-232,20,56,C.mint,4,ev,{opacity:.9});
+  P1.chargePath=`M 928 ${gy-160} C 995 ${gy-160} 1015 ${gy-56} 1120 ${gy-116}`;
+  LN(P1.chargePath,C.navy,10,p);
+  P1.chargeDots=[];for(let i=0;i<6;i++)P1.chargeDots.push(CI(0,0,7,C.gold,p,{opacity:0}));
+
+  // Sedan Listrik Proporsional (0,87 H = 292 px × 2,52 H = 846 px — atap sejajar bahu Raka!)
+  const car=G({transform:`translate(1040,${gy+14})`},p);
+  shadow(428,4,435,car);
+  PA('M 18 -64 L 22 -142 Q 26 -172 78 -178 L 210 -188 L 328 -282 Q 360 -294 430 -294 L 622 -294 Q 686 -294 746 -202 L 820 -184 Q 848 -176 848 -142 L 848 -64 Q 848 -46 822 -46 L 44 -46 Q 18 -46 18 -64 Z',C.teal,car);
+  PA('M 22 -96 L 846 -96 L 844 -64 Q 844 -48 820 -48 L 44 -48 Q 22 -48 22 -64 Z',sh(C.teal,.82),car);
+  // Kaca depan & jendela samping + pantulan kaca diagonal seragam dengan jendela rumah
+  PA('M 244 -188 L 344 -268 Q 364 -276 418 -276 L 486 -276 L 486 -188 Z','#CFEAF5',car);
+  PA('M 332 -266 L 372 -266 L 320 -188 L 284 -188 Z',C.white,car,{opacity:.52});
+  PA('M 504 -276 L 614 -276 Q 662 -276 706 -188 L 504 -188 Z','#B4DFEE',car);
+  PA('M 548 -276 L 578 -276 L 528 -188 L 504 -188 Z',C.white,car,{opacity:.4});
+  R(18,-154,36,24,C.coral,6,car);R(796,-156,48,26,'#FDE68A',8,car);R(532,-162,42,10,C.navy,5,car);
+  [184,682].forEach(wx=>{CI(wx,-56,56,C.deep,car);CI(wx,-56,34,C.metal,car);CI(wx,-56,14,C.navy,car);});
+
+  // Anak ayam berjalan (skala alami ~0,16 H = 54 px)
+  const cp=G({transform:`translate(780,${gy+12})`},p),cb=G({},cp);P1.chick=J(cb);
+  EL(0,-24,24,16,C.cream,cb);CI(19,-39,11,C.cream,cb);PA('M29 -39 L40 -36 L29 -33 Z',C.gold,cb);CI(22,-42,2.4,C.ink,cb);
+  const legs=G({},cb);P1.legs=J(legs,0,-10);LN('M-5 0 L-5 12',C.gold,3,legs);LN('M7 0 L7 12',C.gold,3,legs);
+
+  // Karakter utama Raka (10% aksen kontras kobalt + proporsi ~5 kepala + jaket berlapis + tangan kiri membawa HP secara natural)
+  P1.w=character(p,630,gy+6,0.60,{who:'raka',facing:1,pose:'3/4',outfit:'jacket',hairStyle:'short',handL:'carry',shirt:'#2563EB',inner:'#FFFDF7',accent:'#F59E0B'});
+  // Sisi belakang smartphone digenggam miring-horizontal (+14°) di LhandSlot (punggung tangan melingkari bagian tengah, modul kamera mencuat di sisi depan)
+  const ph=G({transform:'translate(2,7) rotate(14)'},P1.w.LhandSlot);
+  R(-15.5,-12.1,5.5,1.2,'#64748B',.6,ph); // tombol samping tipis
+  R(-23,-11,46,22,'#1E293B',4.4,ph,{stroke:'#475569','stroke-width':.9}); // bodi belakang matte smartphone horizontal
+  PA('M -18 -10.3 L -6 -10.3 L -15 10.3 L -22 10.3 Z','#334155',ph,{opacity:.40}); // kilau bodi halus
+  CI(-14.2,.5,1.8,'#475569',ph,{opacity:.55}); // emblem minimal sisi belakang
+  R(10.2,-8.4,10.2,12.2,'#0F172A',2.4,ph,{stroke:'#334155','stroke-width':.6}); // modul dual-kamera belakang di ujung depan
+  CI(13.4,-5.2,2.1,'#334155',ph);CI(13.4,-5.2,1.2,'#020617',ph);CI(13.8,-5.6,.5,'#38BDF8',ph); // lensa kamera 1
+  CI(13.4,.2,2.1,'#334155',ph);CI(13.4,.2,1.2,'#020617',ph);CI(13.8,-.2,.5,'#38BDF8',ph); // lensa kamera 2
+  CI(17.9,-2.5,1.0,'#FEF3C7',ph); // lampu kilat LED
+
+  // Volumetric Light Beam diagonal (kiri-atas → kanan-bawah, menyatukan lingkungan & tokoh)
+  PA('M -180 -60 L 220 -60 L 1220 1120 L 720 1120 Z','#FFF6D6',p,{opacity:.11,'pointer-events':'none'});
+  PA('M 340 -60 L 520 -60 L 1540 1120 L 1300 1120 Z','#FFF6D6',p,{opacity:.08,'pointer-events':'none'});
+
+  // FG Edge Anchors: dedaunan 2-tone gelap di sudut depan untuk kedalaman instan
+  const fgL=G({},p);P1.fgLeft=J(fgL,40,1080);
+  PA('M -140 80 C -130 -90 -20 -170 96 -110 C 174 -70 218 20 190 90 Z',C.leaf2,fgL);
+  PA('M -80 80 C -60 -50 28 -110 116 -64 C 156 -42 180 20 160 80 Z',sh(C.leaf2,1.22),fgL);
+  const fgR=G({},p);P1.fgRight=J(fgR,1890,1080);
+  PA('M 140 80 C 130 -100 10 -184 -106 -114 C -186 -66 -228 24 -198 90 Z',C.leaf2,fgR);
+  PA('M 84 80 C 66 -54 -28 -116 -118 -64 C -158 -40 -182 22 -162 80 Z',sh(C.leaf2,1.22),fgR);
 }
 
-/* PANGGUNG 2 */
-const P2=scene('panggung2');{
-  const p=P2.g,hy=isV?1120:760,gy=isV?1400:980,bx=isV?380:760,fx=bx+230;
-  skyOf(p);hillsOf(p,hy);groundOf(p,hy,gy);
-  R(bx,gy-520,460,520,C.wall2,10,p);R(bx+50,gy-464,360,84,C.navy,10,p);TX(fx,gy-410,'STAGE 02',34,C.gold,p);
-  const fG=G({},p);P2.fan=J(fG,fx,gy-240);CI(0,0,78,C.deep,fG);
-  for(let k=0;k<4;k++)PA('M -4 -8 L -14 -56 L 14 -56 L 4 -8 Z',C.cream,fG,{transform:`rotate(${k*90})`});
-  CI(0,0,12,C.metal,fG);
-  P2.puffs=Array.from({length:6},(_,i)=>{const pg=G({opacity:0},p);CI(0,0,22+i*3,C.white,pg);return J(pg,fx,gy-530);});
-  P2.w=character(p,isV?240:520,gy,0.60,{who:'tokoh',facing:1,pose:'3/4',shirt:'#0F9D9A',accent:'#F59E0B'});
+/* PANGGUNG 2 — Gardu Energi (Low-Angle horizon y=840 + Architectural Cropping + Vertical Tilt) */
+const P2=scene('gardu');{
+  const p=P2.g,hy=840,gy=980;skyOf(p,-1600,Math.max(1080,H));hillsOf(p,hy);groundOf(p,hy,gy);
+  // Pelataran beton perspektif Low-Angle + sambungan pelat beton (micro-geometry)
+  PA(`M -200 ${gy+140} L 260 ${hy+60} L 1840 ${hy+60} L 2200 ${gy+140} Z`,C.road,p);
+  LN(`M 360 ${gy+120} L 540 ${hy+70} M 1560 ${gy+120} L 1460 ${hy+70} M 960 ${gy+120} L 960 ${hy+70}`,C.road2,5,p,{opacity:.7});
+
+  // Gardu raksasa menjulang (~3,8 H, atap + turbin menembus bagian atas bingkai → Architectural Cropping)
+  const b=G({transform:`translate(420,${gy})`},p);
+  shadow(580,8,665,b);
+  R(0,-840,1180,840,C.wall,12,b);
+  PA('M 1180 -840 L 1360 -740 L 1360 -68 L 1180 0 Z',C.wallSide,b);
+  R(0,-840,1180,32,C.wall2,8,b);
+  // Pintu akses industri + pantulan kaca diagonal seragam
+  R(46,-310,148,310,C.navy,8,b);R(62,-292,116,120,'#BFE4F2',6,b);
+  PA('M 82 -292 L 118 -292 L 74 -172 L 62 -172 L 62 -238 Z',C.white,b,{opacity:.48});
+
+  // Bagian dalam rak energi (terungkap saat dinding penutup terangkat)
+  P2.racks=G({opacity:0},b);R(220,-780,936,740,'#DCE7E4',6,P2.racks);P2.lights=[];P2.fans=[];
+  for(let r=0;r<3;r++){
+    const bx=254+r*212;R(bx,-730,174,648,C.navy,12,P2.racks);R(bx+14,-712,146,612,C.deep,6,P2.racks);
+    for(let i=0;i<10;i++)P2.lights.push(R(bx+28,-690+i*46,44,15,i%3?C.mint:C.gold,6,P2.racks,{opacity:0}));
+    const fg=G({transform:`translate(${bx+87},-162)`},P2.racks);
+    CI(0,0,30,'#0F2530',fg,{stroke:'#33536B','stroke-width':2.5});
+    const bl=G({},fg);
+    for(let k=0;k<4;k++)PA('M -2 -4 C -10 -15 -8 -25 2 -25 C 10 -25 9 -13 3 -4 Z',k%2?sh(C.mint,.85):C.mint,bl,{transform:`rotate(${k*90})`});
+    CI(0,0,7.5,C.metal,bl);CI(0,0,3.5,C.deep,bl);
+    CI(0,0,21,'none',fg,{stroke:'#7AD7C6','stroke-width':1.2,opacity:.35});
+    P2.fans.push(J(bl));
+  }
+  const mg=G({transform:'translate(1010,-430)'},P2.racks);
+  R(-112,-172,224,344,C.navy,14,mg);CI(0,-24,78,C.cream,mg);
+  PA('M -58 -24 A 58 58 0 0 1 58 -24',null,mg,{stroke:C.teal,'stroke-width':12,'stroke-linecap':'round'});
+  const nd=G({},mg);P2.needle=J(nd,0,-24);LN('M 0 0 L -48 0',C.coral,8,nd);CI(0,-24,12,C.deep,mg);
+  TX(0,118,'VOLT',34,C.gold,mg);
+
+  // Dinding penutup yang meluncur naik
+  const wallG=G({},b);P2.wall=J(wallG);R(210,-796,960,762,C.wall,6,wallG);
+  [.28,.50,.72].forEach(f=>R(240,-796*f,900,12,C.wall2,6,wallG));
+  R(490,-450,400,82,C.navy,14,wallG);TX(690,-396,'GARDU ENERGI',36,C.gold,wallG,{'letter-spacing':2.5});
+
+  // Pipa aliran daya + kipas turbin atap pseudo-2.5D (hub + 4 bilah aerodinamis + kisi pelindung) + uap searah angin
+  P2.feedPath='M120 40 L120 -930 L560 -930';LN(P2.feedPath,C.navy,28,b);LN(P2.feedPath,C.blue,13,b);
+  P2.drops=[];for(let i=0;i<9;i++)P2.drops.push(CI(0,0,9,C.gold,b,{opacity:0}));
+  const u=G({transform:'translate(560,-948)'},b);R(0,0,156,108,C.metal,14,u);R(132,0,24,108,sh(C.metal,.82),8,u);
+  CI(74,54,36,C.deep,u,{stroke:'#475569','stroke-width':3});
+  const bl=G({},u);P2.roofFan=J(bl,74,54);
+  for(let k=0;k<4;k++)PA('M -3 -5 C -13 -18 -10 -31 3 -31 C 12 -31 11 -16 4 -5 Z',k%2?sh(C.cream,.88):C.cream,bl,{transform:`rotate(${k*90})`});
+  CI(0,0,9,C.metal,bl);CI(0,0,4,C.deep,bl);
+  CI(74,54,24,'none',u,{stroke:C.cream,'stroke-width':1.4,opacity:.32});
+  P2.puffs=[];for(let i=0;i<14;i++){const pg=G({opacity:0},b);CI(0,0,28+((i*29)%28),C.steam,pg);P2.puffs.push(J(pg,638+((i*67)%110)-55,-970));}
+
+  // Referensi skala manusia (Raka scale 0.42 ≈ 235 px di depan gardu raksasa) + light shaft + FG sudut
+  P2.w=character(p,310,gy+12,0.42,{who:'raka',facing:1,pose:'3/4',shirt:'#2563EB',accent:'#F59E0B'});
+  PA('M -200 -1000 L 280 -1000 L 1420 1120 L 820 1120 Z','#FFF6D6',p,{opacity:.09,'pointer-events':'none'});
+  const fg2=G({},p);
+  PA('M -120 1120 C -110 950 20 890 138 960 C 204 1000 220 1080 198 1120 Z',C.leaf2,fg2);
+  PA('M 2040 1120 C 2030 940 1890 886 1770 962 C 1704 1004 1688 1082 1712 1120 Z',C.leaf2,fg2);
 }
 
-/* KOREOGRAFI */
+/* KOREOGRAFI (100% deterministik terikat pada timeline tl) */
 tl.set(P1.g,{display:'block'},0);tl.set(P2.g,{display:'none'},0);
-setCam(P1,0,isV?500:900,isV?1060:660,isV?1.18:1.25);setCam(P2,0,isV?510:960,isV?1040:640,isV?1.14:1.18);
-idle(P1.w,0);idle(P2.w,4.2);
-tl.to(P1.sun,{sx:1.08,sy:1.08,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:P1.sun.apply},0);
-P1.clouds.forEach((cl,i)=>tl.to(cl,{x:140-i*40,duration:DUR,ease:'none',onUpdate:cl.apply},0));
-sway(P1.tree,0,2.4,2.2,false,{from:.4});
-flowAlong(P1.dots,P1.dotPath,0,1.6);
-point(P1.w,.4,.7);walk(P1.w,1.6,1.5,180);face(P1.w,'senang',3.2);cam(P1,0.5,isV?520:940,isV?1050:650,isV?1.12:1.16,2.2,'power2.inOut');
+// P1: Eye-Level MCU → tarik ke MS memperlihatkan skala 1H (Raka vs Pintu 1,16H vs Sedan 0,87H)
+setCam(P1,0,720,690,1.56);
+// P2: Low-Angle di dasar gardu → Vertical Tilt ke atas memamerkan ketinggian arsitektur
+setCam(P2,0,910,700,1.32);
 
-slide(4.2,P1,P2,'x',96);
-spin(P2.fan,4.2,1.0);
-P2.puffs.forEach((pj,i)=>drift(pj,4.2+i*.4,{x:80,y:-260,s0:.5,s1:1.4,dur:2.6,peak:.8}));
-point(P2.w,4.6,.75);cam(P2,4.5,isV?520:960,isV?1000:600,isV?1.22:1.26,2.2,'power2.inOut');
+idle(P1.w,0);idle(P2.w,5.8);
+// Sudut lengan bawah & pergelangan santai saat menggenggam HP miring-horizontal di samping pinggul
+tl.set(P1.w.Lfore,{r:-6,onUpdate:P1.w.Lfore.apply},0);tl.set(P1.w.Lhand,{r:-3,onUpdate:P1.w.Lhand.apply},0);
+tl.to(P1.sun,{sx:1.08,sy:1.08,duration:2.4,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:P1.sun.apply},0);
+P1.clouds.forEach((cl,i)=>tl.to(cl,{x:160-i*55,duration:DUR,ease:'none',onUpdate:cl.apply},0));
+P1.birds.forEach((bd,i)=>{tl.to(bd,{x:260,y:-40,duration:6,ease:'none',onUpdate:bd.apply},i*.8);tl.to(bd,{yIdle:-10,duration:.45,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:bd.apply},0);});
+P1.smokes.forEach((sm,i)=>drift(sm,i*.55,{x:75,y:-220,s0:.45,s1:1.6,dur:3.2,peak:.72}));
+tl.to(P1.glint,{keyframes:{opacity:[0,.55,0]},duration:2.4,repeat:-1,ease:'sine.inOut'},.4);
+// Wind Direction Anchor seragam (kiri → kanan): tajuk utama + sub-daun ber-fase + FG kiri & kanan condong searah angin
+sway(P1.tree,0,2.6,2.2,false,{from:.4});sway(P1.tree.hi,0,1.8,2.2,false,{from:-.3,phase:.35});
+sway(P1.fgLeft,0,2.2,2.8,false,{from:.4});sway(P1.fgRight,0,1.9,3.1,false,{from:.3,phase:.4});
+flowAlong(P1.chargeDots,P1.chargePath,0,1.8);
+tl.to(P1.evGlow,{opacity:.35,duration:.75,yoyo:true,repeat:-1,ease:'sine.inOut'},0);
+tl.to(P1.chick,{x:150,duration:4.2,ease:'none',yoyo:true,repeat:-1,onUpdate:P1.chick.apply},0);
+tl.to(P1.chick,{yIdle:-4,duration:.18,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:P1.chick.apply},0);
+sway(P1.legs,0,14,.18);
+point(P1.w,.55,.78);
+cam(P1,.55,950,645,1.18,2.2,'power2.inOut');
+setHand(P1.w,'R','relaxed',2.85);rot(P1.w.Rfore,2.85,0,.22,'power2.out');
+walk(P1.w,3.0,1.56,195);face(P1.w,'kaget',4.65);jump(P1.w,4.72,46,.68);face(P1.w,'senang',5.4);setHand(P1.w,'R','thumbs',5.42);
+
+slide(5.8,P1,P2,'x',96);
+rot(P2.w.head,6.2,-18,.7,'power2.out');point(P2.w,6.35,.85);setHand(P2.w,'R','present',7.6);
+spin(P2.roofFan,5.8,1.0,{dir:1});flowAlong(P2.drops,P2.feedPath,5.8,2.1);
+P2.puffs.forEach((pj,i)=>drift(pj,5.8+((i*.31)%1)*3.6,{x:95,y:-390,s0:.55,s1:1.5,dur:3.6,peak:.85}));
+cam(P2,6.4,990,460,1.24,2.1,'power2.inOut');
+tl.set(P2.racks,{opacity:1},7.1);tl.to(P2.wall,{y:-770,duration:.95,ease:'power3.inOut',onUpdate:P2.wall.apply},7.1);
+rot(P2.needle,7.6,136,1.6,'elastic.out(1,0.6)');
+P2.lights.forEach((l,i)=>{const at=7.7+i*.035;tl.to(l,{opacity:1,duration:.1,ease:'none'},at);
+  tl.to(l,{keyframes:{opacity:[1,.25,1,.55,1],easeEach:'none'},duration:1.4,repeat:-1,ease:'none',immediateRender:false},at+.1);});
+P2.fans.forEach((f,i)=>spin(f,7.9+i*.08,.75));
 tl.to({},{duration:.01},DUR);
 
 /* ============================================================================
@@ -906,7 +1124,7 @@ if(q.has('debug')){
   addEventListener('pointerup',onPtrUp);
   sc.addEventListener('input',()=>{window.OPENER.seek(sc.value/1000*DUR);});
   $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
-  $('#dSafe').onclick=()=>{const show=safe.style.display!=='block';safe.style.display=show?'block':'none';$('#dSafe').setAttribute('aria-pressed',String(show));};
+  $('#dSafe').onclick=()=>{safe.style.display=safe.style.display==='block'?'none':'block';};
   $('#dAudit').onclick=()=>{const iss=runAudit();res.style.display='inline-block';res.textContent=iss.length?`${iss.length} Peringatan`:'QC Lolos';res.className='badge '+(iss.length?'warn':'ok');};
 }
 document.fonts.ready.then(()=>{

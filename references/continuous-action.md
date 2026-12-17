@@ -1,6 +1,6 @@
 # Continuous Action — Panduan Lengkap (Aksi Kontinu)
 
-Starter resmi: **`assets/starter-continuous-action.html`** · Ringkasan spasial: **`references/visuals-digest.md`**.
+Starter resmi: **`assets/starter-continuous-action.html`** · Diagram visual: **`references/visuals/continuous-viewpoints-continuity.svg`** · Studi kasus: **`examples/case-continuous-action.md`**.
 Cocok untuk explainer tentang kecepatan, rute, transportasi, olahraga, energi, manufaktur, atau alur proses di mana fakta disampaikan **tanpa menghentikan aksinya**. Dapat dibangun 100% dengan SVG vektor prosedural di JS tanpa bergantung pada gambar generate eksternal. **Larangan kritis (`F-07` — `references/anti-ppt.md`):** Jangan menempelkan mini-map atau gauge speedometer mengambang di atas `#side`; setiap sudut pandang wajib mengisi 100% frame lewat `whip()`.
 
 ---
@@ -37,7 +37,7 @@ Gunakan variasi sudut ini untuk menjaga ritme tetap segar sepanjang 30–90 deti
 
 ## Kontinuitas Visual, Skala `1 H`, & Perspektif Parallax
 
-*(Rujuk **`references/visuals-digest.md`** (`VIS-SHARED-SCALE`) untuk acuan skala dan sudut kamera.)*
+*(Rujuk **`references/visuals/shared-scale-perspective.svg`** untuk acuan skala dan sudut kamera.)*
 
 Agar penonton langsung mengenali bahwa seluruh sudut pandang masih menceritakan **subjek yang sama** dengan skala lingkungan yang meyakinkan:
 - **Kunci 3 Penanda Identitas Subjek:** (1) Warna bodi + garis aksen identik (`var(--accent)`), (2) Siluet khas (bentuk moncong, helm, atau bodi), (3) Ikon penanda peta memakai warna dan bentuk yang diturunkan dari subjek.
