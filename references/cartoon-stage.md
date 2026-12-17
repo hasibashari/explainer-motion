@@ -3,7 +3,7 @@
 Starter resmi: **`assets/starter-cartoon-stage.html`** · Panduan visual (Markdown): **`references/visuals-digest.md`** (`VIS-STAGE-ANAT`, `VIS-STAGE-POSE`, `VIS-STAGE-CHAR`, `VIS-STAGE-ENV`, `VIS-STAGE-INT`) · Studi kasus: **`examples/case-cartoon-stage.md`**.
 Cocok untuk explainer edukasi sains/sosial berkarakter, cerita proses & dampak, dan penjelasan visual tanpa caption.
 
-**Definisi:** Setiap adegan adalah _panggung_ vektor tersendiri seukuran frame (`1920×1080` + overscan), hidup penuh (**≥10 benda bergerak**), dengan kamera masing-masing. Kamera hanya bergerak **di dalam** panggung (`zoom 1,08–1,95`, tidak pernah wide). Antar panggung memakai **cut** langsung atau **geser 96 px horizontal / 72 px vertikal** dengan blur ≤ 10 px. VO membawa narasi; gambar membawa makna; **nol caption**.
+**Definisi:** Setiap adegan adalah _panggung_ vektor tersendiri seukuran frame (`1920×1080` + overscan), hidup penuh (**≥12 benda bergerak** di **3 lapis lingkungan BG + MG + FG**), dengan kamera masing-masing. Kamera hanya bergerak **di dalam** panggung (`zoom 1,08–1,95`, tidak pernah wide). Antar panggung memakai **cut** langsung atau **geser 96 px horizontal / 72 px vertikal** dengan blur ≤ 10 px. VO membawa narasi; gambar membawa makna; **nol caption**.
 
 ---
 
@@ -20,18 +20,20 @@ Cocok untuk explainer edukasi sains/sosial berkarakter, cerita proses & dampak, 
 ### Hukum 2 — Kontinu di Dalam Panggung, Cut/Geser di Antaranya
 
 - Pergantian kalimat VO ≠ wajib ganti panggung. Selama hubungan ruang/sebab-akibatnya masih membantu penonton, tetap di panggung yang sama dan ubah **aksinya** (dinding terangkat membuka mesin, lampu menyala berurutan, jarum naik, tanaman tumbuh).
-- Pindah panggung hanya saat lokasi, skala, atau cara menjelaskan berganti (rujuk tabel tunggal jumlah adegan/babak berdasarkan durasi di `references/explainer-core.md` §2). Untuk proyek **6–10 panggung** dalam satu file, gunakan helper **`addStage(sc, dur, { trans, beats, sfx })`** agar *timeline cursor*, `BEATS`, dan `SFX` tersusun relatif secara otomatis. Untuk proyek **> 6 panggung atau > 90 detik**, gunakan **Mode *Multi-Chapter*** (`ch01-*.html`..`chNN-*.html`, 3–5 panggung/bab + `shared-assets.js`) agar kepadatan `≥ 10` gerak (`F-03`) tidak merosot di babak akhir.
+- Pindah panggung mengikuti perubahan lokasi, skala, atau konsep narasi di `vo-script.md` (tidak dibatasi jumlah tetap per menit; rujuk `references/explainer-core.md` §2). Saat satu file memuat banyak panggung, gunakan helper **`addStage(sc, dur, { trans, beats, sfx })`** agar _timeline cursor_, `BEATS`, dan `SFX` tersusun relatif secara otomatis. Untuk video panjang **> 90 detik** (mis. 5–10 menit), gunakan **Mode _Multi-Chapter_** (`ch01-*.html`..`chNN-*.html`, ±60–90 detik per bab + `shared-assets.js`) agar ukuran file tetap ringan dan kepadatan `≥ 12` gerak (`F-03`) tidak merosot di babak akhir.
 - Transisi geser (`slide()`) dipakai hanya pada perpindahan lokasi nyata (~25–35% pergantian), sisanya **cut langsung**:
   - Keluar `0,28 dtk`, offset `-d` (`power2.in`), blur `0 → 10 px`.
   - Cut di tengah.
   - Masuk `0,42 dtk`, offset `+d → 0` (`power3.out`), blur `10 → 0 px`.
   - `d = 96 px` horizontal atau `72 px` vertikal, tanpa scale bump dan tanpa garis sapuan.
 
-### Hukum 3 — Tiap Panggung ≥ 10 Benda yang Bergerak
+### Hukum 3 — Tiap Panggung ≥ 12 Benda Bergerak & Wajib 3 Lapis Lingkungan Hidup (BG + MG + FG)
 
-Bukan hiasan kosong — setiap gerak menjelaskan tempat, proses, atau dampak:
+Bukan hiasan kosong — setiap panggung wajib penuh kehidupan di ketiga bidang kedalaman agar tidak pernah terasa sepi:
 
-- Kipas berputar (`spin()`), jarum meter bergoyang, lampu status berkedip deterministik, tetes/aliran mengikuti jalur pipa parametrik (`flowAlong()`), asap/uap naik (`drift()`), jemuran & daun bergoyang (`sway()`), hewan kecil berjalan, tanaman tumbuh/layu, retakan menjalar (`stroke-dashoffset`), muka air turun.
+- **BG aktif (≥ 2 gerak):** awan mengalir (`drift()`), siluet pepohonan jauh bergoyang (`sway()`), atau cahaya atmosfer.
+- **MG kaya konteks:** arsitektur/interior penuh (bukan tembok polos), prop di `handSlot`/meja, ditambah mekanika proses: kipas berputar (`spin()`), jarum meter bergoyang, lampu status berkedip deterministik, tetes/aliran pipa (`flowAlong()`), asap/uap naik (`drift()`), jemuran/daun bergoyang (`sway()`), hewan kecil berjalan, tanaman tumbuh/layu, atau retakan menjalar (`stroke-dashoffset`).
+- **FG framing (≥ 1–2 elemen):** siluet daun, cabang, tiang, atau kabel tipis di tepi layar untuk kedalaman kamera.
 - **Aturan partikel (`drift()`):** Satu tween gerak + satu tween opacity berkeyframe (`[0, peak, peak, 0]`), keduanya `repeat: -1` dan `immediateRender: false`. Jangan memasang dua tween opacity tak-hingga terpisah pada elemen yang sama.
 
 ### Hukum 4 — Rig Sendi Hierarkis Modern (~5 Kepala), 6 Ekspresi Kanonik, & Prinsip Animasi
@@ -111,9 +113,9 @@ _(Rujuk **`references/visuals-digest.md`** `VIS-SHARED-SCALE` untuk tangga propo
 
 ## Checklist QC Khusus Cartoon Stage
 
-- [ ] Jalankan `?debug=1` → klik **Audit**: nol peringatan `zoom < 1.08`, kepadatan animasi `≥ 10`, dan (jika `9:16`) nol teks masuk zona UI
+- [ ] Jalankan `?debug=1` → klik **Audit**: nol peringatan `zoom < 1.08`, kepadatan animasi `≥ 12` + 3 lapis lingkungan BG/MG/FG, dan (jika `9:16`) nol teks masuk zona UI
 - [ ] Scrub mundur-maju melewati setiap `cut()` dan `slide()` — kamera, `display` panggung, dan strip `BEATS` (`?debug=1`) kembali persis sama
-- [ ] Tiap panggung memiliki **≥ 10 elemen bergerak** yang bermakna (bukan dekorasi acak dan bukan tokoh berdiri di depan papan grafik statis)
+- [ ] Tiap panggung memiliki **≥ 12 elemen bergerak** yang bermakna (bukan dekorasi acak dan bukan tokoh berdiri di depan papan grafik statis)
 - [ ] Proporsi semi-realistis `1 H` konsisten (`F-10` lolos): pintu `> tinggi tokoh`, atap mobil sedan sejajar dada/bahu, sudut kamera & garis cakrawala selaras, ada volume 2,5D + 3 bidang kedalaman (BG/MG/FG)
 - [ ] _Color Script 70–20–10_, _Light Direction Anchor_, & _2-tone split shading_ konsisten (latar analogus terkendali, sisi gelap/bayangan searah, aset tidak berupa primitif 1-warna datar)
 - [ ] Semua rotasi sendi memakai `J()` (`rot`, `sway`, `spin`, `point`, `wave`, `walk`, `jump`, `bend`, `turn`, `sit`, `stand`, `lean`) — nol `transformOrigin`/`rotation` GSAP langsung pada sendi; pose kunci terbaca dari siluetnya (_Silhouette-First_, `F-06` lolos)

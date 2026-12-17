@@ -14,7 +14,7 @@
   ATURAN INTI:
     - Satu panggung per adegan seukuran frame; zoom logaritmik 1,08–1,95 (tidak pernah wide).
     - Skala semi-realistis kanonik 1 H = 342 px (dewasa scale 0.60, rig unscaled ~570 px): dudukan kursi 0,27 H, meja 0,44 H, pintu 1,16–1,24 H, sedan 0,87 H × 2,52 H, bangunan besar pakai Architectural Cropping + Low-Angle Tilt.
-    - Kontinu di dalam panggung (≥10 benda bergerak bermakna), cut() atau slide() 96/72 px + blur ≤ 10 px.
+    - Kontinu di dalam panggung (≥12 benda bergerak bermakna + 3 lapis lingkungan BG/MG/FG), cut() atau slide() 96/72 px + blur ≤ 10 px.
     - Rig sendi J() aditif: kanal aksi (x,y,r) terpisah dari idle (xIdle,yIdle,rIdle) → nol konflik tween.
     - Nol caption overlay; teks hanya diegetik dengan ukuran efektif ≥ 34 px (≥ 44 px pra-scale di dalam .safe). Palet flat cerah tanpa tekstur kertas/grain.
     - Mandiri tanpa server lokal, tetapi butuh koneksi internet saat pertama dibuka untuk GSAP 3.12.5 (dilindungi SRI integrity + pesan ramah bila offline).
@@ -99,17 +99,18 @@
       gap: 10px;
       align-items: center;
       padding: 9px 14px;
-      border-radius: 12px;
-      background: rgba(14, 16, 22, .92);
-      border: 1px solid rgba(255, 255, 255, .12);
-      color: #d7deec;
+      border-radius: 10px;
+      background: rgba(21, 24, 30, .94);
+      border: 1px solid #282d37;
+      color: #f1f3f5;
       font: 12.5px system-ui;
       z-index: 50;
       white-space: nowrap
     }
 
     #dbg input {
-      width: 300px
+      width: 300px;
+      accent-color: #e05a33
     }
 
     #dbg span {
@@ -117,9 +118,9 @@
     }
 
     #dbg button {
-      background: #232b3d;
-      color: #eef2fa;
-      border: 1px solid #39455f;
+      background: #1c2028;
+      color: #f1f3f5;
+      border: 1px solid #282d37;
       border-radius: 6px;
       padding: 4px 9px;
       font: inherit;
@@ -127,13 +128,19 @@
     }
 
     #dbg button:hover {
-      border-color: #5ea0ff
+      border-color: #e05a33
+    }
+
+    #dbg button:focus-visible,
+    #dbg input:focus-visible {
+      outline: 2px solid #e05a33;
+      outline-offset: 2px
     }
 
     .badge {
       padding: 3px 7px;
       border-radius: 6px;
-      background: #1f283a;
+      background: #1c2028;
       font-weight: 600
     }
 
@@ -155,17 +162,17 @@
       display: none;
       max-width: min(92vw, 860px);
       padding: 6px 14px;
-      border-radius: 10px;
-      background: rgba(14, 16, 22, .88);
-      border: 1px solid rgba(56, 189, 248, .35);
-      color: #e2e8f0;
+      border-radius: 8px;
+      background: rgba(21, 24, 30, .92);
+      border: 1px solid rgba(224, 90, 51, .4);
+      color: #f1f3f5;
       font: 500 12.5px/1.35 system-ui;
       z-index: 50;
       text-align: center
     }
 
     #dBeat strong {
-      color: #38bdf8;
+      color: #e05a33;
       margin-right: 6px
     }
   </style>
@@ -591,7 +598,7 @@
       tl.fromTo(worldBlur, { v: 0 }, { v: bMax, duration: .28, ease: 'power2.in', immediateRender: false }, at);
       tl.fromTo(worldBlur, { v: bMax }, { v: 0, duration: .42, ease: 'power3.out', immediateRender: false }, at + .28);
     }
-    /* Relative Timeline Cursor untuk proyek banyak panggung (6–10 panggung/file):
+    /* Relative Timeline Cursor untuk banyak panggung per file (mengikuti alur narasi):
        const t1 = addStage(P1, 5.8, { beats: [...], sfx: [...] });
        const t2 = addStage(P2, 6.2, { trans: 'slide', axis: 'x', dist: 96, beats: [...], sfx: [...] }); */
     const stagePlan = [];
@@ -928,10 +935,24 @@
       R(18, -154, 36, 24, C.coral, 6, car); R(796, -156, 48, 26, '#FDE68A', 8, car); R(532, -162, 42, 10, C.navy, 5, car);
       [184, 682].forEach(wx => { CI(wx, -56, 56, C.deep, car); CI(wx, -56, 34, C.metal, car); CI(wx, -56, 14, C.navy, car); });
 
-      // Anak ayam berjalan (skala alami ~0,16 H = 54 px)
-      const cp = G({ transform: `translate(780,${gy + 12})` }, p), cb = G({}, cp); P1.chick = J(cb);
-      EL(0, -24, 24, 16, C.cream, cb); CI(19, -39, 11, C.cream, cb); PA('M29 -39 L40 -36 L29 -33 Z', C.gold, cb); CI(22, -42, 2.4, C.ink, cb);
-      const legs = G({}, cb); P1.legs = J(legs, 0, -10); LN('M-5 0 L-5 12', C.gold, 3, legs); LN('M7 0 L7 12', C.gold, 3, legs);
+      // Kucing berjalan (skala alami ~0,24 H ≈ 82 px, 2-tone oranye hangat)
+      const cp = G({ transform: `translate(780,${gy + 12})` }, p), cb = G({}, cp); P1.cat = J(cb);
+      shadow(0, 0, 34, cb);
+      const tailG = G({}, cb); P1.catTail = J(tailG, -24, -32);
+      PA('M 0 0 C -18 -4 -26 -24 -16 -38 C -12 -42 -6 -40 -8 -34 C -14 -24 -10 -10 2 -4 Z', '#D97B34', tailG);
+      const catLegs = G({}, cb); P1.catLegs = J(catLegs, 0, -14);
+      R(-18, -2, 8, 16, '#D97B34', 4, catLegs); R(12, -2, 8, 16, '#D97B34', 4, catLegs);
+      EL(0, -28, 28, 17, '#EE9548', cb);
+      PA('M -10 -43 Q 0 -46 10 -43 L 6 -33 L -6 -33 Z', '#D97B34', cb);
+      R(-20, -18, 9, 18, '#EE9548', 4.5, cb); R(10, -18, 9, 18, '#EE9548', 4.5, cb);
+      PA('M 14 -60 L 18 -76 L 28 -64 Z', '#D97B34', cb);
+      PA('M 26 -60 L 35 -75 L 38 -58 Z', '#EE9548', cb);
+      PA('M 29 -60 L 34 -70 L 36 -59 Z', '#FBCFE8', cb);
+      CI(25, -52, 16, '#EE9548', cb);
+      EL(28, -46, 8, 5.5, '#FFF8EE', cb);
+      CI(31, -55, 2.5, C.ink, cb); CI(31.8, -55.8, .8, C.white, cb);
+      PA('M 34 -49 L 38 -49 L 36 -46 Z', '#F472B6', cb);
+      LN('M 30 -47 L 43 -49 M 30 -45 L 43 -44', C.ink, 1.4, cb, { opacity: .55 });
 
       // Karakter utama Raka (10% aksen kontras kobalt + proporsi ~5 kepala + jaket berlapis + tangan kiri membawa HP secara natural)
       P1.w = character(p, 630, gy + 6, 0.60, { who: 'raka', facing: 1, pose: '3/4', outfit: 'jacket', hairStyle: 'short', handL: 'carry', shirt: '#2563EB', inner: '#FFFDF7', accent: '#F59E0B' });
@@ -1039,9 +1060,9 @@
     sway(P1.fgLeft, 0, 2.2, 2.8, false, { from: .4 }); sway(P1.fgRight, 0, 1.9, 3.1, false, { from: .3, phase: .4 });
     flowAlong(P1.chargeDots, P1.chargePath, 0, 1.8);
     tl.to(P1.evGlow, { opacity: .35, duration: .75, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 0);
-    tl.to(P1.chick, { x: 150, duration: 4.2, ease: 'none', yoyo: true, repeat: -1, onUpdate: P1.chick.apply }, 0);
-    tl.to(P1.chick, { yIdle: -4, duration: .18, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: P1.chick.apply }, 0);
-    sway(P1.legs, 0, 14, .18);
+    tl.to(P1.cat, { x: 150, duration: 4.2, ease: 'none', yoyo: true, repeat: -1, onUpdate: P1.cat.apply }, 0);
+    tl.to(P1.cat, { yIdle: -3, duration: .22, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: P1.cat.apply }, 0);
+    sway(P1.catLegs, 0, 12, .22); sway(P1.catTail, 0, 14, .7);
     point(P1.w, .55, .78);
     cam(P1, .55, 950, 645, 1.18, 2.2, 'power2.inOut');
     setHand(P1.w, 'R', 'relaxed', 2.85); rot(P1.w.Rfore, 2.85, 0, .22, 'power2.out');
@@ -1122,7 +1143,7 @@
           for (const sc of scenes) { if (el !== sc.g && sc.g.contains(el)) { perScene.get(sc).add(el); break; } }
         });
       });
-      perScene.forEach((set, sc) => { if (set.size < 10) issues.push(`Panggung "${sc.name}" hanya memiliki ${set.size} elemen bergerak (< 10, F-03: panggung berisiko terasa sepi)`); });
+      perScene.forEach((set, sc) => { if (set.size < 12) issues.push(`Panggung "${sc.name}" hanya memiliki ${set.size} elemen bergerak (< 12, F-03: panggung berisiko terasa sepi)`); });
       chars.forEach(c => { if (!c.sdJ || !c.sdJ.el || !c.sdJ.el.isConnected) issues.push(`Tokoh "${c.who}" tidak memiliki bayangan kaki sdJ aktif (F-06)`); });
       [...$('#stage').children, ...$('#world').children].forEach(el => {
         if (['world', 'scene', 'safeGuide', 'dbg', 'dBeat'].includes(el.id)) return;
@@ -1162,7 +1183,7 @@
       return { total: SFX.length, unique: sfxPool.size, loaded };
     }
     function stopAudio() {
-      activeAudio.forEach(a => { try { a.pause(); a.src = ''; } catch {} });
+      activeAudio.forEach(a => { try { a.pause(); a.src = ''; } catch { } });
       activeAudio.clear(); lastAudioT = -1;
     }
     function syncAudio(t, isPlaying) {

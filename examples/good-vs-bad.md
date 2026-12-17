@@ -33,7 +33,7 @@ Gunakan dokumen ini sebagai **rubrik diskriminatif** pada Langkah 2 (_review Bea
   - **F-04:** Membangun peta raksasa 20.000 px dan men-zoom `< 1,08` di Cartoon Stage sehingga rumah/tokoh tampak miniatur.
   - **F-05:** Seluruh adegan hanya berupa gambar diam yang di-scale pelan `1.0 → 1.05` (Ken Burns) tanpa aksi dunia nyata.
 - **Contoh BENAR (Terima):**
-  - **Cartoon Stage:** Panggung penuh 3 bidang kedalaman (BG/MG/FG), zoom logaritmik `1,08–1,95×`, ≥10 benda bergerak bermakna (asap, kipas, aliran pipa, jarum, daun, awan), **nol caption**, teks hanya diegetik.
+  - **Cartoon Stage:** Panggung penuh 3 bidang kedalaman hidup (BG aktif + MG kaya konteks + FG framing), zoom logaritmik `1,08–1,95×`, ≥12 benda bergerak bermakna (asap, kipas, aliran pipa, jarum, daun, awan), **nol caption**, teks hanya diegetik.
   - **Continuous Action:** Dunia parallax mengalir kontinu `D(t)` dengan pergantian sudut pandang full-frame via `whip()`.
   - **Batas Ambang (_Acceptable vs Weak_):** Menaruh 10 lingkaran dekoratif berkedip acak tetap _lemah_; setiap dari ≥10 gerak harus punya peran naratif/atmosfer.
 - **Cek di `?debug=1`:** Klik **Audit** (cek nol `<section>`, nol HTML overlay di Stage, zoom `≥ 1.08`, kepadatan animasi) & scrub ke titik tengah tiap adegan.

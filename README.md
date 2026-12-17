@@ -23,7 +23,7 @@ Agen **tidak** memaksa satu teknologi untuk semua proyek. Melalui **Tech Selecti
 <tr>
 <td width="50%" valign="top">
 <b>Tier 2A · Cartoon Stage</b> (SVG + GSAP · Single-File)<br>
-<sub>Satu panggung vektor hidup per adegan (≥10 benda bergerak), rig sendi aditif <code>J()</code>, perspektif pseudo-2.5D vektor, kamera zoom logaritmik 1,08–1,95×, nol caption.</sub>
+<sub>Satu panggung vektor hidup per adegan (≥12 benda bergerak di 3 lapis BG/MG/FG), rig sendi aditif <code>J()</code>, perspektif pseudo-2.5D vektor, kamera zoom logaritmik 1,08–1,95×, nol caption.</sub>
 </td>
 <td width="50%" valign="top">
 <b>Tier 2B · Continuous Action</b> (SVG + GSAP · Single-File)<br>

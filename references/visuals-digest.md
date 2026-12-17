@@ -18,7 +18,7 @@
   - _Light Direction Anchor_ tunggal (default kiri-atas → kanan-bawah): _2-tone split shading_, bayangan jatuh, dan pantulan kaca searah di seluruh panggung.
   - Kurva anti-robot: **Anticipation** (`power2.in`) → **Action/Overshoot** (`back.out` / `elastic.out`) → **Settle** (`power2.out`) dengan _follow-through_ bertahap antar sendi.
 - **`VIS-SHARED-GVB` (Kontras Baik vs Buruk `F-01..F-10`):**
-  - Rangkuman visual 10 kegagalan kanonik (sumber definisi tunggal di `references/anti-ppt.md`): anti-`<section>` fade, anti-caption Stage, `≥ 10` benda bergerak/panggung, zoom `1.08–1.95×`, anti-Ken Burns, kaki napak `y=0` + `sdJ`, nol dashboard inset di Action, `VK > 0`, font efektif `≥ 30/34 px`, & proporsi `1 H`.
+  - Rangkuman visual 10 kegagalan kanonik (sumber definisi tunggal di `references/anti-ppt.md`): anti-`<section>` fade, anti-caption Stage, `≥ 12` benda bergerak/panggung + 3 lapis lingkungan BG/MG/FG, zoom `1.08–1.95×`, anti-Ken Burns, kaki napak `y=0` + `sdJ`, nol dashboard inset di Action, `VK > 0`, font efektif `≥ 30/34 px`, & proporsi `1 H`.
 
 ---
 
@@ -26,7 +26,7 @@
 
 - **`VIS-STAGE-ANAT` (Anatomi Panggung & 3 Bidang Kedalaman):**
   - 3 bidang flat bersih tanpa tekstur/grain: **BG** (langit/jauh), **MG** (arsitektur/subjek di garis tanah `y=0` dengan bayangan kaki `ch.sdJ`), **FG** (framing tipis di tepi).
-  - Wajib `≥ 10` elemen bergerak bermakna **per panggung**, kamera zoom logaritmik `1.08×–1.95×`, teks 100% diegetik (`≥ 34 px` efektif), transisi `cut()` / `slide(96/72 px, blur ≤ 10 px)`.
+  - Wajib `≥ 12` elemen bergerak bermakna **per panggung** di 3 lapis lingkungan (BG + MG + FG), kamera zoom logaritmik `1.08×–1.95×`, teks 100% diegetik (`≥ 34 px` efektif), transisi `cut()` / `slide(96/72 px, blur ≤ 10 px)`.
 - **`VIS-STAGE-POSE` (Rig Aditif `J()`, Batas Sendi, & 6 Ekspresi):**
   - Formula kanal aditif anti-bentrok: `translate(tx + x + xIdle, ty + y + yIdle) rotate(r + rIdle) scale(sx, sy)`. `idle()` hanya menyentuh `*Idle`; aksi hanya menyentuh `x/y/r`.
   - Batas sudut anatomis aman: kepala `±22°`, badan `-16°..+18°`, bahu `-155°..+45°`, siku `fore.r` `0°..-130°` (satu arah tekuk). Balik arah via `root.sx = 1 | -1`.

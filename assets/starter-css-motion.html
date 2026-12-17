@@ -12,7 +12,7 @@
     - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
     - GANTI 100% blok [CONTOH PLACEHOLDER] (palet, DUR, BEATS, teks, koreografi WAAPI) dengan topik user.
   ATURAN INTI:
-    - 0 dependensi eksternal (100% offline-ready via file://).
+    - 0 dependensi engine visual (offline-ready via file://; audio SFX opsional memuat aset CC0 dari CDN saat diaktifkan).
     - Deterministik penuh: seluruh animasi WAAPI di-pause dan dikendalikan oleh anim.currentTime = t * 1000.
     - Animasikan hanya properti ramah compositor (transform, opacity, clip-path); nol <section> slide fade.
     - Ukuran teks efektif >= 30 px pasca-.safe; dukung prefers-reduced-motion (nonaktif saat ?clean=1).
@@ -268,10 +268,10 @@
       gap: 10px;
       align-items: center;
       padding: 9px 14px;
-      border-radius: 12px;
-      background: rgba(14, 16, 22, .92);
-      border: 1px solid rgba(255, 255, 255, .12);
-      color: #d7deec;
+      border-radius: 10px;
+      background: rgba(21, 24, 30, .94);
+      border: 1px solid #282d37;
+      color: #f1f3f5;
       font: 12.5px system-ui;
       z-index: 50;
       white-space: nowrap;
@@ -279,6 +279,7 @@
 
     #dbg input {
       width: 300px;
+      accent-color: #e05a33;
     }
 
     #dbg span {
@@ -286,9 +287,9 @@
     }
 
     #dbg button {
-      background: #232b3d;
-      color: #eef2fa;
-      border: 1px solid #39455f;
+      background: #1c2028;
+      color: #f1f3f5;
+      border: 1px solid #282d37;
       border-radius: 6px;
       padding: 4px 9px;
       font: inherit;
@@ -296,13 +297,19 @@
     }
 
     #dbg button:hover {
-      border-color: #5ea0ff;
+      border-color: #e05a33;
+    }
+
+    #dbg button:focus-visible,
+    #dbg input:focus-visible {
+      outline: 2px solid #e05a33;
+      outline-offset: 2px;
     }
 
     .badge {
       padding: 3px 7px;
       border-radius: 6px;
-      background: #1f283a;
+      background: #1c2028;
       font-weight: 600;
     }
 
@@ -324,17 +331,17 @@
       display: none;
       max-width: min(92vw, 860px);
       padding: 6px 14px;
-      border-radius: 10px;
-      background: rgba(14, 16, 22, .88);
-      border: 1px solid rgba(56, 189, 248, .35);
-      color: #e2e8f0;
+      border-radius: 8px;
+      background: rgba(21, 24, 30, .92);
+      border: 1px solid rgba(224, 90, 51, .4);
+      color: #f1f3f5;
       font: 500 12.5px/1.35 system-ui;
       z-index: 50;
       text-align: center;
     }
 
     #dBeat strong {
-      color: #38bdf8;
+      color: #e05a33;
       margin-right: 6px;
     }
   </style>
@@ -358,7 +365,7 @@
           <div class="headline-line"><span id="hl2" class="accent-word">Beban Library Berat</span></div>
         </div>
         <div class="sub-wrap">
-          <div class="sub" id="subCopy">Animasi WAAPI deterministik langsung di compositor browser — 100% offline-ready
+          <div class="sub" id="subCopy">Animasi WAAPI deterministik langsung di compositor browser — tanpa library visual eksternal
             dan presisi tiap frame.</div>
         </div>
         <div class="cards">

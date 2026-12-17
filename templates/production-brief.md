@@ -42,16 +42,17 @@ _(Wajib diisi mengacu pada `references/tech-selection-matrix.md`. Prinsip **Righ
 - **Profil Output:** `<Single-File Standalone index.html | Modular Project (Vite/ES Modules)>`
 - **Target FPS & Rasio:** `<60 fps | 30 fps>` · `<16:9 (1920×1080) | 9:16 (1080×1920)>`
 - **Daftar Dependensi & Versi Resmi:** `<0 dependensi (offline 100%) | GSAP 3.12.5 (SRI) | Three.js r16x (pinned)>`
-- **Seed Determinisme & Aksesibilitas:** `seed = <1337>` (`createRng(seed)`), dukungan `prefers-reduced-motion` (dinonaktifkan otomatis saat `?clean=1`), `dispose()` pembersihan memori/GPU, dan cue audio *open-source* CC0 (`const SFX`, `window.OPENER.audio`).
+- **Seed Determinisme & Aksesibilitas:** `seed = <1337>` (`createRng(seed)`), dukungan `prefers-reduced-motion` (dinonaktifkan otomatis saat `?clean=1`), `dispose()` pembersihan memori/GPU, dan cue audio _open-source_ CC0 (`const SFX`, `window.OPENER.audio`).
 
-### 1D. Retention Architecture & Strategi Banyak Panggung *(Wajib untuk Video Edukasi/YouTube ≥ 60 dtk; Opsional ≤ 30 dtk)*
+### 1D. Retention Architecture & Strategi Banyak Panggung _(Wajib untuk Video Edukasi/YouTube ≥ 60 dtk; Opsional ≤ 30 dtk)_
+
 - **Cold Open (0–15 dtk pertama):** `<langsung masuk ke ketegangan/fenomena visual tanpa intro channel>`
 - **Open Loop Tracker (Tanam → Bayar Lunas):**
-  - *Loop Utama:* `<pertanyaan/janji utama yang ditanam di awal → detik pelunasan di klimaks>`
-  - *Mini-Loop 1–2:* `<detail misteri penahan retensi di tengah → detik pelunasan>`
+  - _Loop Utama:_ `<pertanyaan/janji utama yang ditanam di awal → detik pelunasan di klimaks>`
+  - _Mini-Loop 1–2:_ `<detail misteri penahan retensi di tengah → detik pelunasan>`
 - **Escalation Axis (Sumbu Progresi):** `<mis. kedalaman meter-demi-meter | lini waktu | skala ukuran | tingkat risiko>`
 - **Interactive Dilemma / Comment CTA:** `<pilihan skenario di klimaks & pancingan komentar organik di penutup>`
-- **Mode Babak (*Multi-Chapter* vs *Single-File*):** `<Single-File (≤ 6 panggung / ≤ 90 dtk) | Multi-Chapter: ch01..chNN (3–5 panggung/bab) + shared-assets.js>`
+- **Mode Babak (_Multi-Chapter_ vs _Single-File_):** `<Single-File (≤ 90 dtk) | Multi-Chapter: ch01..chNN (±60–90 dtk/bab, jumlah panggung fleksibel sesuai narasi) + shared-assets.js>`
 
 ---
 
@@ -67,10 +68,10 @@ Rumus universal untuk durasi bebas (`T` detik, `N` babak/adegan): **`Total Kata 
 
 ## 3. Beat Sheet / Storyboard
 
-| Detik        | Bab / Panggung        | Paragraf VO _(angka ditulis kata)_ | Beat Visual & Aksi Utama                             | Ukuran Shot & Gerak Kamera          | Transisi                    | SFX Cue (`SFX`)                          |
-| ------------ | --------------------- | ---------------------------------- | ---------------------------------------------------- | ----------------------------------- | --------------------------- | ---------------------------------------- |
-| `0.0 – 8.0`  | `<ch01 · P1 / #side>` | `<kalimat VO paragraf 1>`          | `<aksi bertahap / ≥10 benda bergerak / aliran D(t)>` | `<CU → MCU / zoom 1.6→1.15 / CAMK>` | `<cut / slide 96px / whip>` | `<drone 0.0s · whoosh 0.2s · pop 2.4s>`  |
-| `8.0 – 16.0` | `<...>`               | `<...>`                            | `<...>`                                              | `<...>`                             | `<...>`                     | `<riser / hit / sonar / click>`          |
+| Detik        | Bab / Panggung        | Paragraf VO _(angka ditulis kata)_ | Beat Visual & Aksi Utama                             | Ukuran Shot & Gerak Kamera          | Transisi                    | SFX Cue (`SFX`)                         |
+| ------------ | --------------------- | ---------------------------------- | ---------------------------------------------------- | ----------------------------------- | --------------------------- | --------------------------------------- |
+| `0.0 – 8.0`  | `<ch01 · P1 / #side>` | `<kalimat VO paragraf 1>`          | `<aksi bertahap / ≥12 benda bergerak + BG/MG/FG / aliran D(t)>` | `<CU → MCU / zoom 1.6→1.15 / CAMK>` | `<cut / slide 96px / whip>` | `<drone 0.0s · whoosh 0.2s · pop 2.4s>` |
+| `8.0 – 16.0` | `<...>`               | `<...>`                            | `<...>`                                              | `<...>`                             | `<...>`                     | `<riser / hit / sonar / click>`         |
 
 **Checklist Cepat Beat Sheet:**
 
