@@ -42,16 +42,18 @@ _(Wajib diisi mengacu pada `references/tech-selection-matrix.md`. Prinsip **Righ
 - **Profil Output:** `<Single-File Standalone index.html | Modular Project (Vite/ES Modules)>`
 - **Target FPS & Rasio:** `<60 fps | 30 fps>` · `<16:9 (1920×1080) | 9:16 (1080×1920)>`
 - **Daftar Dependensi & Versi Resmi:** `<0 dependensi (offline 100%) | GSAP 3.12.5 (SRI) | Three.js r16x (pinned)>`
-- **Seed Determinisme & Aksesibilitas:** `seed = <1337>` (`createRng(seed)`), dukungan `prefers-reduced-motion` (dinonaktifkan otomatis saat `?clean=1`), `dispose()` pembersihan memori/GPU, dan cue audio _open-source_ CC0 (`const SFX`, `window.OPENER.audio`).
+- **Seed Determinisme & Aksesibilitas:** `seed = <1337>` (`createRng(seed)`), dukungan `prefers-reduced-motion` (dinonaktifkan otomatis saat `?clean=1`), dan `dispose()` pembersihan memori/GPU.
 
-### 1D. Retention Architecture & Strategi Banyak Panggung _(Wajib untuk Video Edukasi/YouTube ≥ 60 dtk; Opsional ≤ 30 dtk)_
+### 1D. Retention Architecture, Judul Hook, & Strategi Banyak Panggung _(Wajib untuk Video Edukasi/YouTube ≥ 60 dtk; Opsional ≤ 30 dtk)_
 
-- **Cold Open (0–15 dtk pertama):** `<langsung masuk ke ketegangan/fenomena visual tanpa intro channel>`
-- **Open Loop Tracker (Tanam → Bayar Lunas):**
-  - _Loop Utama:_ `<pertanyaan/janji utama yang ditanam di awal → detik pelunasan di klimaks>`
-  - _Mini-Loop 1–2:_ `<detail misteri penahan retensi di tengah → detik pelunasan>`
-- **Escalation Axis (Sumbu Progresi):** `<mis. kedalaman meter-demi-meter | lini waktu | skala ukuran | tingkat risiko>`
-- **Interactive Dilemma / Comment CTA:** `<pilihan skenario di klimaks & pancingan komentar organik di penutup>`
+- **Judul Hook (Paradoks + "Kamu" + Janji Eskalasi):** `<mis. "Kenapa [Subjek] Makin [Ekstrem] Saat Kamu [Aksi Berkelanjutan]">`
+- **Cold Open (0–15 dtk pertama):** `<langsung masuk ke premis/ketegangan visual tanpa intro channel>`
+- **Sudut Pandang & Taruhan ("Kamu"):** `<dampak langsung ke tubuh/posisi manusia di setiap tahap agar ketegangan terjaga>`
+- **Rantai Open Loop (Jawaban Memicu Pertanyaan Baru — Bukan Daftar Fakta):**
+  - _Loop Utama:_ `<pertanyaan/janji judul yang ditanam di awal → dilunasi di klimaks (70–85% durasi)>`
+  - _Rantai Mini-Loop:_ `<Masalah A → Jawaban A → memunculkan Pertanyaan B → Jawaban B → ...>`
+- **Escalation Axis (Sumbu Progresi):** `<satu sumbu yang terus naik/ekstrem: kedalaman meter-demi-meter | waktu | suhu | tekanan | risiko>`
+- **Klimaks (70–85% Durasi) & Penutup Cepat:** `<fakta/efek paling ekstrem sebelum penutup ringkas + pancingan komentar>`
 - **Mode Babak (_Multi-Chapter_ vs _Single-File_):** `<Single-File (≤ 90 dtk) | Multi-Chapter: ch01..chNN (±60–90 dtk/bab, jumlah panggung fleksibel sesuai narasi) + shared-assets.js>`
 
 ---

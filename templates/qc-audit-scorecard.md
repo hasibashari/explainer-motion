@@ -25,7 +25,7 @@ Gunakan kartu skor ini **sebelum menyerahkan output** (`index.html` single-file 
 | 3   | **Determinisme 100%**                            | Nol `Date.now()`, `performance.now()`, atau `Math.random()` di jalur render/timeline; keacakan memakai PRNG ber-seed `createRng(seed)` dan `seek(t)` selalu menghasilkan frame identik                                                   | `[ ] LOLOS` |                     |
 | 4   | **Lifecycle: `resize()`, `dispose()`, & Memori** | Resize kanvas/renderer aman (DPR clamp `≤ 2` pada Canvas/WebGL); `window.OPENER.dispose()` melepas listener, ticker/rAF, serta geometry/material/texture/shader GPU tanpa leak                                                           | `[ ] LOLOS` |                     |
 | 5   | **Aksesibilitas (`prefers-reduced-motion`)**     | Gerak berlebih/blur/kamera diredam saat `prefers-reduced-motion: reduce`, dan otomatis nonaktif ketika mode rekam `?clean=1`                                                                                                             | `[ ] LOLOS` |                     |
-| 6   | **Paritas Runtime, SFX, & Mode Putar**           | `DEFAULT_RATIO`, `window.OPENER` (`seek`, `play`, `pause`, `audit`, `audio`, `dispose`), `BEATS`, `SFX` (URL _open-source_ CC0), `?debug=1` (termasuk tombol toggle `Audio`), dan `?clean=1` utuh; `?clean=1` senyap bersih tanpa player | `[ ] LOLOS` |                     |
+| 6   | **Paritas Runtime & Mode Putar**           | `DEFAULT_RATIO`, `window.OPENER` (`seek`, `play`, `pause`, `audit`, `dispose`), `BEATS`, `?debug=1`, dan `?clean=1` utuh; senyap bersih tanpa player | `[ ] LOLOS` |                     |
 
 ---
 
@@ -78,10 +78,10 @@ Gunakan kartu skor ini **sebelum menyerahkan output** (`index.html` single-file 
 
 ### A. Integrasi & Regresi
 
-- [ ] **Sinkronisasi Fase 1 & SFX:** Total durasi `DUR`, timestamp adegan, array `BEATS`, dan array `SFX` 100% sinkron dengan `production-brief.md` dan `vo-script.md`
+- [ ] **Sinkronisasi Fase 1 & VO:** Total durasi `DUR`, timestamp adegan, dan array `BEATS` 100% sinkron dengan `production-brief.md` dan `vo-script.md`
 - [ ] **Anti-Degradasi Banyak Panggung:** Panggung akhir tetap memenuhi `≥ 12` benda bergerak + 3 lapis lingkungan BG/MG/FG (`F-03`); proyek `> 90` dtk telah memakai Mode _Multi-Chapter_ (±60–90 dtk/bab), dan panggung banyak dalam 1 file memakai `addStage()` terisolasi
 - [ ] **Uji Regresi Pasca-Revisi:** Setiap perbaikan bug diverifikasi ulang tidak memecah determinisme `seek(t)`, transisi, atau rasio `9:16`
-- [ ] **Panduan Uji Manual Browser User:** Cantumkan instruksi membuka `?debug=1` → klik **Audit** & toggle **Audio** (untuk menguji sinkronisasi SFX CC0 eksternal), uji toggle **Safe** (jika `9:16`), scrub di titik transisi, dan uji `?clean=1` sebelum rekam
+- [ ] **Panduan Uji Manual Browser User:** Cantumkan instruksi membuka `?debug=1` → klik **Audit**, uji toggle **Safe** (jika `9:16`), scrub di titik transisi, dan uji `?clean=1` sebelum rekam
 
 ### B. Status Verifikasi Jujur (Wajib Pilih Sesuai Fakta Eksekusi)
 

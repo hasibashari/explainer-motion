@@ -191,7 +191,6 @@
       <span class="badge" id="dInfo">-</span>
       <button id="dSafe" type="button">Safe</button>
       <button id="dAudit" type="button">Audit</button>
-      <button id="dSfx" type="button">Audio: Mati</button>
       <span class="badge" id="dRes" style="display:none"></span>
     </div>
   </div>
@@ -758,13 +757,6 @@
       { t: 0, label: 'P1 · Halaman Rumah Surya', vo: 'Setiap pagi, panel surya di atap mengubah cahaya matahari menjadi listrik bersih untuk rumah dan mobil listrik.' },
       { t: 5.8, label: 'P2 · Gardu Energi', vo: 'Kelebihan dayanya mengalir otomatis ke gardu energi agar pasokan tetap stabil sepanjang hari.' }
     ];
-    const AUDIO_CDN = 'https://cdn.jsdelivr.net/gh/code4fukui/sound-cc0@main';
-    const SFX = [
-      { t: 0.55, url: `${AUDIO_CDN}/switch1.wav`, gain: 0.45, label: 'switch' },
-      { t: 4.72, url: `${AUDIO_CDN}/bell1.wav`, gain: 0.45, label: 'bell' },
-      { t: 5.8, url: `${AUDIO_CDN}/cracker1.wav`, gain: 0.55, label: 'transisi' },
-      { t: 7.6, url: `${AUDIO_CDN}/metal1.wav`, gain: 0.5, label: 'gardu-hit' }
-    ];
     const C = {
       cream: '#FFF9EE', white: '#FFFDF9', navy: '#223B4E', deep: '#132634', teal: '#0F9D9A', mint: '#7AD7C6', blue: '#5FA8D3', gold: '#F59E0B',
       coral: '#D96B4B', ink: '#182838', grass: '#9AC2AD', grass2: '#7DA894', sand: '#DCE2DC', road: '#C6D3D8', road2: '#A5B7BF',
@@ -1162,57 +1154,16 @@
     function onPtrUp() { drag = false; }
     function dispose() {
       tl.pause(); tl.kill();
-      stopAudio();
       gsap.ticker.remove(loopGuard);
       if (dbgTicker) gsap.ticker.remove(dbgTicker);
       removeEventListener('resize', fit);
       removeEventListener('keydown', onKey);
       removeEventListener('pointerup', onPtrUp);
     }
-    /* [EXTERNAL OPEN-SOURCE AUDIO ENGINE — CC0 CDN via HTMLAudioElement] */
-    const sfxPool = new Map(), activeAudio = new Set();
-    let audioOn = false, lastAudioT = -1;
-    function preloadSfx() {
-      let loaded = 0;
-      SFX.forEach(c => {
-        if (!c.url || sfxPool.has(c.url)) return;
-        const a = new Audio(); a.crossOrigin = 'anonymous'; a.preload = 'auto'; a.src = c.url;
-        sfxPool.set(c.url, a);
-      });
-      SFX.forEach(c => { const a = sfxPool.get(c.url); if (a && a.readyState >= 2) loaded++; });
-      return { total: SFX.length, unique: sfxPool.size, loaded };
-    }
-    function stopAudio() {
-      activeAudio.forEach(a => { try { a.pause(); a.src = ''; } catch { } });
-      activeAudio.clear(); lastAudioT = -1;
-    }
-    function syncAudio(t, isPlaying) {
-      if (!audioOn || q.has('clean') || !isPlaying) { lastAudioT = t; return; }
-      if (lastAudioT < 0 || t < lastAudioT) { lastAudioT = t; return; }
-      SFX.forEach(c => {
-        if (!c.url || c.t <= lastAudioT || c.t > t) return;
-        const base = sfxPool.get(c.url);
-        const a = base ? base.cloneNode() : new Audio(c.url);
-        a.crossOrigin = 'anonymous'; a.volume = Math.max(0, Math.min(1, Number(c.gain ?? 0.5)));
-        activeAudio.add(a);
-        const cleanup = () => activeAudio.delete(a);
-        a.addEventListener('ended', cleanup, { once: true });
-        a.addEventListener('error', cleanup, { once: true });
-        a.play().catch(cleanup);
-      });
-      lastAudioT = t;
-    }
-    function toggleAudio(force) {
-      if (q.has('clean')) return false;
-      audioOn = typeof force === 'boolean' ? force : !audioOn;
-      if (audioOn) { preloadSfx(); lastAudioT = tl.time(); } else stopAudio();
-      return audioOn;
-    }
 
-    window.OPENER = { W, H, RATIO, DURATION: DUR, BEATS, SFX, tl, ready: false, seek(t) { stopAudio(); tl.pause(t, false); applyAll(); }, play: start, pause: () => { stopAudio(); tl.pause(); }, audit: runAudit, audio: { toggle: toggleAudio, preload: preloadSfx, stop: stopAudio, enabled: () => audioOn }, dispose };
+    window.OPENER = { W, H, RATIO, DURATION: DUR, BEATS, tl, ready: false, seek(t) { tl.pause(t, false); applyAll(); }, play: start, pause: () => tl.pause(), audit: runAudit, dispose };
 
     addEventListener('keydown', onKey);
-    gsap.ticker.add(() => syncAudio(tl.time(), !tl.paused()));
     if (q.has('debug')) {
       const dbg = $('#dbg'), sc = $('#dScrub'), ck = $('#dClock'), info = $('#dInfo'), res = $('#dRes'), safe = $('#safeGuide'), beatEl = $('#dBeat');
       const beatLbl = document.createElement('strong'), beatTxt = document.createTextNode('');
@@ -1227,13 +1178,12 @@
         const b = beatAt(tl.time()); if (b && b !== lastBeat) { lastBeat = b; beatLbl.textContent = b.label; beatTxt.nodeValue = b.vo; }
       };
       gsap.ticker.add(dbgTicker);
-      sc.addEventListener('pointerdown', () => { drag = true; stopAudio(); tl.pause(); });
+      sc.addEventListener('pointerdown', () => { drag = true; tl.pause(); });
       addEventListener('pointerup', onPtrUp);
       sc.addEventListener('input', () => { window.OPENER.seek(sc.value / 1000 * DUR); });
-      $('#dPlay').onclick = () => tl.paused() ? tl.play() : (stopAudio(), tl.pause());
+      $('#dPlay').onclick = () => tl.paused() ? tl.play() : tl.pause();
       $('#dSafe').onclick = () => { safe.style.display = safe.style.display === 'block' ? 'none' : 'block'; };
       $('#dAudit').onclick = () => { const iss = runAudit(); res.style.display = 'inline-block'; res.textContent = iss.length ? `${iss.length} Peringatan` : 'QC Lolos'; res.className = 'badge ' + (iss.length ? 'warn' : 'ok'); };
-      $('#dSfx').onclick = () => { const on = toggleAudio(); $('#dSfx').textContent = on ? 'Audio: Aktif' : 'Audio: Mati'; res.style.display = 'inline-block'; res.textContent = on ? `CC0 (${SFX.length} cue)` : 'Audio Mati'; res.className = 'badge ' + (on ? 'ok' : ''); };
     }
     document.fonts.ready.then(() => {
       window.OPENER.seek(0); window.OPENER.ready = true;

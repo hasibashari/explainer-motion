@@ -43,7 +43,7 @@ Dokumen ini dimuat pada **Fase 1 (Pra-Produksi)** dan berisi seluruh aturan lint
   before-after.md  (ringkasan Beat Sheet ber-timestamp di pesan penutup)
         │             │
         └─► ulangi    └─► Siap rekam layar (?clean=1) &
-            Langkah 5     sinkronisasi audio manual di video editor
+            Langkah 5     rekam visual bersih (?clean=1) tanpa audio
 ```
 
 ---
@@ -66,11 +66,19 @@ Total Kata VO Ideal ≈ (Durasi_dtk − (Jumlah_Adegan − 1) × 1,0) × 2,35   
 **Aturan Pacing, Mode _Multi-Chapter_, & Anti-Degradasi:**
 
 - **Scene Mengikuti Narasi (Tanpa Batas Kaku):** Pergantian adegan/panggung ditentukan **sepenuhnya oleh perubahan konteks, lokasi, atau sudut pandang di narasi (`vo-script.md`)** — jangan membatasi jumlah panggung secara kaku (mis. 1 menit boleh 6, 8, atau 10+ panggung bila narasi memang berpindah konteks, atau tetap di 1 panggung dengan 2–3 kalimat VO jika ruang/aksinya masih kontinu).
-- **Mode _Multi-Chapter_ (Standar Video Panjang > 90 dtk, mis. 5–10 Menit):** Pecah proyek menjadi beberapa bab mandiri berdurasi **±60–90 detik per file** (`ch01-hook.html`, `ch02-eskalasi.html`, dst.) — jumlah panggung di tiap bab bebas mengikuti narasi bab tersebut. Seluruh bab berbagi satu `production-brief.md`, satu `vo-script.md`, dan opsional `shared-assets.js` (palet `C`, _Character Bible_, helper prop). Tiap bab direkam via `?clean=1` lalu disambung di video editor bersama VO & aset audio CC0.
-- **Relative Timeline Cursor (`addStage()` untuk Banyak Panggung dalam 1 File):** Saat satu file memiliki banyak panggung sesuai kebutuhan narasi di _Cartoon Stage_, pakai helper `addStage(sc, dur, { trans, beats, sfx })` agar `t0`, `BEATS`, dan `SFX` otomatis bergeser relatif tanpa hitung ulang manual.
+- **Mode _Multi-Chapter_ (Standar Video Panjang > 90 dtk, mis. 5–10 Menit):** Pecah proyek menjadi beberapa bab mandiri berdurasi **±60–90 detik per file** (`ch01-hook.html`, `ch02-eskalasi.html`, dst.) — jumlah panggung di tiap bab bebas mengikuti narasi bab tersebut. Seluruh bab berbagi satu `production-brief.md`, satu `vo-script.md`, dan opsional `shared-assets.js` (palet `C`, _Character Bible_, helper prop). Tiap bab direkam via `?clean=1` (visual murni tanpa audio) lalu disambung di video editor.
+- **Relative Timeline Cursor (`addStage()` untuk Banyak Panggung dalam 1 File):** Saat satu file memiliki banyak panggung sesuai kebutuhan narasi di _Cartoon Stage_, pakai helper `addStage(sc, dur, { trans, beats })` agar `t0` dan `BEATS` otomatis bergeser relatif tanpa hitung ulang manual.
 - Jika materi terlalu padat untuk durasi target, **ringkas materinya**, jangan mempercepat tempo bicara.
 - **Reuse Helper Modular (terutama video `≥ 60 detik`):** Bangun helper lingkungan/prop/tokoh reusable (`drawRoom()`, `drawDesk()`, `character()`) di atas timeline lalu panggil ulang lintas panggung dengan variasi sudut kamera (`WS ↔ MCU ↔ CU`) dan pencahayaan — menghemat ±40% baris kode sambil tetap menjaga kepadatan aksi di babak akhir.
-- **Isi Array `BEATS` & `SFX` untuk Verifikasi VO + Audio:** Selalu isi `const BEATS = [{ t, label, vo }, ...]` dan `const SFX = [{ t, url, gain?, label? }, ...]` (menggunakan tautan/CDN penyedia audio _open-source_ CC0 seperti `https://cdn.jsdelivr.net/gh/code4fukui/sound-cc0@main/...`) agar di mode `?debug=1` sinkronisasi VO dan audio dapat diuji langsung _(100% senyap & tersembunyi di mode `?clean=1`)_.
+- **Isi Array `BEATS` untuk Verifikasi VO:** Selalu isi `const BEATS = [{ t, label, vo }, ...]` agar di mode `?debug=1` sinkronisasi VO terverifikasi _(100% tersembunyi di mode normal & `?clean=1`)_.
+
+### Formula Judul Hook & Narasi Retensi Tinggi (Untuk `vo-script.md`)
+
+1. **Formula Judul (Paradoks + "Kamu" + Eskalasi):** Gunakan pola `Kenapa [Subjek] Makin [Sifat Ekstrem] Saat Kamu [Aksi Berkelanjutan]` — menggabungkan kontradiksi (*curiosity gap*), taruhan pribadi (*"Kamu"*), dan janji progresi (`Makin ... Makin ...`).
+2. **Cold Open Tanpa Intro (0–15 dtk):** Langsung validasi premis judul dan tanam *Open Loop Utama*; hindari salam pembuka atau pengantar panjang.
+3. **Satu Sumbu Eskalasi (*Escalation Axis*):** Hindari pola daftar poin datar (*"Pertama..., Kedua..."*). Jalankan cerita di atas satu sumbu yang terus naik/turun (kedalaman, tekanan, kecepatan, waktu, atau risiko) sehingga tiap perpindahan panggung berarti levelnya meningkat.
+4. **Rantai *Open Loop* + Dampak ke "Kamu":** Setiap jawaban dari satu fakta harus langsung memunculkan pertanyaan baru (*Masalah A → Jawaban A → Pertanyaan B*), sambil selalu mengaitkan dampaknya ke tubuh/nasib manusia ("kamu").
+5. **Klimaks di 70–85% Durasi:** Simpan fakta/efek paling ekstrem untuk klimaks menjelang akhir, lalu tutup cepat begitu janji judul lunas terjawab.
 
 ---
 
@@ -161,9 +169,9 @@ Ukuran huruf **EFEKTIF minimum** pada kanvas referensi sisi pendek `1080 px` (`1
 
 ---
 
-## 5. Penyerahan Visual, Audio Open-Source, Naskah Narasi, & Opsi Render 60fps
+## 5. Penyerahan Visual, Naskah Narasi, & Opsi Render 60fps
 
-- **Fokus visual murni siap rekam + Audio Open-Source Eksternal (CC0):** Saat `?clean=1`, `index.html` 100% senyap untuk perekaman bersih. Audio pada `const SFX` dimuat langsung dari tautan/CDN penyedia audio _open-source_ CC0 melalui `HTMLAudioElement` (`new Audio(url)`), dan dapat diuji sinkronisasinya di `?debug=1` lewat tombol **`Audio: Mati/Aktif`** (atau `window.OPENER.audio.toggle()`). Buka `?clean=1` untuk menahan frame `0.00` secara bersih, lalu tekan `R` atau `Space`. **Catatan:** starter membutuhkan koneksi internet untuk memuat aset audio CC0 eksternal (serta GSAP CDN & Google Fonts pada Tier 2A/2B).
+- **Fokus visual murni siap rekam (Tanpa Audio):** `index.html` **tidak memiliki audio sama sekali** (100% visual murni tanpa suara/player agar rekaman layar bersih). Buka `?clean=1` untuk menahan frame `0.00` secara bersih, lalu tekan `R` atau `Space`. **Catatan:** starter Tier 1 & 3 100% offline; Tier 2A/2B butuh koneksi internet saat pertama dibuka untuk memuat GSAP CDN _(dan Google Fonts pada Action)_.
 - **Opsi Ekspor MP4 60fps Tanpa Frame-Drop (Opsional):** Panggil `window.OPENER.seek(frame / 60)` dari `frame = 0` hingga `Math.ceil(OPENER.DURATION * 60)` via Playwright/Puppeteer lalu gabungkan dengan `ffmpeg`.
 - **Penyerahan wajib:** Serahkan satu berkas `index.html`, perbarui `vo-script.md` bila ada penyesuaian durasi/timing, dan sertakan **naskah VO final** beserta **ringkasan timestamp/Beat Sheet** langsung di pesan penutup.
 

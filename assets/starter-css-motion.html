@@ -12,7 +12,7 @@
     - PERTAHANKAN 100% blok [ENGINE] dan [RUNTIME & QC HUD].
     - GANTI 100% blok [CONTOH PLACEHOLDER] (palet, DUR, BEATS, teks, koreografi WAAPI) dengan topik user.
   ATURAN INTI:
-    - 0 dependensi engine visual (offline-ready via file://; audio SFX opsional memuat aset CC0 dari CDN saat diaktifkan).
+    - 0 dependensi eksternal (100% offline-ready via file://).
     - Deterministik penuh: seluruh animasi WAAPI di-pause dan dikendalikan oleh anim.currentTime = t * 1000.
     - Animasikan hanya properti ramah compositor (transform, opacity, clip-path); nol <section> slide fade.
     - Ukuran teks efektif >= 30 px pasca-.safe; dukung prefers-reduced-motion (nonaktif saat ?clean=1).
@@ -365,7 +365,8 @@
           <div class="headline-line"><span id="hl2" class="accent-word">Beban Library Berat</span></div>
         </div>
         <div class="sub-wrap">
-          <div class="sub" id="subCopy">Animasi WAAPI deterministik langsung di compositor browser — tanpa library visual eksternal
+          <div class="sub" id="subCopy">Animasi WAAPI deterministik langsung di compositor browser — tanpa library
+            visual eksternal
             dan presisi tiap frame.</div>
         </div>
         <div class="cards">
@@ -403,7 +404,6 @@
       <span class="badge ok" id="dInfo">css-waapi</span>
       <button id="dSafe" type="button">Safe</button>
       <button id="dAudit" type="button">Audit</button>
-      <button id="dSfx" type="button">Audio: Mati</button>
       <span class="badge" id="dRes" style="display:none"></span>
     </div>
   </div>
@@ -445,15 +445,6 @@
       { t: 0, label: 'Beat 1 · Hook Tipografi', vo: 'Saat kebutuhan visual hanya tipografi kinetik dan kartu informasi, CSS dan Web Animations API cukup tanpa library tambahan.' },
       { t: 3.2, label: 'Beat 2 · Metrik Kunci', vo: 'Nol kilobita dependensi eksternal, berjalan mulus enam puluh frame per detik, dan tetap seratus persen deterministik.' },
       { t: 7.0, label: 'Beat 3 · Tahan & Penutup', vo: 'Seluruh gerak terkunci pada waktu virtual sehingga aman untuk direkam maupun diperiksa mundur di panel audit.' }
-    ];
-    const AUDIO_CDN = 'https://cdn.jsdelivr.net/gh/code4fukui/sound-cc0@main';
-    const SFX = [
-      { t: 0.15, url: `${AUDIO_CDN}/cracker1.wav`, gain: 0.42, label: 'whoosh' },
-      { t: 0.42, url: `${AUDIO_CDN}/switch1.wav`, gain: 0.45, label: 'pop' },
-      { t: 2.8, url: `${AUDIO_CDN}/switch1.wav`, gain: 0.4, label: 'metric-1' },
-      { t: 3.12, url: `${AUDIO_CDN}/switch1.wav`, gain: 0.4, label: 'metric-2' },
-      { t: 3.44, url: `${AUDIO_CDN}/switch1.wav`, gain: 0.4, label: 'metric-3' },
-      { t: 7.0, url: `${AUDIO_CDN}/bell1.wav`, gain: 0.38, label: 'penutup' }
     ];
 
     const moveScale = REDUCED_MOTION ? 0.25 : 1;
@@ -607,48 +598,7 @@
       removeEventListener('resize', fit); removeEventListener('keydown', onKey); removeEventListener('pointerup', onPtrUp);
       anims.forEach(a => a.cancel());
     }
-    /* [EXTERNAL OPEN-SOURCE AUDIO ENGINE — CC0 CDN via HTMLAudioElement] */
-    const sfxPool = new Map(), activeAudio = new Set();
-    let audioOn = false, lastAudioT = -1;
-    function preloadSfx() {
-      let loaded = 0;
-      SFX.forEach(c => {
-        if (!c.url || sfxPool.has(c.url)) return;
-        const a = new Audio(); a.crossOrigin = 'anonymous'; a.preload = 'auto'; a.src = c.url;
-        sfxPool.set(c.url, a);
-      });
-      SFX.forEach(c => { const a = sfxPool.get(c.url); if (a && a.readyState >= 2) loaded++; });
-      return { total: SFX.length, unique: sfxPool.size, loaded };
-    }
-    function stopAudio() {
-      activeAudio.forEach(a => { try { a.pause(); a.src = ''; } catch {} });
-      activeAudio.clear(); lastAudioT = -1;
-    }
-    function syncAudio(t, isPlaying) {
-      if (!audioOn || q.has('clean') || !isPlaying) { lastAudioT = t; return; }
-      if (lastAudioT < 0 || t < lastAudioT) { lastAudioT = t; return; }
-      SFX.forEach(c => {
-        if (!c.url || c.t <= lastAudioT || c.t > t) return;
-        const base = sfxPool.get(c.url);
-        const a = base ? base.cloneNode() : new Audio(c.url);
-        a.crossOrigin = 'anonymous'; a.volume = Math.max(0, Math.min(1, Number(c.gain ?? 0.5)));
-        activeAudio.add(a);
-        const cleanup = () => activeAudio.delete(a);
-        a.addEventListener('ended', cleanup, { once: true });
-        a.addEventListener('error', cleanup, { once: true });
-        a.play().catch(cleanup);
-      });
-      lastAudioT = t;
-    }
-    function toggleAudio(force) {
-      if (q.has('clean')) return false;
-      audioOn = typeof force === 'boolean' ? force : !audioOn;
-      if (audioOn) { preloadSfx(); lastAudioT = curT; } else stopAudio();
-      return audioOn;
-    }
-    onTickCbs.push(t => syncAudio(t, playing));
-
-    window.OPENER = { W, H, RATIO, DURATION: DUR, BEATS, SFX, ready: false, seek(t) { stopAudio(); pause(); renderAt(t); }, play: start, pause: () => { stopAudio(); pause(); }, audit: runAudit, audio: { toggle: toggleAudio, preload: preloadSfx, stop: stopAudio, enabled: () => audioOn }, dispose() { stopAudio(); dispose(); } };
+    window.OPENER = { W, H, RATIO, DURATION: DUR, BEATS, ready: false, seek(t) { pause(); renderAt(t); }, play: start, pause, audit: runAudit, dispose };
 
     if (q.has('debug')) {
       const dbg = $('#dbg'), sc = $('#dScrub'), ck = $('#dClock'), info = $('#dInfo'), res = $('#dRes'), safe = $('#safeGuide'), beatEl = $('#dBeat');
@@ -662,13 +612,12 @@
         info.textContent = `css-waapi · ${RATIO}${REDUCED_MOTION ? ' · reduced' : ''}`;
         const b = beatAt(t); if (b && b !== lastBeat) { lastBeat = b; beatLbl.textContent = b.label; beatTxt.nodeValue = b.vo; }
       });
-      sc.addEventListener('pointerdown', () => { drag = true; stopAudio(); pause(); });
+      sc.addEventListener('pointerdown', () => { drag = true; pause(); });
       addEventListener('pointerup', onPtrUp);
       sc.addEventListener('input', () => { window.OPENER.seek(sc.value / 1000 * DUR); });
-      $('#dPlay').onclick = () => playing ? (stopAudio(), pause()) : play(false);
+      $('#dPlay').onclick = () => playing ? pause() : play(false);
       $('#dSafe').onclick = () => { safe.style.display = safe.style.display === 'block' ? 'none' : 'block'; };
       $('#dAudit').onclick = () => { const iss = runAudit(); res.style.display = 'inline-block'; res.textContent = iss.length ? `${iss.length} Peringatan` : 'QC Lolos'; res.className = 'badge ' + (iss.length ? 'warn' : 'ok'); };
-      $('#dSfx').onclick = () => { const on = toggleAudio(); $('#dSfx').textContent = on ? 'Audio: Aktif' : 'Audio: Mati'; res.style.display = 'inline-block'; res.textContent = on ? `CC0 (${SFX.length} cue)` : 'Audio Mati'; res.className = 'badge ' + (on ? 'ok' : ''); };
     }
 
     renderAt(0); window.OPENER.ready = true;
