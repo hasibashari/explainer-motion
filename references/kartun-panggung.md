@@ -11,7 +11,7 @@ hasilnya sudah benar.
 > "Tokoh gambar" di `kartun-lentur.md`); di starter lentur sendi, proporsi, dan transform sudah diurus mesinnya,
 > dan pergantian panggung lebih baik dibawa benda daripada cut.
 
-**Definisi.** Tiap adegan adalah *panggung* sendiri seukuran frame (1920×1080 +
+**Definisi.** Tiap adegan adalah _panggung_ sendiri seukuran frame (1920×1080 +
 overscan), digambar vektor, hidup penuh (≥10 benda bergerak), punya kamera sendiri.
 Kamera hanya bergerak **di dalam** panggung (zoom 1,08–1,95, tidak pernah wide).
 Antar panggung: **cut**, atau geser 96 px / 72 px dengan blur ≤10 px. VO membawa
@@ -19,14 +19,14 @@ kalimat; gambar membawa makna; **tidak ada caption**.
 
 Bedakan dari mode lain di skill ini:
 
-| | Kartun kolase (`starter-explainer-kartun`) | Kartun panggung (`starter-explainer-panggung*`) |
-|---|---|---|
-| Dunia | satu kertas besar berisi cutout diam | banyak panggung, tiap panggung satu frame |
-| Gerak utama | kamera menyusuri aset diam | isi panggung beraksi; kamera menemani |
-| Pergantian adegan | push-through kamera | cut / geser 96 px |
-| Latar | kertas krem + grain + noda | flat cerah, tanpa tekstur |
-| Teks | kalimat + pill highlighter | nol caption; label diegetik saja |
-| Aset | ilustrasi generate → cutout | vektor digambar + kepala raster bersendi |
+|                   | Kartun kolase (`starter-explainer-kartun`) | Kartun panggung (`starter-explainer-panggung*`) |
+| ----------------- | ------------------------------------------ | ----------------------------------------------- |
+| Dunia             | satu kertas besar berisi cutout diam       | banyak panggung, tiap panggung satu frame       |
+| Gerak utama       | kamera menyusuri aset diam                 | isi panggung beraksi; kamera menemani           |
+| Pergantian adegan | push-through kamera                        | cut / geser 96 px                               |
+| Latar             | kertas krem + grain + noda                 | flat cerah, tanpa tekstur                       |
+| Teks              | kalimat + pill highlighter                 | nol caption; label diegetik saja                |
+| Aset              | ilustrasi generate → cutout                | vektor digambar + kepala raster bersendi        |
 
 ## Hukum 1 — Satu panggung per adegan, kamera tidak pernah wide
 
@@ -127,11 +127,11 @@ root (pelvis di 0,-214)
 
 **Tiga cacat rig yang umum — cek di close-up sebelum menyerahkan:**
 
-| Cacat | Penyebab | Angka yang benar |
-|---|---|---|
-| Kepala "melayang", terpisah dari leher | sendi kepala di -160 → dagu vektor (≈-20) jatuh di -180, persis di atas leher (-178); celah terlihat begitu kepala miring | sendi kepala -142 (dagu ≈-162, di dalam leher -178..-138). Kepala raster: offset dagu `-cy*hs-4` supaya tetap di -146 |
-| Rambut "turun", kepala tampak botak | puncak rambut (≈-159) lebih rendah dari puncak kulit kepala (≈-165), dan lebarnya hampir sama | rambut puncak ≈-173 (kontrol kurva -200) dan ±80 (kulit ±74); konde naik ke -196 |
-| Tangan "masuk ke dalam badan" | bahu ±50 dengan lengan selebar 34 → 2/3 lengan menumpuk di torso (±66) | bahu ±63 → lengan menonjol ±13 px di sisi badan. Pose turunan (pegang cangkir `Larm -30 / Lfore -100`, tangan di kepala `±150 / ±49`) tetap pas |
+| Cacat                                  | Penyebab                                                                                                                  | Angka yang benar                                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kepala "melayang", terpisah dari leher | sendi kepala di -160 → dagu vektor (≈-20) jatuh di -180, persis di atas leher (-178); celah terlihat begitu kepala miring | sendi kepala -142 (dagu ≈-162, di dalam leher -178..-138). Kepala raster: offset dagu `-cy*hs-4` supaya tetap di -146                           |
+| Rambut "turun", kepala tampak botak    | puncak rambut (≈-159) lebih rendah dari puncak kulit kepala (≈-165), dan lebarnya hampir sama                             | rambut puncak ≈-173 (kontrol kurva -200) dan ±80 (kulit ±74); konde naik ke -196                                                                |
+| Tangan "masuk ke dalam badan"          | bahu ±50 dengan lengan selebar 34 → 2/3 lengan menumpuk di torso (±66)                                                    | bahu ±63 → lengan menonjol ±13 px di sisi badan. Pose turunan (pegang cangkir `Larm -30 / Lfore -100`, tangan di kepala `±150 / ±49`) tetap pas |
 
 Bila bahu digeser, selimut/benda yang menutup tokoh berbaring harus lebih tinggi: lengan kini
 menonjol ±80 px dari garis badan.
@@ -168,11 +168,27 @@ Solusi (pola null-per-sendi): tiap sendi punya proxy `{tx,ty,x,y,r,sx,sy}` dan
 atribut `transform` ditulis sendiri —
 
 ```js
-function J(el,tx=0,ty=0){const j={el,tx,ty,x:0,y:0,r:0,sx:1,sy:1,
-  apply(){el.setAttribute('transform',
-    `translate(${j.tx+j.x},${j.ty+j.y}) rotate(${j.r}) scale(${j.sx},${j.sy})`);}};
-  j.apply();return j;}
-tl.to(j,{r:-62,duration:.42,onUpdate:j.apply},at);     // sumbu putar = titik asal lokal
+function J(el, tx = 0, ty = 0) {
+  const j = {
+    el,
+    tx,
+    ty,
+    x: 0,
+    y: 0,
+    r: 0,
+    sx: 1,
+    sy: 1,
+    apply() {
+      el.setAttribute(
+        'transform',
+        `translate(${j.tx + j.x},${j.ty + j.y}) rotate(${j.r}) scale(${j.sx},${j.sy})`,
+      );
+    },
+  };
+  j.apply();
+  return j;
+}
+tl.to(j, { r: -62, duration: 0.42, onUpdate: j.apply }, at); // sumbu putar = titik asal lokal
 ```
 
 Aturan turunannya: grup **penempatan** (`translate`) dan grup **yang
@@ -190,7 +206,7 @@ mode ini.
 
 ## Hukum 7 — Palet cerah flat; bukan kertas, bukan grain
 
-Kertas krem + grain + noda air adalah kulit *kartun kolase* — di mode ini
+Kertas krem + grain + noda air adalah kulit _kartun kolase_ — di mode ini
 terlihat vintage dan salah. Yang terbukti: langit gradien pucat
 (`#BFDDE3 → #F6EFDD` atau `#EDB095 → #F8D8AD`), tanah `#D88560`/`#E6D5AC`, krem
 `#FFF3DC`, navy `#345867`, teal `#237C80`, mint `#8DD3C3`, emas `#F4BC52`, koral
@@ -213,14 +229,13 @@ Pipeline yang terbukti (identitas boleh dari foto user, boleh anonim):
    > eyebrow strokes, nose omitted, mouth a tiny curved smile line. Flat fills,
    > ~3 colors, no gradients, no outlines, no shading. A clean silhouette for a
    > cutout animation puppet.
-   Tambahkan ciri identitas (warna kulit, model rambut, kacamata, hijab polos
-   satu warna) sebagai kalimat terpisah.
-2. **Ekspresi & kedip dibuat lokal** — `scripts/kepala-ekspresi.py`: deteksi dua
-   pupil (komponen gelap hampir persegi di tengah wajah) dan mulut (komponen
-   lebar-tipis di bawahnya), lalu gambar ulang: kedip = elips kulit + garis
-   lengkung; cemas = mulut cekung; kaget = lingkaran. Menghasilkan
-   `<nama>-{senang,cemas,kaget}[-kedip].png` + `kepala-meta.json` (bbox, pupil,
-   warna kulit). Tidak ada generate ulang untuk ekspresi.
+   > Tambahkan ciri identitas (warna kulit, model rambut, kacamata, hijab polos
+   > satu warna) sebagai kalimat terpisah.
+2. **Ekspresi & kedip dibuat lokal** — deteksi dua pupil (komponen gelap
+   hampir persegi di tengah wajah) dan mulut (komponen lebar-tipis di bawahnya),
+   lalu gambar ulang: kedip = elips kulit + garis lengkung; cemas = mulut cekung;
+   kaget = lingkaran. Menghasilkan `<nama>-{senang,cemas,kaget}[-kedip].png` +
+   `kepala-meta.json` (bbox, pupil, warna kulit). Tidak ada generate ulang untuk ekspresi.
 3. **Tubuh digambar vektor** dengan hierarki Hukum 4; kepala ditempel di sendi
    leher dengan `<image>` yang dagunya (bawah bbox) di y -4 relatif sendi kepala
    -142 (= torso -146, menumpuk ke leher -178..-138). Lebar kepala ≈ 150 px pada badan selebar 130 px.
@@ -287,7 +302,7 @@ panggung dan timeline demo. Jangan menambahkan gradasi per potongan kembali.
   - **Arah cahaya = sumber yang terlihat di panggung.** Matahari di kanan atas sementara tokoh
     terang di kiri = salah; pindahkan mataharinya atau balik `LIGHTS[...].vx`. Uji: potret dan
     lihat sisi terang tokoh, pohon, rumah, dan tanah menghadap ke sumber yang sama.
-  Biaya: 25 benda + 7 tokoh ≈ 16 ms/frame termasuk paint, tetap 60 fps.
+    Biaya: 25 benda + 7 tokoh ≈ 16 ms/frame termasuk paint, tetap 60 fps.
 - **Cahaya LEMBUT di dalam siluet, tepi tetap tegas.** Rim dan bayangan
   dalam dibuat dari siluet putih TAJAM dikurangi salinan hitam yang DIBLUR (`feGaussianBlur` pada
   `SourceAlpha`) dan digeser: menjauhi cahaya → kilau tepi di sisi terang; mendekati cahaya → bayangan dalam
@@ -309,21 +324,19 @@ kotak, sepatu kebesaran. Ukuran dipaksa pas, proporsi diabaikan. Aturannya:
 1. **Ubah hanya tokoh yang bermasalah**; tokoh lain dibandingkan dengan angka di bawah, bukan
    ikut disesuaikan.
 2. **Memendekkan = memampatkan pita tengah** potongan raster (ujung: manset, keliman, tangan,
-   sepatu tetap utuh), lalu skala SERAGAM — `scripts/pampat-pita.py`: `profil` (lebar per baris →
-   pergelangan/keliman/sendi), `pampat --pita A B --k K --titik …` (posisi baru anchor/*End/
-   pergelangan untuk RIG), `potong --y Y --bulat` (buang tonjolan di bawah sendi), `tutup x y`
-   (warna + lebar untuk `RIG.cap`). Jangan skala-y saja seluruh potongan: tangan dan
-   keliman ikut gepeng, kaki jadi pendek-gemuk. Lebar paha atas = lebar pinggul (tepi luar
+   sepatu tetap utuh), lalu skala SERAGAM: ukur lebar per baris untuk pergelangan/keliman/sendi,
+   mampatkan pita tengah saja (perbarui anchor/`*End`/pergelangan di `RIG`), dan buang tonjolan di bawah sendi.
+   Jangan skala-y saja seluruh potongan: tangan dan keliman ikut gepeng, kaki jadi pendek-gemuk. Lebar paha atas = lebar pinggul (tepi luar
    rata) supaya sudut celana tidak menonjol kotak; potong garis tepi bawah potongan badan
    bila celana harus menyambung ke paha.
 3. **Rentang yang dipakai (gaya flat kartun ini, tokoh berdiri istirahat):**
 
-| Ukuran | Dewasa | Anak |
-|---|---|---|
-| kaki (selangkangan→telapak) ÷ tinggi | 0,33–0,42 | 0,28–0,40 |
-| (pergelangan − selangkangan) ÷ tinggi, lengan menggantung | −0,04…+0,06 (ujung jari ± pertengahan paha) | — |
-| lengan atas ÷ lengan bawah (sampai pergelangan) | 0,85–1,25 | 0,85–1,25 |
-| panjang sepatu ÷ lebar kepala | 0,38–0,52 | 0,38–0,52 |
+| Ukuran                                                    | Dewasa                                      | Anak      |
+| --------------------------------------------------------- | ------------------------------------------- | --------- |
+| kaki (selangkangan→telapak) ÷ tinggi                      | 0,33–0,42                                   | 0,28–0,40 |
+| (pergelangan − selangkangan) ÷ tinggi, lengan menggantung | −0,04…+0,06 (ujung jari ± pertengahan paha) | —         |
+| lengan atas ÷ lengan bawah (sampai pergelangan)           | 0,85–1,25                                   | 0,85–1,25 |
+| panjang sepatu ÷ lebar kepala                             | 0,38–0,52                                   | 0,38–0,52 |
 
 4. **Cek wajib sebelum menyerahkan**: halaman memuat `cekProporsi()` yang menghitung rasio di
    atas dari angka rig (posisi istirahat: tinggi kepala, badan, sendi bahu/siku/pergelangan,
@@ -335,13 +348,14 @@ kotak, sepatu kebesaran. Ukuran dipaksa pas, proporsi diabaikan. Aturannya:
 
 ## Varian: grammar shot + depth of field + ritme
 
-Pakai varian ini untuk explainer bertokoh yang *menjelaskan* (bukan sekadar cerita), atau saat user minta tidak semua
+Pakai varian ini untuk explainer bertokoh yang _menjelaskan_ (bukan sekadar cerita), atau saat user minta tidak semua
 shot menampilkan tokoh, minta close-up, atau minta blur kamera. Mesinnya sudah ada di
 `starter-explainer-panggung-raster.html` (`shot()`, `layerize()`, `kartu()`). Varian ini **melonggarkan** tiga hukum:
 cut boleh terjadi di dalam satu panggung (Hukum 1–2), satu kartu angka boleh muncul (Hukum 6), dan vignette boleh dipakai
 di shot dekat (Hukum 7). Zoom tetap ≥1,08 dan panggung tetap hidup.
 
 **Grammar shot.** Ukuran shot berganti-ganti: wide, medium, MCU, CU, ECU, insert. **Minimal ⅓ shot tanpa wajah tokoh**:
+
 - insert benda (cangkir beruap, layar laptop, kotak surat, tumpukan uang);
 - tangan saja yang masuk dari tepi frame (menunjuk, menaruh, memegang);
 - kartu angka (`kartu()`).
@@ -359,14 +373,14 @@ aturan yang sama.
 dipanggil setelah panggung dibangun (lapisan cahaya ikut bendanya). Blur memakai filter CSS per lapis per shot, formatnya
 `[blur px, brightness, saturate]`. Angka yang teruji:
 
-| Shot | far | yard | front | near | vignette |
-|---|---|---|---|---|---|
-| wide | 0–2 | – | – (atau 6 bila tokoh di latar depan) | – | .06–.1 |
-| medium | 2,5 / .95 / .95 | – | – | 5 / .95 | .1 |
-| MCU | 7 / .82 / .86 | 4 / .9 | – | 8 / .9 | .2–.25 |
-| CU / insert | 10–12 / .7–.75 / .8–.85 | 7–9 / .75–.85 | 0–7 | 6–9 | .25–.35 |
-| ECU | 14 / .6 / .72–.75 | 10 / .72 | – | 10 / .8 | .4–.55 |
-| kartu | semua lapis 14 / .5 / .7 | | | | .3 |
+| Shot        | far                      | yard          | front                                | near    | vignette |
+| ----------- | ------------------------ | ------------- | ------------------------------------ | ------- | -------- |
+| wide        | 0–2                      | –             | – (atau 6 bila tokoh di latar depan) | –       | .06–.1   |
+| medium      | 2,5 / .95 / .95          | –             | –                                    | 5 / .95 | .1       |
+| MCU         | 7 / .82 / .86            | 4 / .9        | –                                    | 8 / .9  | .2–.25   |
+| CU / insert | 10–12 / .7–.75 / .8–.85  | 7–9 / .75–.85 | 0–7                                  | 6–9     | .25–.35  |
+| ECU         | 14 / .6 / .72–.75        | 10 / .72      | –                                    | 10 / .8 | .4–.55   |
+| kartu       | semua lapis 14 / .5 / .7 |               |                                      |         | .3       |
 
 Lapis yang diblur ≥6 px melewatkan pass cahaya lembutnya (`dofBlur`), dan pratinjau tetap 60 fps.
 
@@ -377,11 +391,12 @@ lapis depth dibuat 64 px lebih besar di tiap sisi (`width="2048" height="1208" v
 
 **Ritme: jangan memotong tiap 1,5 dtk.** Belasan cut dalam 22 dtk, dengan blur yang ikut berganti di tiap
 potongan, membuat penonton pusing. Aturannya:
+
 - **Satu framing ditahan untuk satu kalimat utuh.** Di hook ±2–4 dtk per framing; di isi 4–10 dtk, bahkan 13–16 dtk.
-  Selama ditahan, *isi frame* yang berubah: tokoh baru masuk, balon pikiran muncul, tumpukan bertambah, meteran naik.
+  Selama ditahan, _isi frame_ yang berubah: tokoh baru masuk, balon pikiran muncul, tumpukan bertambah, meteran naik.
 - **Di dalam satu tempat, framing berganti lewat GERAK kamera, bukan cut.** Contohnya push dari meja ke cangkir lalu
-  "masuk" ke molekul, push dari wide ke wajah, pan mengikuti gestur, tarik mundur untuk *reveal*, atau mengikuti benda
-  yang terbang. Gerak berlangsung 0,5–0,9 dtk dengan ease sine, dan fokus ikut bergeser bersamanya (*rack focus*:
+  "masuk" ke molekul, push dari wide ke wajah, pan mengikuti gestur, tarik mundur untuk _reveal_, atau mengikuti benda
+  yang terbang. Gerak berlangsung 0,5–0,9 dtk dengan ease sine, dan fokus ikut bergeser bersamanya (_rack focus_:
   DoF di-ramp, tidak melompat).
 - **Cut hanya di batas kalimat, dan hanya bila subjek atau tempatnya juga berganti.**
 - **Latar yang tetap** menenangkan mata. Info baru masuk sebagai panel atau gambar-dalam-gambar yang meluncur di atas
@@ -404,6 +419,7 @@ boleh berupa pasangan `[A,B]` yang di-ramp selama `dofT` (bawaan = `mv`). Target
 4 dtk di isi**. Hitung cut di daftar shot sebelum render (acuan: 8 cut dalam 22 dtk).
 
 **Detail yang mudah terlewat:**
+
 - Uap = 3 garis putih bergelombang dengan ujung membulat (opacity ≤.9), naik dari bibir cangkir. Bulatan-bulatan
   terbaca sebagai gelembung sabun.
 - Elemen yang naik (uap, asap) butuh ruang di atas subjek dalam framing insert: arahkan kamera sedikit ke atas.
@@ -428,7 +444,7 @@ akuifer muat satu frame pada zoom 1,08.
 
 ## Verifikasi
 
-Potret 20–24 detik kunci (`scripts/snap.mjs`) → lembar kontak 4 kolom, lalu
+Potret detik-detik kunci lewat `?debug=1` (panel scrub), lalu
 nilai dengan mata: **ada frame yang wide?** kepala/menara terpotong? tokoh
 "lepas" di sendi? benda yang seharusnya muncul tidak ada (tanda tween menimpa
 translate)? Untuk sekuens kontinu, render GIF 8 fps satu panggung penuh —

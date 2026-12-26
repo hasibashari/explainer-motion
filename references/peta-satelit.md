@@ -9,7 +9,7 @@ Cocok untuk: geografi, rute dan perjalanan, perdagangan/komoditas (ekspor-impor,
 penjelajahan, perbandingan antarnegara, isu wilayah. Kurang cocok untuk detail tingkat kota (citra tidak
 cukup tajam — pakai gaya jurnalisme foto) dan untuk topik yang tidak punya "tempat".
 
-Starter: `assets/starter-explainer-peta.html`. Data: `scripts/peta-siapkan.py`.
+Starter: `assets/starter-explainer-peta.html`. *(Skrip helper pengunduh data tidak disertakan di repo ini; siapkan citra NASA + batas wilayah Natural Earth sesuai kebutuhan atau pakai data yang sudah tersedia.)*
 
 ## Yang membuatnya terbaca sebagai video peta
 
@@ -35,32 +35,25 @@ warna kedua untuk pembanding) — bukan dari video referensi. Token di starter s
 
 ## Data peta: dari mana dan seberapa tajam
 
-`scripts/peta-siapkan.py` mengunduh dan menyiapkan semuanya. **Minta izin user sebelum menjalankannya** —
-sebutkan sumber dan perkiraan ukurannya (`--rencana` mencetak rencana unduhan tanpa mengunduh).
+*(Catatan: skrip `scripts/peta-siapkan.py` tidak disertakan di repo ini. Jika diperlukan untuk mengunduh/menyiapkan citra NASA Blue Marble dan batas Natural Earth, siapkan secara terpisah atau minta izin user sebelum mengunduh aset eksternal.)*
 
-```
-python scripts/peta-siapkan.py aset --negara IDN,JPN --provinsi IDN --detail "90,-16,146,10@100" --rencana
-python scripts/peta-siapkan.py aset --negara IDN,JPN --provinsi IDN --detail "90,-16,146,10@100"
-python scripts/peta-siapkan.py aset --negara IDN --provinsi IDN --detail "90,-16,146,10@100" --detail "99.5,-7,107.5,0@240"
-```
-
-| Sumber | Isi | Lisensi |
-|---|---|---|
+| Sumber                                               | Isi                                                                                   | Lisensi       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------- |
 | NASA GIBS (WMS) `BlueMarble_ShadedRelief_Bathymetry` | darat satelit + kedalaman laut berbayang (laut dangkal terang, palung gelap) — bawaan | domain publik |
-| NASA GIBS `BlueMarble_NextGeneration` | darat satelit, laut gelap polos | domain publik |
-| Natural Earth negara 1:50 jt / 1:10 jt | batas negara untuk topeng dunia / wilayah detail | domain publik |
-| Natural Earth provinsi 1:10 jt (±41 MB) | provinsi/negara bagian, hanya bila `--provinsi` | domain publik |
+| NASA GIBS `BlueMarble_NextGeneration`                | darat satelit, laut gelap polos                                                       | domain publik |
+| Natural Earth negara 1:50 jt / 1:10 jt               | batas negara untuk topeng dunia / wilayah detail                                      | domain publik |
+| Natural Earth provinsi 1:10 jt (±41 MB)              | provinsi/negara bagian, hanya bila `--provinsi`                                       | domain publik |
 
 Tulis kreditnya di layar (mis. di kartu penutup): "Peta: NASA Blue Marble, Natural Earth".
 
 **Ketajaman menentukan zoom yang boleh dipakai:**
 
-| Lapisan | Ketajaman | Untuk |
-|---|---|---|
-| dunia 8192 × 4096 | ±23 px/derajat | bola dunia, benua, kawasan |
-| detail 100 px/derajat | ±1,1 km/px | negara, pulau besar, kepulauan |
-| detail 240 px/derajat | ±460 m/px (batas citra ±500 m) | provinsi, selat, teluk |
-| kota | — | tidak cukup tajam; pakai foto/gaya jurnalisme |
+| Lapisan               | Ketajaman                      | Untuk                                         |
+| --------------------- | ------------------------------ | --------------------------------------------- |
+| dunia 8192 × 4096     | ±23 px/derajat                 | bola dunia, benua, kawasan                    |
+| detail 100 px/derajat | ±1,1 km/px                     | negara, pulau besar, kepulauan                |
+| detail 240 px/derajat | ±460 m/px (batas citra ±500 m) | provinsi, selat, teluk                        |
+| kota                  | —                              | tidak cukup tajam; pakai foto/gaya jurnalisme |
 
 Batasan: maks. 2 lapisan detail; kotak detail tidak boleh melewati garis 180°; tiap sisi ≤ 8192 px; maks.
 63 wilayah terindeks (nilai piksel topeng = indeks × 4). Nama provinsi mengikuti Natural Earth (mis.
@@ -85,7 +78,7 @@ Batasan: maks. 2 lapisan detail; kotak detail tidak boleh melewati garis 180°; 
   atmosfer, halo CSS di belakang bola.
 - **HUD diproyeksikan dengan rumus yang sama** (`proj()` di JS = vertex shader), jadi pin, jalur, dan
   muatan menempel tepat di peta dan memudar sendiri saat masuk ke balik bola (`visZ`).
-- Kinerja: ≤ 10 ms/frame di GPU pada 1080 × 1920; `snap.mjs` memakai GPU, jadi verifikasi tetap cepat.
+- Kinerja: ≤ 10 ms/frame di GPU pada 1080 × 1920.
 
 ## Kamera
 
@@ -100,14 +93,14 @@ Keyframe `[t, bujur, lintang, R, bola, y_pusat, ease, lengkung]` — fungsi murn
 
 Patokan 9:16 (1080 × 1920):
 
-| Skala | Mode | R |
-|---|---|---|
-| dunia, rute antarbenua | bola | 420–560 px (y pusat 960; turunkan ke 1000–1350 bila ada judul di atas) |
-| kawasan (Asia Tenggara, Eropa) | bola zoom (R 1100–1300) atau datar | datar 18–30 px/° |
-| negara, kepulauan | datar | 20–80 px/° |
-| provinsi, kota pelabuhan | datar | 140–180 px/° |
+| Skala                          | Mode                               | R                                                                      |
+| ------------------------------ | ---------------------------------- | ---------------------------------------------------------------------- |
+| dunia, rute antarbenua         | bola                               | 420–560 px (y pusat 960; turunkan ke 1000–1350 bila ada judul di atas) |
+| kawasan (Asia Tenggara, Eropa) | bola zoom (R 1100–1300) atau datar | datar 18–30 px/°                                                       |
+| negara, kepulauan              | datar                              | 20–80 px/°                                                             |
+| provinsi, kota pelabuhan       | datar                              | 140–180 px/°                                                           |
 
-- **Skala dunia → bola, skala regional → datar.** Morf terjadi *selama* zoom (bola membuka sambil kamera
+- **Skala dunia → bola, skala regional → datar.** Morf terjadi _selama_ zoom (bola membuka sambil kamera
   menukik), bukan berdiri sendiri. Di peta datar jangan pernah terlihat tepi peta atau kutub.
 - **Negara yang berjauhan di bola**: putar bola berurutan dan nyalakan tiap negara saat lewat di depan.
   Detik lewatnya dihitung dari fungsi kamera (`camAt(t).lon`), bukan ditebak.
@@ -116,8 +109,21 @@ Patokan 9:16 (1080 × 1920):
 ## Sorotan wilayah
 
 ```js
-sorot('IDN', [[3.6,0],[4.1,.85],[7.0,.85],[7.6,0]]);         // negara + semua provinsinya
-sorot('Bali', [[5.2,0],[5.6,.95],[7.0,.35]], KEDUA);           // satu provinsi, warna kedua
+sorot('IDN', [
+  [3.6, 0],
+  [4.1, 0.85],
+  [7.0, 0.85],
+  [7.6, 0],
+]); // negara + semua provinsinya
+sorot(
+  'Bali',
+  [
+    [5.2, 0],
+    [5.6, 0.95],
+    [7.0, 0.35],
+  ],
+  KEDUA,
+); // satu provinsi, warna kedua
 ```
 
 - Menyala tepat di kata yang menyebutnya (±0,1 dtk sebelum). Subjek 0,85–1; konteks 0,15–0,3; padam saat
@@ -169,30 +175,30 @@ sorot('Bali', [[5.2,0],[5.6,.95],[7.0,.35]], KEDUA);           // satu provinsi,
 
 ## Suara
 
-VO + SFX (`scripts/sfx.py`): whoosh untuk penerbangan dan putaran bola, pop untuk pin/label/benda, hantam
+VO + SFX (opsional): whoosh untuk penerbangan dan putaran bola, pop untuk pin/label/benda, hantam
 untuk judul dan stempel, tik untuk penghitung dan deretan, ding untuk sorotan penting, swell untuk zoom.
-Ukur dengan `python scripts/sfx.py ukur sfx.json sfx.wav vo.wav` — target rata-rata 8–12 dB di bawah VO.
+Target SFX rata-rata 8–12 dB di bawah VO.
 
 ## Verifikasi
 
-Potret dengan `snap.mjs` di: tiap titik tengah penerbangan, tiap morf, tiap pin muncul, tiap jalur selesai,
+Potret lewat `?debug=1` di: tiap titik tengah penerbangan, tiap morf, tiap pin muncul, tiap jalur selesai,
 dan babak sepia. Periksa: kartu saling tutup, kartu terpotong tepi, teks terbaca di peta terang, wilayah
 yang menyala benar (indeks), jalur tidak memotong daratan. Chrome tidak bisa membuka `file://` dengan path
 yang sangat panjang — kerjakan di folder dengan path pendek.
 
 ## Jebakan
 
-| Gejala | Sebab | Obat |
-|---|---|---|
-| Peta kosong saat dibuka lewat klik dua kali | WebGL menolak gambar lokal di `file://` | citra + topeng lewat `aset/tekstur.js` (data URI) |
-| Wilayah yang menyala salah/acak | nilai topeng berubah karena konversi warna/filter | `UNPACK_COLORSPACE_CONVERSION_WEBGL = NONE`, `NEAREST`, indeks × 4 |
-| Tepi sorotan berkedip/bocor | turunan dihitung setelah `discard` | hitung `dFdx/dFdy` dan sampel tekstur sebelum `discard` |
-| Sepia terlihat cokelat berlumpur | ujung gelap sepia terlalu gelap | laut cokelat sedang, darat krem (ujung gelap diangkat) |
-| Jalur hilang di peta terang | garis terang di atas latar terang | lapis bawah gelap di bawah garis |
-| Kartu menutupi benda/pin lain | sisi/tangkai bawaan | atur `sisi` dan `stem` per pin |
-| Benda tertutup efek layar | jangkar di lapisan HUD, efek di atasnya | `lapis: layar` |
-| Kartu terpotong tepi saat bola berputar | pin masih tampil saat diputar ke tepi | keluarkan pin sebelum putaran |
-| Ikon kota saling tumpuk | terlalu rapat untuk zoom itu | sebar kota atau zoom lebih dekat |
-| Tepi peta/kutub terlihat | zoom datar terlalu jauh | skala dunia pakai bola |
-| Citra kota buram | batas resolusi citra (±500 m) | gaya jurnalisme foto untuk tingkat kota |
-| Lapisan detail tidak muncul | kotak melewati garis 180° | pecah atau geser kotaknya |
+| Gejala                                      | Sebab                                             | Obat                                                               |
+| ------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------ |
+| Peta kosong saat dibuka lewat klik dua kali | WebGL menolak gambar lokal di `file://`           | citra + topeng lewat `aset/tekstur.js` (data URI)                  |
+| Wilayah yang menyala salah/acak             | nilai topeng berubah karena konversi warna/filter | `UNPACK_COLORSPACE_CONVERSION_WEBGL = NONE`, `NEAREST`, indeks × 4 |
+| Tepi sorotan berkedip/bocor                 | turunan dihitung setelah `discard`                | hitung `dFdx/dFdy` dan sampel tekstur sebelum `discard`            |
+| Sepia terlihat cokelat berlumpur            | ujung gelap sepia terlalu gelap                   | laut cokelat sedang, darat krem (ujung gelap diangkat)             |
+| Jalur hilang di peta terang                 | garis terang di atas latar terang                 | lapis bawah gelap di bawah garis                                   |
+| Kartu menutupi benda/pin lain               | sisi/tangkai bawaan                               | atur `sisi` dan `stem` per pin                                     |
+| Benda tertutup efek layar                   | jangkar di lapisan HUD, efek di atasnya           | `lapis: layar`                                                     |
+| Kartu terpotong tepi saat bola berputar     | pin masih tampil saat diputar ke tepi             | keluarkan pin sebelum putaran                                      |
+| Ikon kota saling tumpuk                     | terlalu rapat untuk zoom itu                      | sebar kota atau zoom lebih dekat                                   |
+| Tepi peta/kutub terlihat                    | zoom datar terlalu jauh                           | skala dunia pakai bola                                             |
+| Citra kota buram                            | batas resolusi citra (±500 m)                     | gaya jurnalisme foto untuk tingkat kota                            |
+| Lapisan detail tidak muncul                 | kotak melewati garis 180°                         | pecah atau geser kotaknya                                          |

@@ -4,12 +4,12 @@ Panduan `assets/starter-explainer-panggung-lentur.html`: **bawaan untuk semua ka
 tokoh**. Aturan umum gaya panggung (satu panggung per adegan, nol caption, palet cerah) tetap di
 `kartun-panggung.md`; berkas ini mengatur apa yang membuatnya bergerak seperti animasi 2D buatan tangan.
 
-| Kebutuhan | Starter |
-|---|---|
-| Kartun bertokoh, makhluk kecil, akting, lelucon | **`starter-explainer-panggung-lentur.html`** |
-| Sama, tapi tokohnya dari generator gambar (bertekstur) | `starter-explainer-panggung-lentur-gambar.html`, lihat "Tokoh gambar" di bawah |
-| Tokoh generator gambar + daftar shot dan depth of field | `starter-explainer-panggung-raster.html` + aturan gerak di bawah |
-| Harus jadi After Effects lewat ekspor JSX | `starter-explainer-panggung.html` (SVG/GSAP; canvas tidak ikut terekspor) |
+| Kebutuhan                                               | Starter                                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Kartun bertokoh, makhluk kecil, akting, lelucon         | **`starter-explainer-panggung-lentur.html`**                                   |
+| Sama, tapi tokohnya dari generator gambar (bertekstur)  | `starter-explainer-panggung-lentur-gambar.html`, lihat "Tokoh gambar" di bawah |
+| Tokoh generator gambar + daftar shot dan depth of field | `starter-explainer-panggung-raster.html` + aturan gerak di bawah               |
+| Harus jadi After Effects lewat ekspor JSX               | `starter-explainer-panggung.html` (SVG/GSAP; canvas tidak ikut terekspor)      |
 
 Isi starter: satu berkas Canvas 2D, tanpa pustaka, tanpa aset, ±60 fps. Bagian 1–6 dan 8 adalah mesin yang
 dipakai ulang; **bagian 7 (cerita) diganti seluruhnya**. Jangan menyisakan taman, balon, atau dua tokoh demo
@@ -17,15 +17,15 @@ kecuali memang itu ceritanya. Tokoh, warna, benda, dan panggung diturunkan dari 
 
 ## Kenapa kartun terlihat kaku, dan obatnya
 
-| Penyebab kaku | Obat di mesin ini |
-|---|---|
-| Semua bagian mulai dan berhenti bersamaan | **Selisih waktu.** Mata mendahului kepala ±0,1 dtk, kepala mendahului badan 0,05–0,08 dtk, rambut dan kain menyusul lewat pegas |
-| Gerak lurus dari A ke B lalu berhenti mati | Tiap kanal lewat **pegas** (`f` 2,4–6 Hz, `z` .4–.6): lewat sedikit, lalu tenang |
-| Tidak ada ancang-ancang | Aksi besar didahului gerak berlawanan ±0,2 dtk: jongkok sebelum lompat, menarik napas sebelum bersin |
-| Tubuh seperti papan | Squash & stretch yang menjaga volume: `sq` badan ±.05–.19, `hs` kepala ±.07–.12 |
-| Tangan bergerak di garis lurus | Y berangkat lebih dulu, X menyusul 0,03 dtk, jadi jalurnya melengkung |
-| Diam = beku | Napas, ayunan kecil, dan kedip tak teratur selalu jalan. Jangan matikan |
-| Kejadian beruntun tanpa jeda | Sesudah kejadian besar **tahan 0,3–0,6 dtk**; tatapan datar ke penonton membuat leluconnya kena |
+| Penyebab kaku                              | Obat di mesin ini                                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Semua bagian mulai dan berhenti bersamaan  | **Selisih waktu.** Mata mendahului kepala ±0,1 dtk, kepala mendahului badan 0,05–0,08 dtk, rambut dan kain menyusul lewat pegas |
+| Gerak lurus dari A ke B lalu berhenti mati | Tiap kanal lewat **pegas** (`f` 2,4–6 Hz, `z` .4–.6): lewat sedikit, lalu tenang                                                |
+| Tidak ada ancang-ancang                    | Aksi besar didahului gerak berlawanan ±0,2 dtk: jongkok sebelum lompat, menarik napas sebelum bersin                            |
+| Tubuh seperti papan                        | Squash & stretch yang menjaga volume: `sq` badan ±.05–.19, `hs` kepala ±.07–.12                                                 |
+| Tangan bergerak di garis lurus             | Y berangkat lebih dulu, X menyusul 0,03 dtk, jadi jalurnya melengkung                                                           |
+| Diam = beku                                | Napas, ayunan kecil, dan kedip tak teratur selalu jalan. Jangan matikan                                                         |
+| Kejadian beruntun tanpa jeda               | Sesudah kejadian besar **tahan 0,3–0,6 dtk**; tatapan datar ke penonton membuat leluconnya kena                                 |
 
 Aksi yang meledak punya perbandingan yang jelas: ancang-ancang lama, ledakan sangat cepat (0,05–0,07 dtk),
 pulih sedang (0,3–0,4 dtk). Kalau ketiganya sama panjang, hasilnya lembek.
@@ -34,13 +34,18 @@ pulih sedang (0,3–0,4 dtk). Kalau ketiganya sama panjang, hasilnya lembek.
 
 ```js
 const ibu = tokoh('ibu', {
-  x: 1200, lantai: 900, s: .74, benih: 8,                      // benih = napas & kedip yang berbeda tiap tokoh
-  ukur: { kaki: 362, badan: 224, kepala: .9, bahu: .93 },       // anak: kaki 286, badan 196, kepala 1
+  x: 1200,
+  lantai: 900,
+  s: 0.74,
+  benih: 8, // benih = napas & kedip yang berbeda tiap tokoh
+  ukur: { kaki: 362, badan: 224, kepala: 0.9, bahu: 0.93 }, // anak: kaki 286, badan 196, kepala 1
   gaya: { model: 'hijab', kulit: '#E3AE80', baju: '#FFF1D6', lengan: 'panjang', bawah: 'rok' },
-  awal: { yaw: -.4 },                                           // keadaan sebelum detik 0
-  main: a => { a.toleh(.6, -.5).lambai(1, 1.0, 2.4).jalan(3, 4.6, 700).jempol(1, 5); },
+  awal: { yaw: -0.4 }, // keadaan sebelum detik 0
+  main: a => {
+    a.toleh(0.6, -0.5).lambai(1, 1.0, 2.4).jalan(3, 4.6, 700).jempol(1, 5);
+  },
 });
-ibu.gambar(t);      // di dalam layer(cam, 1, …)
+ibu.gambar(t); // di dalam layer(cam, 1, …)
 ```
 
 - `model`: `jabrik` `belah` `bob` `kuncir` `keriting` `hijab`. `bawah`: `pendek` `panjang` `rok`. `motif`: `polos` `garis` `saku`. `kacamata`: warna.
@@ -53,12 +58,12 @@ ibu.gambar(t);      // di dalam layer(cam, 1, …)
 Kepala boleh besar, tapi badan, lengan, dan kaki harus terbaca sebagai manusia. Lengan yang lebih panjang dari kaki adalah
 kesalahan yang paling cepat terlihat aneh.
 
-| Bagian | Ukuran |
-|---|---|
-| Kaki : badan | dewasa ±1,6 : 1, anak ±1,45 : 1 |
-| Bahu → pergelangan | .88 × badan, dihitung mesin. Pergelangan jatuh di pinggul |
-| Ujung jari saat menggantung | paha atas, tidak pernah sampai lutut |
-| Lengan + tangan | selalu lebih pendek dari kaki; `ukur.kaki` yang terlalu kecil dinaikkan mesin |
+| Bagian                      | Ukuran                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| Kaki : badan                | dewasa ±1,6 : 1, anak ±1,45 : 1                                               |
+| Bahu → pergelangan          | .88 × badan, dihitung mesin. Pergelangan jatuh di pinggul                     |
+| Ujung jari saat menggantung | paha atas, tidak pernah sampai lutut                                          |
+| Lengan + tangan             | selalu lebih pendek dari kaki; `ukur.kaki` yang terlalu kecil dinaikkan mesin |
 
 Jadi cukup atur `kaki` dan `badan` (satuan lokal), lalu `kepala`, `bahu`, `lengan`, dan `tangan` sebagai pengali bila perlu.
 
@@ -66,18 +71,18 @@ Jadi cukup atur `kaki` dan `badan` (satuan lokal), lalu `kepala`, `bahu`, `lenga
 
 Satu aksi menulis ke banyak kanal dengan selisih waktu yang benar. Semua bisa dirangkai dan ditumpuk.
 
-| Aksi | Untuk |
-|---|---|
-| `lihat(t, x, y)` `toleh(t, yaw, pitch)` | arah mata saja / mata → kepala → badan (−1..1) |
-| `rasa(t, nama)` | `netral senang girang kaget cemas kesal mikir puas sedih tahan bersin bengong` |
-| `angguk` `geleng` `kedip` | ya, tidak, kedip tambahan |
-| `kaget(t, kuat, arah)` `lega(t)` `jongkok(t)` | reaksi seluruh badan |
-| `tangan(sisi, t, [x, y], pose)` `lepas(sisi, t)` | gerak tangan bebas / kembali menggantung |
-| `tunjuk(sisi, t, [x, y])` `jempol` `lambai(sisi, t0, t1)` `pikir` `dekap` `girang` | gestur jadi |
-| `jalan(t0, t1, x)` `lompat(t, tinggi)` `angkat(t0, t1, fn)` | kaki menapak, melompat, mengambang |
-| `bicara(t0, t1)` | mulut mengikuti VO; **hanya bila tokoh itu yang bicara**, bukan saat narator bicara |
-| `pegang(sisi, t0, t1, fn)` | tangan menempel ke titik dunia `fn(t)` yang bergerak |
-| `kunci(kanal, [t, nilai, durasi, ancang])` | akting khusus; tulis beberapa kanal dengan selisih, bukan satu |
+| Aksi                                                                               | Untuk                                                                               |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `lihat(t, x, y)` `toleh(t, yaw, pitch)`                                            | arah mata saja / mata → kepala → badan (−1..1)                                      |
+| `rasa(t, nama)`                                                                    | `netral senang girang kaget cemas kesal mikir puas sedih tahan bersin bengong`      |
+| `angguk` `geleng` `kedip`                                                          | ya, tidak, kedip tambahan                                                           |
+| `kaget(t, kuat, arah)` `lega(t)` `jongkok(t)`                                      | reaksi seluruh badan                                                                |
+| `tangan(sisi, t, [x, y], pose)` `lepas(sisi, t)`                                   | gerak tangan bebas / kembali menggantung                                            |
+| `tunjuk(sisi, t, [x, y])` `jempol` `lambai(sisi, t0, t1)` `pikir` `dekap` `girang` | gestur jadi                                                                         |
+| `jalan(t0, t1, x)` `lompat(t, tinggi)` `angkat(t0, t1, fn)`                        | kaki menapak, melompat, mengambang                                                  |
+| `bicara(t0, t1)`                                                                   | mulut mengikuti VO; **hanya bila tokoh itu yang bicara**, bukan saat narator bicara |
+| `pegang(sisi, t0, t1, fn)`                                                         | tangan menempel ke titik dunia `fn(t)` yang bergerak                                |
+| `kunci(kanal, [t, nilai, durasi, ancang])`                                         | akting khusus; tulis beberapa kanal dengan selisih, bukan satu                      |
 
 Akting khusus (bersin di demo) disusun dari `kunci`: `pitch`, `hy`, `sq`, `lean`, `naik`, `mo`, `lid`, `brow`.
 Kalau sebuah aksi akan dipakai lebih dari sekali, jadikan fungsi di `sutradara()`.
@@ -122,19 +127,27 @@ data, ide. `nyala` (lancip), `bulat`, `gempal`. Beri tiap kubu bentuk dan ukuran
 tanpa teks. Kaki kecilnya berlari sendiri saat `jalan: 1` dan `x` berubah.
 
 **Personifikasi harus menjelaskan sebabnya**, bukan sekadar lucu. Demo: udara berat dan helium ringan di
-jungkat-jungkit, sehingga penonton melihat *kenapa* balon naik.
+jungkat-jungkit, sehingga penonton melihat _kenapa_ balon naik.
 
 ## Kamera
 
 ```js
-const kam = kamera([420, 575, 1.24],                    // awal: x, y, zoom
-  [[2.9, 950, 556, 1.2, .7], [3.45, 930, 478, 1.72, 1]], // [t, x, y, zoom, durasi]
-  { ikuti: [[0, 3.3, t => [anak.X(t), 575], { depan: .3, dx: 120, ky: 0 }]],
-    guncang: [[4.57, 13, 7]], tukik: [7.95, 8.9, t => pusatBalon(t), { kuat: 3.3 }] });
+const kam = kamera(
+  [420, 575, 1.24], // awal: x, y, zoom
+  [
+    [2.9, 950, 556, 1.2, 0.7],
+    [3.45, 930, 478, 1.72, 1],
+  ], // [t, x, y, zoom, durasi]
+  {
+    ikuti: [[0, 3.3, t => [anak.X(t), 575], { depan: 0.3, dx: 120, ky: 0 }]],
+    guncang: [[4.57, 13, 7]],
+    tukik: [7.95, 8.9, t => pusatBalon(t), { kuat: 3.3 }],
+  },
+);
 ```
 
 - Geser dan zoom dikunci ke satu titik tetap, lalu dihaluskan pegas. Berangkat dan berhentinya tidak pernah mendadak.
-- **Kamera punya alasan.** Mendekat *sebelum* ekspresi penting, terlempar mundur saat ledakan, mengejar benda yang pergi.
+- **Kamera punya alasan.** Mendekat _sebelum_ ekspresi penting, terlempar mundur saat ledakan, mengejar benda yang pergi.
 - `ikuti` memandang ke depan (`depan` ±.25 dtk) dan memberi ruang di arah gerak (`dx`).
 - `guncang` hanya di benturan: 5–9 px kecil, 13 px sedang, 22 px untuk puncak cerita. Satu puncak per video.
 - Semua digambar di dalam `layer(cam, kedalaman, pusat, fn)`: langit .12, awan .3, bukit .42, pepohonan .62–.84,
@@ -143,11 +156,11 @@ const kam = kamera([420, 575, 1.24],                    // awal: x, y, zoom
 
 ## Transisi: dibawa benda, bukan potongan
 
-| Cara | Kapan |
-|---|---|
+| Cara                                       | Kapan                                                                                                     |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
 | `tukik` + `tembus(t, T, [warna benda, …])` | masuk **ke dalam** sesuatu: mulut, balon, layar, sel. Warna pertama harus sama dengan benda yang ditembus |
-| `tutup(t, T, warna, arah)` | awan, air, asap, dedaunan menggulung menutup layar; panggung diganti tepat di `T` |
-| mengikuti benda | kamera mengejar pulsa, paket, atau tetes sampai ke tempat berikutnya |
+| `tutup(t, T, warna, arah)`                 | awan, air, asap, dedaunan menggulung menutup layar; panggung diganti tepat di `T`                         |
+| mengikuti benda                            | kamera mengejar pulsa, paket, atau tetes sampai ke tempat berikutnya                                      |
 
 Cari benda di cerita yang wajar membawa penonton ke adegan berikutnya, baru pilih caranya. Kembali ke tempat awal
 di akhir lebih kuat daripada adegan baru, asal ada akibat yang berubah.
@@ -159,16 +172,10 @@ konstanta yang sama untuk akting, kamera, dan `CUE`. Menggeser satu angka mengge
 
 1. **VO.** Buat per kalimat (TTS apa pun), beri jeda 0,25–0,5 dtk, gabungkan jadi satu berkas, isi `<audio id="vo">`.
    Waktu tiap kata diambil dari Whisper; aksi utama jatuh di kata kuncinya atau 0,1 dtk sebelumnya.
-   Tokoh yang berbicara: `python scripts/sfx.py amplop vo.mp3 amplop.js`, lalu tempel isinya sebelum bagian 4.
+   _(Catatan: skrip helper `scripts/sfx.py` dan `scripts/kanvas.mjs` tidak disertakan di repo ini; untuk tokoh yang berbicara, siapkan amplop audio sendiri sebelum bagian 4.)_
 2. **CUE.** Daftar di akhir bagian 7. `t` = saat kejadian terlihat. `pan` dari posisi di layar. Langkah diambil dari
    `tokoh.langkah`, bukan ditulis tangan.
-3. **Buat treknya:**
-
-```
-node scripts/kanvas.mjs cue index.html sfx.json
-python scripts/sfx.py campur sfx.json audio/sfx.wav --redam audio/vo.mp3
-python scripts/sfx.py ukur sfx.json audio/sfx.wav audio/vo.mp3
-```
+3. **Trek suara (opsional):** campur SFX dan VO dengan peredaman saat VO berbicara.
 
 - Yang diberi suara: benturan, lompatan, benda muncul, tangan menangkap, transisi, reaksi lucu. Kira-kira 1–2 per detik.
   Kedip, napas, dan gerak tangan kecil dibiarkan senyap.
@@ -180,12 +187,7 @@ python scripts/sfx.py ukur sfx.json audio/sfx.wav audio/vo.mp3
 
 ## Periksa sebelum menyerahkan
 
-```
-node scripts/kanvas.mjs lembar   index.html lembar.jpg 4 640 0:19:1.2
-node scripts/kanvas.mjs dekat    index.html tangan.jpg 6 anak:tangan:4.6:1 anak:kepala:5.6 ibu:kaki:15.9:-1
-node scripts/kanvas.mjs lompatan index.html
-node scripts/kanvas.mjs mp4      index.html hasil.mp4 60 audio/campuran.wav
-```
+Periksa visual di browser dengan `?debug=1` (panel scrub, kecepatan 0,25× bila perlu) pada detik-detik kunci:
 
 1. **Badan penuh saat berdiri diam** (`tokoh:badan:detik`): lengan + tangan lebih pendek dari kaki, tidak ada bulatan di bahu, jempol di sisi badan.
 2. **Tangan dari dekat di setiap pose**, termasuk 2–3 frame di tengah pergantian pose. Lembar kontak kecil menyembunyikan jari yang rusak.
@@ -212,12 +214,12 @@ Pilihan di samping tokoh vektor, **bukan bawaan**. Mesin, aksi, kamera, dan cara
 hanya gambarnya. Mulai dari `assets/starter-explainer-panggung-lentur-gambar.html` (salin bersama
 `assets/contoh-tokoh/lentur/tokoh-gambar.js`, lalu sesuaikan `src`-nya).
 
-| | Tokoh vektor (bawaan) | Tokoh gambar |
-|---|---|---|
-| Rupa | datar, bersih, menyatu dengan panggung kode | bertekstur: rambut, kain, sepatu berdetail |
-| Tokoh baru | beberapa baris `gaya` | 1 gambar acuan + 3 lembar per tokoh, lalu dipotong dan dicek |
-| Ganti baju/warna | satu nilai warna | buat ulang lembarnya |
-| Pilih bila | banyak tokoh, figuran, waktu pendek | satu sampai tiga tokoh utama yang sering tampil dekat |
+|                  | Tokoh vektor (bawaan)                       | Tokoh gambar                                                 |
+| ---------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| Rupa             | datar, bersih, menyatu dengan panggung kode | bertekstur: rambut, kain, sepatu berdetail                   |
+| Tokoh baru       | beberapa baris `gaya`                       | 1 gambar acuan + 3 lembar per tokoh, lalu dipotong dan dicek |
+| Ganti baju/warna | satu nilai warna                            | buat ulang lembarnya                                         |
+| Pilih bila       | banyak tokoh, figuran, waktu pendek         | satu sampai tiga tokoh utama yang sering tampil dekat        |
 
 Jangan mencampur keduanya dalam satu panggung. Panggung datar di belakang tokoh bertekstur juga terlihat tidak sekelas: beri
 panggungnya butir dan bayangan lembut, atau pakai latar gambar dengan gaya lukis yang sama.
@@ -228,7 +230,7 @@ Butuh generator gambar yang bisa menerima gambar acuan dan menghasilkan **latar 
 `2k`, `3:2`, `background transparent`). Beri tahu user perkiraan biayanya sebelum mulai. Urutannya:
 
 1. **Acuan** (1:1, latar polos): semua tokoh berdiri tegak menghadap depan, lengan menggantung. Tulis proporsinya di prompt:
-   *arms clearly shorter than legs, wrists at hip height, thumbs toward the body, five well-formed fingers, no outlines*.
+   _arms clearly shorter than legs, wrists at hip height, thumbs toward the body, five well-formed fingers, no outlines_.
    Minta user menyetujui rupa tokohnya di tahap ini; sesudahnya setiap perubahan berarti membuat ulang semua lembar.
 2. **Lembar badan** per tokoh, acuan = gambar 1.
 3. **Lembar lengan** per tokoh: tujuh lengan lurus, hanya tangannya yang berbeda. Acuan = `contoh-tokoh/lentur/anak-lengan.webp`
@@ -272,16 +274,26 @@ di kiri, muka benar-benar polos. Yang gagal dibuat ulang; menambal di kode selal
 
 ### 2. Potong
 
-```bash
-python scripts/potong-tokoh.py tokoh.json          # -> tokoh-gambar.js, potongan/, periksa.jpg
-```
+Potong tiap lembar menjadi potongan transparan terpisah, lalu siapkan metadata ukuran dan warna kulit (contoh jadi: `assets/contoh-tokoh/lentur/tokoh.json` dan `assets/contoh-tokoh/lentur/tokoh-gambar.js`). _(Skrip `scripts/potong-tokoh.py` tidak disertakan di repo ini.)_
 
-`tokoh.json` (contoh jadi: `assets/contoh-tokoh/lentur/tokoh.json`; pilihan lengkap di kepala skrip):
+`tokoh.json`:
 
 ```json
-{ "budi": { "dasar": "anak",   "badan": "budi-badan.png", "lengan": ["budi-lengan.png", "budi-telapak.png"] },
-  "sari": { "dasar": "dewasa", "badan": "sari-badan.png", "lengan": ["sari-lengan.png", "sari-telapak.png"],
-            "kepala": "kerudung", "bawah": "rok", "lengan_baju": "panjang" } }
+{
+  "budi": {
+    "dasar": "anak",
+    "badan": "budi-badan.png",
+    "lengan": ["budi-lengan.png", "budi-telapak.png"]
+  },
+  "sari": {
+    "dasar": "dewasa",
+    "badan": "sari-badan.png",
+    "lengan": ["sari-lengan.png", "sari-telapak.png"],
+    "kepala": "kerudung",
+    "bawah": "rok",
+    "lengan_baju": "panjang"
+  }
+}
 ```
 
 Skripnya mengukur dagu, telinga, manset, pergelangan, dan lebar dada, meluruskan sumbu lengan, menyamakan warna kulit antar-lembar,
@@ -291,12 +303,21 @@ biru = sendi. Garis pergelangan harus jatuh di bagian lengan yang paling ramping
 ### 3. Pakai
 
 ```js
-const budi = tokoh('budi', { x: 600, lantai: 900, s: .735, benih: 3, ...TOKOH_GAMBAR.budi, main: a => { a.lambai(1, .5, 2); } });
+const budi = tokoh('budi', {
+  x: 600,
+  lantai: 900,
+  s: 0.735,
+  benih: 3,
+  ...TOKOH_GAMBAR.budi,
+  main: a => {
+    a.lambai(1, 0.5, 2);
+  },
+});
 // menyetel satu angka saja: ukur: { ...TOKOH_GAMBAR.budi.ukur, mata: 62 }
 ```
 
 Yang biasanya perlu disetel: `mata` (jarak mata dari tengah), `leher` (negatif = kepala turun), `bahuY` (bahu naik/turun), `s`.
-Untuk diserahkan sebagai satu berkas: `python scripts/potong-tokoh.py tanam index.html satu.html`.
+Untuk diserahkan sebagai satu berkas, tanamkan gambar potongan langsung ke dalam `index.html` sebagai data URI.
 
 ### Aturan yang membuat sambungannya hilang
 

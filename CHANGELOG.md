@@ -3,6 +3,7 @@
 ## 1.53.1 — 2026-12-24
 
 **Kartun panggung bertokoh dibuat ulang supaya tidak kaku ("kartun lentur").**
+
 - **Starter baru `starter-explainer-panggung-lentur.html`** (Canvas 2D, satu berkas, tanpa pustaka), sekarang bawaan untuk
   kartun panggung yang punya tokoh. Tokoh badan penuh lewat `tokoh()`: 6 model rambut termasuk hijab, 3 bawahan, proporsi
   bebas. Aksi siap pakai (`toleh`, `kaget`, `tunjuk`, `jalan`, `lompat`, `pegang`, `bicara`, …) menulis banyak kanal dengan
@@ -34,6 +35,7 @@ memudar. Starter raster: keempat lapis (`#scene`, `#LY`, `#LF`, `#LN`) kini over
 ## 1.53.0 — 2026-11-05
 
 **Kartu angka milik channel sendiri + efek transisi di sebagian perpindahan (kartun panggung).**
+
 - `kartu()` di starter berbentuk label harga krem yang tergantung di tali, jatuh lalu berayun (bandul teredam), dengan
   label kapital di atas perforasi titik-titik, angka berwarna aksen yang menghitung naik, dan sumber kecil. Warna bisa
   diatur (`paper`, `labelColor`, `numColor`). Aturannya: dari acuan mana pun ambil metodenya, bukan wujud, warna, atau
@@ -184,6 +186,7 @@ gambar direncanakan di rancangan.
 ## 1.40.0 — 2026-09-23
 
 **Zoom tidak lagi terasa "geser dulu baru zoom"** (kartun panggung dan rig kamera umum):
+
 - `cam()` di `starter-explainer-panggung.html` menjadi zoom murni di sekitar titik tetap dengan skala
   logaritmik. Titik tetap dijepit ke area aman layar, ada `pan=true` untuk pindah subjek, dan `camSet()`
   untuk lompatan. Titik awal dilacak di JS supaya tetap deterministik.
@@ -194,6 +197,7 @@ gambar direncanakan di rancangan.
 
 **Rig tokoh kartun panggung diperbaiki** (`starter-explainer-panggung.html`,
 `kartun-panggung.md` Hukum 4):
+
 - **Kepala tidak lagi terpisah dari leher:** sendi kepala -160 → -142, jadi dagu vektor menumpuk ke leher.
   Offset kepala raster disesuaikan (`-cy*hs-4`) supaya dagunya tetap di tempat lama.
 - **Rambut tidak lagi turun / botak:** siluet rambut lebih tinggi dan lebih lebar daripada kulit kepala.
@@ -203,6 +207,7 @@ gambar direncanakan di rancangan.
 ## 1.38.0 — 2026-09-22
 
 **Kepadatan, bentuk caption, dan ritme edit talking head.**
+
 - **Kepadatan versi pertama:** tabel jumlah per menit (teks penekanan 6–10, objek di belakang orang
   3–5 sebagai bawaan bila kamera diam, b-roll 2–4, zoom 4–7, light leak 1–3, caption tiga bentuk)
   dihitung di rancangan dan sebelum menyerahkan, supaya versi pertama tidak tipis.
@@ -223,6 +228,7 @@ gambar direncanakan di rancangan.
 **Zoom halus menggantikan cut zoom.** Penekanan pada rekaman kini berupa perpindahan ukuran shot
 0,4–0,6 detik dengan ease in-out, dimulai di jeda awal kalimat yang ditekankan lalu diam sepanjang
 kalimat itu. Potongan seketika terasa seperti glitch; cut zoom tetap tersedia bila user memintanya.
+
 - Diuji per frame: zoom pendek dengan ease pada lapisan video mulus (skala tanpa loncatan, video maju
   tepat satu frame per frame). Getar datang dari napas/goyang kamera, zoom yang merayap berdetik-detik,
   atau video yang tidak benar-benar ter-seek — bukan dari zoom pendek.
@@ -243,6 +249,7 @@ yang sangat panjang boleh dibagi di jeda napas.
 ## 1.35.0 — 2026-09-22
 
 **Perbaikan dari uji di agen lain.**
+
 - **Frame potongan bersih:** blur tidak dipakai di mode talking head — tidak pada cut zoom, caption,
   atau teks penekanan. Caption yang masuk dengan motion blur tepat di frame cut zoom membuat
   potongannya terlihat seperti glitch; blur berarah di `techniques.md` §2 hanya untuk tipografi
@@ -259,6 +266,7 @@ yang sangat panjang boleh dibagi di jeda napas.
 
 **Objek di belakang orang.** Gambar atau teks diletakkan di antara dinding dan orangnya: video utama →
 objek → potongan orang ber-alpha → caption, tiga lapisan pertama di dalam satu rig kamera.
+
 - `scripts/pisah-subjek.py`: potongan orang dari rentang tertentu lewat Robust Video Matting (GPL-3.0,
   dipasang user via torch hub, tidak dibundel), dengan pemanasan frame dan pratinjau tepi; keluaran
   WebM VP9 ber-alpha yang mulai tepat di detik rentangnya.
@@ -297,12 +305,14 @@ persegi di belakang kata, kontras jenis huruf, warna isi/gradien, garis tepi, uk
 kapital — dengan alasan tertulis di rancangan. Starter tidak lagi memakai gradien sebagai bawaan.
 Larangan kotak latar berlaku untuk seluruh baris caption; blok di belakang satu kata kunci adalah
 penanda kata dan tetap boleh.
+
 - Caption tanpa outline kecuali diminta; keterbacaan dari warna yang kontras + bayangan lembut.
 - Caption bawah dan teks penekanan (mis. di samping kepala) memakai satu gaya yang sama.
 
 ## 1.31.0 — 2026-09-22
 
 **Edit talking head punya dua gerbang.**
+
 - Rancangan dulu: setelah transkrip dan peta ketukan, berhenti dan kirim rancangan ke user —
   transkrip lengkap per kalimat (kata meragukan ditandai), perlakuan tiap kalimat, palet dan asalnya,
   sumber data. Lanjut hanya setelah disetujui; koreksi transkrip masuk ke `WORDS` lebih dulu.
@@ -317,6 +327,7 @@ kata kunci bergradien memakai `drop-shadow`.
 ## 1.30.1 — 2026-09-22
 
 **Perbaikan dari uji rekaman landscape.**
+
 - `potong-jeda.py`: rantai filter antarsegmen tidak dipisah `;`, sehingga ffmpeg menolak seluruh
   grafik begitu ada lebih dari satu potongan. Keluaran kini juga dikunci ke fps sumber (CFR).
 - `palet-dari-rekaman.py`: pakaian berwarna redup (sage, abu kebiruan) sebelumnya tersaring dan aksen
@@ -327,6 +338,7 @@ kata kunci bergradien memakai `drop-shadow`.
 
 **Warna lahir dari rekaman, bukan dari kebiasaan.** Starter talking head memang netral, tetapi tanpa
 brand AI kembali ke palet kebiasaannya sendiri, sehingga video yang berbeda keluar dengan warna sama.
+
 - `scripts/palet-dari-rekaman.py`: mengukur terang ruangan dari latar (sepertiga atas + pita tepi,
   bukan seluruh frame — baju gelap tidak ikut menyeret), mengambil netral latar sebagai dasar panel,
   dan mencari aksen dari benda yang terlihat di frame dengan kulit dikecualikan. Kontras aksen dijaga
@@ -339,6 +351,7 @@ brand AI kembali ke palet kebiasaannya sendiri, sehingga video yang berbeda kelu
 
 **Terang panel b-roll disamakan dengan terang rekaman.** Rekaman terang yang dipotong ke panel gelap
 membuat layar berkedip tiap potongan; mata penonton menyesuaikan dua kali per b-roll.
+
 - Palet panel **dipisah** dari palet caption: caption hidup di atas rekaman, panel di atas latarnya
   sendiri. Dua kelompok token di `:root`, dan token caption tidak dipakai di dalam panel.
 - Susunan peran untuk panel: latar, tinta (angka besar & garis bentuk), tinta samar (rangka & bagian
@@ -347,6 +360,7 @@ membuat layar berkedip tiap potongan; mata penonton menyesuaikan dua kali per b-
 
 **Daftar tanda "rasa slide" pada panel, semuanya dilarang:** label di sudut atas, penomoran bab,
 garis pembingkai, baris kaki yang tetap di dasar frame, dan judul panel yang mengulang ucapan.
+
 - Penggantinya: grafiknya sendiri yang jadi judul — angka sebesar sepertiga tinggi frame, label
   pendek menempel pada bentuk yang dijelaskan, dan kata penting ditandai sapuan aksen di bawah kata.
 - Keterangan sumber tetap boleh, tapi menempel di bawah kartu tangkapan layar seperti keterangan
@@ -357,6 +371,7 @@ garis pembingkai, baris kaki yang tetap di dasar frame, dan judul panel yang men
 
 **Cut zoom: penekanan lewat potongan, bukan gerakan.** Ukuran shot pada rekaman berpindah seketika di
 kata penekanan lalu diam — satu frame lebar, frame berikutnya sudah dekat.
+
 - Yang dilarang ternyata bukan perubahan ukuran shot-nya, melainkan **zoom yang berjalan**: skala yang
   di-set sekali lalu diam tidak pernah bergetar, karena lapisan video tidak diskalakan ulang tiap frame.
 - Angkanya: 1,08–1,18; kalimat pendek yang jadi pukulan boleh paling dekat; di bawah 1,05 tidak terbaca
@@ -383,6 +398,7 @@ terlihat setara, dan hindari dua huruf yang sama-sama mencolok.
 ## 1.26.0 — 2026-09-21
 
 **Edit talking head: area aman, b-roll bukti, dan pembuka.**
+
 - **Area aman media sosial hanya untuk teks.** Caption diberi ruang 20 % kiri/kanan/bawah karena
   tepi kanan dipakai ikon aplikasi dan tepi bawah dipakai nama akun serta caption; blok teks berhenti
   di atas garis 80 % tinggi frame. **B-roll dan grafik tetap boleh lebar penuh** — gambar yang
@@ -399,6 +415,7 @@ terlihat setara, dan hindari dua huruf yang sama-sama mencolok.
 ## 1.25.0 — 2026-09-21
 
 **Ritme b-roll pada edit talking head.**
+
 - **Jendela b-roll dipatok ke batas kalimat.** Memulai atau menghentikan b-roll di tengah kalimat
   membuat penonton mendengar separuh gagasan di atas grafik dan separuh di atas wajah — terasa
   seperti potongan yang salah. Satu panel menutup satu kalimat utuh (atau dua kalimat yang memang
@@ -415,6 +432,7 @@ terlihat setara, dan hindari dua huruf yang sama-sama mencolok.
 ## 1.24.0 — 2026-09-21
 
 **Edit talking head: b-roll motion graphic jadi utama, rekaman tidak digerakkan.**
+
 - **B-roll dibuat sendiri sebagai motion graphic** memakai perkakas skill ini (angka naik, bar
   terpotong, kotak terisi, diagram alur). Gambar — hasil generate atau milik user — turun jadi
   pilihan kedua: hanya bila bendanya perlu terlihat nyata atau user memintanya. Alasannya teknis:
@@ -431,6 +449,7 @@ terlihat setara, dan hindari dua huruf yang sama-sama mencolok.
 ## 1.23.0 — 2026-09-21
 
 **Edit talking head: empat perbaikan.**
+
 - **Tanpa label sudut / penomoran.** Tag brand yang menetap dan penanda "01/STEP 1" dibuang dari
   starter — di editing video itu tidak dipakai dan hasilnya terasa seperti presentasi.
 - **Gerak kamera pelan dan menerus** (`dolly()`), bukan punch mendadak, dan **tanpa blur**. Whip
@@ -449,6 +468,7 @@ terlihat setara, dan hindari dua huruf yang sama-sama mencolok.
 
 **Mode baru: edit talking head.** Rekaman orang bicara dipakai sebagai lapisan dasar, lalu dihidupkan
 dengan grafis — caption per kata, punch-in tiap kalimat, sisipan, chip, dan b-roll.
+
 - `references/edit-talking-head.md`: urutan kerja yang tidak boleh dibalik (periksa sumber → potong
   jeda → transkrip dari berkas hasil potong → peta ketukan → susun grafis), bahasa edit berangka,
   cara menempatkan grafis tanpa alat pemisah subjek, aturan sumber gambar, dan export beserta audio.
@@ -469,6 +489,7 @@ dengan grafis — caption per kata, punch-in tiap kalimat, sisipan, chip, dan b-
 
 **Garis 2D: suasana dan teks.** Kulit garis 2D dilengkapi lapisan tipis yang membuat frame gelap
 terasa dalam tanpa jadi ramai, plus aturan teks.
+
 - Perkakas baru di starter: `partikel()` (debu/gelembung melayang, deterministik), `permukaan()`
   (garis mendatar tipis), `pijar()` (satu titik cahaya), `sorot()` (kerucut bergradien),
   `pantulan()` (**salinan hidup** benda, jadi ikut bergerak), `gema()` (benda yang sama dibuat besar
@@ -485,6 +506,7 @@ terasa dalam tanpa jadi ramai, plus aturan teks.
 **Kulit baru: garis 2D (line art)** — `references/garis-2d.md` + `assets/starter-garis2d.html`.
 Semua yang tampil adalah garis: benda hanya kontur, beberapa garis dalam, dan satu bagian beraksen,
 di atas latar polos.
+
 - Hukum pertama: **bentuknya adalah benda yang dibicarakan kalimat itu**, dengan uji satu kata benda
   konkret sebelum menulis kode. Kotak/lingkaran/batang polos ditolak; bentuk geometris hanya bahan.
 - Cara menggambar benda dirumuskan tiga lapis: kontur utama, 1–3 garis dalam, dan **bagian penanda**
@@ -499,6 +521,7 @@ di atas latar polos.
 ## 1.19.0 — 2026-09-15
 
 **Ukuran shot — kamera ke elemen** (`references/techniques.md` §3b).
+
 - "Zoom in-out" dirumuskan sebagai pergantian ukuran shot (wide ↔ medium close-up ↔ close-up) ke
   elemen yang sedang bercerita, bukan napas kamera beberapa persen yang hampir tak terlihat.
 - Cara memilih target dan waktu, dua tempo gerak (perpindahan shot dan push pelan saat menahan),
@@ -511,6 +534,7 @@ di atas latar polos.
 ## 1.18.0 — 2026-09-15
 
 **Video sebagai layer footage** — klip video kini bisa dipakai seperti footage di After Effects.
+
 - Semua starter membawa helper `clip(el, {at, in, out, rate, hold})`: isi video mengikuti jam
   timeline (sinkron saat diputar, seek tepat saat scrub/pause), `OPENER.seekFrame(t)` menunggu
   frame klip siap, `OPENER.clipsReady()` untuk menunggu klip termuat.
@@ -530,6 +554,7 @@ di atas latar polos.
 ## 1.17.0 — 2026-09-14
 
 **Palet dan bentuk selalu dari brand user.**
+
 - `opener-konsep.md`: Hukum kerangka #7 menegaskan palet, bentuk flat, dan properti diturunkan
   dari brand user; konsep 17 menurunkan bentuk wadah dari geometri logo dan aksen dari palet
   brand (atau alasan tertulis); checklist.
@@ -538,6 +563,7 @@ di atas latar polos.
 ## 1.16.0 — 2026-09-14
 
 **Contoh konsep bukan naskah.**
+
 - `opener-konsep.md` Hukum kerangka #7: ambil prinsip dan bahasa gerak; pembuka/penutup tidak
   disalin; momen khas ✦ maksimal satu dan wajib ditransformasi; sidik jari beda ≥ 3 dari 5
   elemen dengan contoh sidik jari konsep yang sama.
@@ -549,6 +575,7 @@ di atas latar polos.
 ## 1.15.0 — 2026-09-14
 
 **Foto dalam opener: sumber aset, persiapan, animasi** (`references/opener-konsep.md`).
+
 - Sumber foto ditanyakan ke user sebelum membangun: foto user (prioritas), generate lewat
   MCP Higgsfield bila disetujui, atau stok berlisensi; tanpa foto → konsep/gaya render lain.
 - Daftar shot per babak di style brief; alur generate (satu blok gaya, persona konsisten,
@@ -562,6 +589,7 @@ di atas latar polos.
 ## 1.14.0 — 2026-09-14
 
 **Judul dan klaim tidak lagi otomatis bertitik.**
+
 - Penyebab: aturan "tanda baca selalu elemen terpisah = ketukan kalimat", contoh markup dan
   placeholder starter yang bertitik, dan rundown starter yang selalu memanggil `popDot`.
 - Kini default tanpa titik untuk judul, klaim, dan frase pendek; `?` untuk pertanyaan
@@ -569,6 +597,7 @@ di atas latar polos.
   (SKILL.md Hukum #4 + checklist, `techniques.md` §1 aturan 5, `anti-ppt.md`, starter).
 
 **Demo UI tidak statis: kamera boleh mengikuti klik.**
+
 - `techniques.md` §4b: jatah zoom ±1 per video khusus zoom transisi; kamera demo UI tidak
   dihitung.
 - `techniques.md` §8: resep "Kamera mengikuti interaksi UI" (dekati sebelum klik → klik
@@ -580,6 +609,7 @@ di atas latar polos.
 ## 1.13.0 — 2026-09-14
 
 **Konsep opener 19: tur produk berselang klaim** (`references/opener-konsep.md`).
+
 - UI asli dipakai seperti tur dan berhenti berkala di klaim dua ketukan di medan warna brand;
   urutan babak, layout (dua skala UI, belahan layar, diagram kartu), warna (tiga keadaan
   latar yang dipicu UI), dan ritme (berselang UI ↔ klaim, satu hentakan di pembuka).
@@ -592,10 +622,11 @@ di atas latar polos.
 ## 1.12.0 — 2026-09-14
 
 **Grainy gradient + menu gaya render objek** (`references/techniques.md`).
+
 - §7d: grainy gradient — ciri gaya (gradien di bentuk, palet berjauhan, butiran monokrom di
   seluruh frame), resep SVG `feTurbulence` + overlay, butiran hidup deterministik dari `t`,
   varian shader WebGL, tile noise untuk preview, dan jaga-jaga encode (`-crf 10–12
-  -tune grain`, cek banding di MP4).
+-tune grain`, cek banding di MP4).
 - §7e baru: menu gaya render objek (flat, flat + titik, clay, glossy, kaca, isometrik,
   realistis, garis neon, ilustrasi karakter) dengan cara membuatnya di web; satu keluarga
   per video atau pergantian yang dijadikan momen.
@@ -603,6 +634,7 @@ di atas latar polos.
   butiran di MP4.
 
 **Konsep opener 18: menembus bentuk bergradien** (`references/opener-konsep.md`).
+
 - Satu bentuk brand diulang berlapis dan bercahaya; bola cahaya memandu kamera menembus
   lapisan sampai portal dan logo. Urutan babak, layout, warna, ritme.
 - Menu transisi (menembus lubang bentuk, gema bentuk logo, bola pemandu, flat menjadi 3D,
@@ -612,6 +644,7 @@ di atas latar polos.
 ## 1.11.0 — 2026-09-14
 
 **Latar tidak pernah statis; warna latar boleh berganti kapan dibutuhkan.**
+
 - SKILL.md Hukum #5 ditulis ulang: selalu ada gerak latar, dan pergantian warna latar tidak
   lagi dibatasi "hanya bila mood segmen berubah" — boleh untuk ritme brand warna-warni atau
   sebagai akibat aksi di layar, asal punya pemicu terlihat. Style brief mencatat pemicunya;
@@ -621,6 +654,7 @@ di atas latar polos.
 
 **Konsep opener 17: pop flat berfoto** (`references/opener-konsep.md`, arah gaya baru di
 SKILL.md).
+
 - Foto orang potongan + bentuk flat dari logo + medan warna brand bergantian cepat.
 - Urutan babak, layout (dua skala teks, orang 60–100 % tinggi), warna, ritme (±1,2 dtk per
   shot, montase di ketukan), jaga-jaga aset.
@@ -632,6 +666,7 @@ SKILL.md).
 ## 1.10.1 — 2026-09-14
 
 **Animasi UI: yang wajib hanya babak UI hidup** (`references/opener-konsep.md`).
+
 - Kursor persona (kursor + avatar) kini satu variasi opsional; pemicu aksi boleh kursor
   biasa, jari, atau UI yang bereaksi sendiri. Rujukan di `anti-ppt.md` dan
   `techniques.md` §8 ikut disesuaikan.
@@ -642,6 +677,7 @@ SKILL.md).
 
 **Sorotan kata jadi opsional.** Opener tidak lagi otomatis memberi garis bawah/pill pada
 satu kata di setiap kalimat.
+
 - SKILL.md Hukum #4, style brief (baris "penekanan teks"), dan checklist; `techniques.md`
   §1 (menu penekanan kini punya varian `tanpa`, aturan 2 ditulis ulang, pengecualian
   per konsep tidak diperlukan lagi); `anti-ppt.md`; komentar `starter-opener.html`
@@ -651,6 +687,7 @@ satu kata di setiap kalimat.
 
 **Animasi UI untuk app & SaaS + konsep opener 16: ekosistem UI hidup**
 (`references/opener-konsep.md`).
+
 - Opener app/SaaS wajib punya minimal satu babak UI hidup (dirakit, dipakai, menghasilkan),
   bukan screenshot diam — tercatat di checklist SKILL.md, `anti-ppt.md`, dan rujukan
   `techniques.md` §8.
@@ -664,6 +701,7 @@ satu kata di setiap kalimat.
 ## 1.9.0 — 2026-09-14
 
 **Konsep opener 15: klaim → cara → hasil** (`references/opener-konsep.md`).
+
 - Pengumuman fitur yang tenang: siklus klaim pendek → UI asli dipakai kursor → hasil
   mekar dari UI, diulang per fitur, ditutup klaim kualitas, alamat, dan nama produk.
 - Panduan layout (satu sumbu tengah, baris teks ±8 % tinggi frame, UI tanpa bingkai
@@ -679,6 +717,7 @@ satu kata di setiap kalimat.
 ## 1.8.0 — 2026-09-14
 
 **Konsep opener 14: pamer sistem brand** (`references/opener-konsep.md`).
+
 - Untuk peluncuran/rebranding/komunitas: logo, simbol, maskot, stiker, tipografi, dan
   palet diperkenalkan sebagai satu keluarga dalam babak-babak pendek tanpa cut, ditutup
   loop ke frame pembuka.
@@ -696,6 +735,7 @@ satu kata di setiap kalimat.
 
 **Menu konsep opener diperluas dan lebih mudah diturunkan dari brand**
 (`references/opener-konsep.md`).
+
 - Konsep 13 "estafet benda": satu benda pahlawan melewati babak-babak layanan sampai
   tiba; panduan menurunkannya dari brand (peta perjalanan layanan, benda pahlawan, aktor
   dari dunia brand, properti kategori produk, warna brand sebagai benang merah, brand
@@ -712,6 +752,7 @@ satu kata di setiap kalimat.
 **Opener tidak lagi keluar sebagai template** (`references/opener-konsep.md`,
 `assets/starter-opener.html`). Kerangka opener kini dipilih dari menu konsep dan wajib
 berbeda dari opener sebelumnya — bukan hanya kulitnya.
+
 - `opener-konsep.md`: tiga kandidat konsep sebelum rundown, menu 12 konsep, menu
   menyajikan fitur, pembuka, penutup, sidik jari struktur yang wajib berbeda dari
   opener sebelumnya, komponen kanonik paling banyak dua.
@@ -732,6 +773,7 @@ berbeda dari opener sebelumnya — bukan hanya kulitnya.
 (`references/ae-bridge-higgsfield.md`, `scripts/ae/bridge/`). Angka acuan:
 explainer kartun panggung 103 dtk (10 panggung, 20 karakter bersendi, 96 aset) yang
 seluruhnya dikirim sebagai perintah bridge selesai dalam ±67 menit, ±100 panggilan tool AE.
+
 - Batas bridge yang terukur: hanya rectangle/ellipse, tanpa impor SVG, tanpa simpan/
   render, `apply_gradient`/`get_layer_info`/`export_*` tidak boleh di dalam `ae_batch`,
   `ae_reorder_layers` gagal (urutan tumpuk = urutan pembuatan), Lottie hanya untuk
@@ -752,6 +794,7 @@ seluruhnya dikirim sebagai perintah bridge selesai dalam ±67 menit, ±100 pangg
 
 **Gaya keenam explainer: kartun panggung** (`references/kartun-panggung.md`,
 `assets/starter-kartun-panggung.html`, `scripts/kepala-ekspresi.py`).
+
 - Satu panggung per adegan seukuran frame; kamera hanya di dalam panggung, zoom
   1,08–1,95 — **tidak pernah wide**. Satu peta besar yang dijelajahi kamera
   (zoom 0,2–0,7) dihindari: semua bergerak tapi jadi miniatur.
@@ -775,7 +818,6 @@ seluruhnya dikirim sebagai perintah bridge selesai dalam ±67 menit, ±100 pangg
 - Precomp/kamera 3D menjadi pilihan sesuai kebutuhan, bukan default wajib.
 - Revisi file pada path yang sama tanpa menumpuk versi.
 
-
 ## 1.3.0-codex.1 — 2026-09-10
 
 - Penjelasan kesinambungan narasi, beat visual, shot dan pilihan kamera/transisi.
@@ -783,11 +825,11 @@ seluruhnya dikirim sebagai perintah bridge selesai dalam ±67 menit, ±100 pangg
 - Mode adaptasi AE-native yang mempertahankan cerita/timing sambil meningkatkan representasi dan kontrol.
 - Aturan opener yang terlalu kaku dipersempit agar tidak memaksa explainer menjadi pergantian kartu.
 
-
 ## 1.2.0 — 2026-09-10
 
 **Explainer: satu adegan = 3–5 elemen yang menumpuk** (`references/explainer.md`).
 Satu gambar per segmen terasa seperti slideshow.
+
 - Akresi per frasa VO: elemen lama tetap, elemen baru menumpuk; bukti (dokumen ketik + stempel,
   kliping, kartu sumber, blok tanggal) bukan hiasan; pengulangan jadi grid untuk skala; foto →
   dokumen; elemen yang bergerak sendiri (sandi terurai, jarum jam, angka); kamera look kecil
@@ -808,15 +850,16 @@ Satu gambar per segmen terasa seperti slideshow.
 
 **Ekspor ke After Effects** (`references/after-effects.md`, `scripts/ae/`). Diuji di AE 2026
 pada explainer ±80 dtk (6 view, ~1.000 elemen SVG, teks per kata, VO).
-- Pendekatan *bake*: `record.mjs` (puppeteer, headless) atau `server.js` + `sampler.js` (manual)
+
+- Pendekatan _bake_: `record.mjs` (puppeteer, headless) atau `server.js` + `sampler.js` (manual)
   merekam keadaan tiap elemen per 1/30 dtk lewat `OPENER.seek`; `convert.js` memetakan ke layer
   dan keyframe; `ae_build.jsx` membangun comp utama, precomp per view, null per grup, shape layer,
   text layer per kata, gradient lewat Gradient Ramp, audio di 0 s, layer dipotong ke rentang tampil.
 - Dua belas jebakan terdokumentasi, antara lain: `layer.parent = x` mengompensasi transform
   (pakai `setParentWithJump`); keyframe penahan sebelum perubahan tidak boleh dibuang; koordinat
-  >15.000 px tidak dirender (jepit ke frame, skalakan grup 1/10); file data harus ASCII (Latin-1);
-  nilai persen dijepit 0..100; font web tidak terpasang → susun ulang kata di AE dari
-  `sourceRectAtTime`; tab tersembunyi men-throttle timer.
+  > 15.000 px tidak dirender (jepit ke frame, skalakan grup 1/10); file data harus ASCII (Latin-1);
+  > nilai persen dijepit 0..100; font web tidak terpasang → susun ulang kata di AE dari
+  > `sourceRectAtTime`; tab tersembunyi men-throttle timer.
 - Aturan desain agar proyek baru portabel ke AE: dekorasi sebagai SVG (bukan div CSS),
   gradient ≤ 2 stop kecuali rect axis-aligned, koordinat dunia < 15.000 px, tanpa WebGL.
 - Deskripsi skill memuat pemicu "versi After Effects / .aep / jsx".
@@ -826,6 +869,7 @@ pada explainer ±80 dtk (6 view, ~1.000 elemen SVG, teks per kata, VO).
 Skill motion graphic umum untuk agen AI apa pun (format Agent Skills terbuka): opener/promo, bumper/ident, intro/outro, kinetic typography, title/lower third, explainer. Diuji "dingin" (sesi baru tanpa memori) dan dengan agen lain.
 
 **Prinsip & aturan**
+
 - Hukum #1 anti-slide, Hukum #2 deterministik, Hukum #3 gaya lahir dari tema (style brief wajib, tabel delapan arah gaya, referensi hanya menyumbang ritme, proyek berbeda harus berbeda di ≥ 3 dari palet/font/latar/gerak — termasuk bentuk sorotan dan ornamen), Hukum #4 teks hidup & latar tunduk.
 - Larangan struktural yang bisa diperiksa dari kode (bukan section yang di-fade, ada benang merah visual, ≤ 2 tingkat teks, gerak tiap detik, transisi bervariasi, starter yang benar).
 - Transisi dari menu (`techniques.md` §4c) dengan minimal satu berkedalaman 3D; balok/persegi datar menyapu ditolak. Permukaan latar dari menu §7d (gradien/cahaya/tekstur ≥ 2 lapis), flat ditolak. Hukum #3 poin 6 "Bebas berekspresi".
@@ -837,6 +881,7 @@ Skill motion graphic umum untuk agen AI apa pun (format Agent Skills terbuka): o
 - Explainer: satu pertanyaan sebelum mulai (gaya, rasio, durasi, suara), pagar durasi ≤ 90 dtk, penyerahan memuat naskah VO + ajakan merekam, retime ke audio.
 
 **Isi paket**
+
 - Starter opener (arsitektur, bukan gaya: token abu-abu placeholder, semua warna WebGL dari token CSS, blok STYLE BRIEF, contoh pergantian latar gelap → terang) dan lima starter explainer (kartun kolase, jurnalisme visual, katalog putih, sketsa vintage, aksi kontinu).
 - `scripts/snap.mjs` (verifikasi frame kunci), `scripts/export-frames.mjs` (MP4 bila diminta), `scripts/vo-pauses.html` (deteksi jeda VO tanpa ffmpeg), `scripts/serve.py` (opsional).
 - Jebakan terdokumentasi: `tl.pause(t)` menekan callback; `visibility` anak SVG menembus induk; transform SVG via atribut; panggung dipusatkan dengan translate; latar WebGL dengan warna hardcode membawa kulit produk lama.
