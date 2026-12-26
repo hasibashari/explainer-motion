@@ -5,9 +5,8 @@
 
   Yang DIPAKAI ULANG : bagian 1-6 (mesin gerak, kamera & transisi, tangan, sutradara, tokoh, makhluk kecil) dan 8 (pemutar).
   Yang DIGANTI       : bagian 7 (cerita): tokoh, benda, panggung, kamera, transisi, daftar bunyi. Juga DUR dan judul.
-  Suara              : isi src <audio id="vo"> dan <audio id="sfx">. Trek SFX dibuat dari CUE:
-                       node scripts/kanvas.mjs cue index.html sfx.json  lalu  python scripts/sfx.py campur sfx.json sfx.wav --redam vo.mp3
-  Periksa            : node scripts/kanvas.mjs lembar | dekat | lompatan | mp4   (lihat kepala berkas itu)
+  Suara              : isi src <audio id="vo"> dan <audio id="sfx"> bila memakai audio (opsional).
+  Periksa            : buka di browser dengan ?debug=1 untuk panel scrub & cek gerak di detik kunci.
 -->
 <html lang="id">
 
@@ -760,9 +759,34 @@
       layer(cam, 1, R, () => {
         fill(rr(-1200, 846, 4400, 900, 0), '#7CC36A'); { const P = new Path2D(); P.moveTo(-1200, 846); for (let i = -60; i < 160; i++) { const x = i * 20, k = sin(t * 2 + i * .5) * 4; P.lineTo(x + 10 + k, 826 - hash(i) * 12); P.lineTo(x + 20, 848); } P.lineTo(3200, 880); P.lineTo(-1200, 880); P.closePath(); fill(P, '#7CC36A'); }
         fill(rr(-1200, 872, 4400, 92, 0), '#F2DDAE'); fill(rr(-1200, 872, 4400, 9, 0), '#D9BE88'); fill(rr(-1200, 958, 4400, 12, 0), '#58A552'); for (let i = 0; i < 34; i++) fill(ell(-1100 + i * 128 + hash(i) * 60, 896 + hash(i + 3) * 52, 11, 4), '#E2C891');
-        /* bangku taman & papan */
-        at(1700, 872, 0, 1, () => { for (const x of [-96, 96]) fill(rr(x - 8, -84, 16, 92, 4), '#4A3A4E'); shade(rr(-124, -98, 248, 22, 9), '#C8704A', '#9A4E38', 0, -8); shade(rr(-124, -170, 248, 24, 9), '#C8704A', '#9A4E38', 0, -8); shade(rr(-124, -138, 248, 22, 9), '#C8704A', '#9A4E38', 0, -8); });
-        at(372, 872, sin(t * 1.1) * .006, 1, () => { fill(rr(-9, -176, 18, 184, 5), '#8F5B40'); shade(rr(-96, -238, 192, 84, 14), '#2F9C95', '#1F746F', -8, -8); text('TAMAN', 0, -194, 42, '#FFF1D6'); });
+        /* pagar taman kayu rendah di belakang jalur untuk memberi struktur & ritme */
+        for (let fx = -600; fx < 2600; fx += 140) { fill(rr(fx, 790, 14, 66, 4), '#A67856'); }
+        fill(rr(-620, 804, 3260, 12, 4), '#B98A66'); fill(rr(-620, 834, 3260, 10, 4), '#9C6F4E');
+        /* lampu taman klasik di sisi kanan untuk keseimbangan vertikal */
+        at(1490, 872, 0, 1, () => {
+          fill(ell(0, 4, 28, 7), '#3A4A4440');
+          fill(rr(-7, -330, 14, 332, 5), '#354F59'); fill(rr(-18, -14, 36, 18, 6), '#263A42');
+          glow(0, -346, 92, '#FFF2B8', .48);
+          shade(ell(0, -346, 22, 26), '#FFF8DC', '#F5D67B', -5, -5);
+          fill(rr(-26, -374, 52, 10, 5), '#263A42');
+        });
+        /* bangku taman dengan bayangan tanah & papan TAMAN berhierarki tegas */
+        at(1700, 872, 0, 1, () => {
+          fill(ell(0, 6, 140, 10), '#2C423438');
+          for (const x of [-96, 96]) fill(rr(x - 8, -84, 16, 92, 4), '#4A3A4E');
+          shade(rr(-124, -98, 248, 22, 9), '#C8704A', '#9A4E38', 0, -8);
+          shade(rr(-124, -170, 248, 24, 9), '#C8704A', '#9A4E38', 0, -8);
+          shade(rr(-124, -138, 248, 22, 9), '#C8704A', '#9A4E38', 0, -8);
+        });
+        at(372, 872, sin(t * 1.1) * .006, 1, () => {
+          fill(ell(0, 6, 46, 8), '#2C423438');
+          fill(rr(-11, -184, 22, 192, 6), '#8F5B40');
+          fill(rr(-11, -184, 8, 192, 4), '#6A3F3244');
+          shade(rr(-114, -254, 228, 102, 16), '#2A8F89', '#1B6662', -8, -8);
+          line(rr(-102, -242, 204, 78, 10), '#FFF1D666', 3.5);
+          fill(rr(-102, -242, 204, 12, 6), '#FFD257');
+          text('TAMAN', 0, -196, 46, '#FFF8E8');
+        });
         for (let i = 0; i < 9; i++) { const x = -20 + i * 240 + hash(i + 6) * 90, g = sin(t * 1.9 + i) * 7; line(new Path2D(`M${x},862 Q${x + g * .4},836 ${x + g},812`), '#3F8F55', 5); at(x + g, 808, g * .03, 1, () => { for (let j = 0; j < 5; j++) fill(ell(cos(j / 5 * TAU) * 11, sin(j / 5 * TAU) * 11, 9), ['#FFFDF6', '#F07FA0', '#FFD257'][i % 3]); fill(ell(0, 0, 7), '#E9803A'); }); }
       });
     }
@@ -804,7 +828,17 @@
       layer(cam, .6, R, () => { for (let i = 0; i < 40; i++) { const x = -300 + hash(i) * 2500 + sin(t * .7 + i) * 26, y = 900 - ((hash(i + 9) * 2600 + t * (34 + hash(i + 2) * 46)) % 2600), r = 12 + hash(i + 4) * 22; shade(ell(x, y, r), '#FFD98A', '#F0A64E', -r * .22, -r * .2); fill(ell(x - r * .35, y - r * .35, r * .22), '#FFF6D8'); } });
       layer(cam, 1, R, () => {
         const P = new Path2D(); P.moveTo(-1200, 1900); for (let x = -1200; x <= 3200; x += 50) P.lineTo(x, LD + sin(x * .004 + 1) * 10 + sin(t * 1.6 + x * .01) * 3); P.lineTo(3200, 1900); P.closePath(); fill(P, '#8E1F38'); fill(rr(-1200, LD + 60, 4400, 900, 0), '#7A1832');
-        const papan = (x, s, a) => at(x, LD + 8, ring(t, tU[2], 2.6, 3) * .12 * a, 1, () => { fill(rr(-10, -168, 20, 178, 6), '#5E1530'); shade(rr(-130, -254, 260, 100, 18), '#FFF1D6', '#E3C692', -8, -10); text(s, 0, -202, 50, '#8E1F38'); }); papan(330, 'UDARA', 1); papan(1600, 'HELIUM', -1);
+        const papan = (x, s, a, aksen) => at(x, LD + 8, ring(t, tU[2], 2.6, 3) * .12 * a, 1, () => {
+          fill(ell(0, 6, 48, 9), '#3A0B1855');
+          fill(rr(-12, -176, 24, 184, 6), '#5E1530');
+          shade(rr(-142, -268, 284, 114, 20), '#FFF6E3', '#E3C692', -8, -10);
+          fill(rr(-128, -256, 256, 14, 7), aksen);
+          line(rr(-128, -256, 256, 90, 12), '#8E1F3828', 3);
+          text(s, 0, -200, 52, '#7D1930');
+        });
+        papan(330, 'UDARA', 1, '#5B9BE0'); papan(1600, 'HELIUM', -1, '#F2B83C');
+        /* busur skala tipis di belakang titik tumpu untuk memperjelas keseimbangan */
+        line(new Path2D(`M${PV[0] - 180},${PV[1]} A180,180 0 0,1 ${PV[0] + 180},${PV[1]}`), '#FFF1D640', 4);
         /* jungkat-jungkit */
         shade(smooth([[960, 756], [1010, 850], [1030, LD + 10], [890, LD + 10], [910, 850]], true, .08), '#3B6FA8', '#27507F', -16, -4); at(PV[0], PV[1], papanAt(t).a, 1, () => { shade(rr(-PJ, -16, PJ * 2, 32, 14), '#FFCF5C', '#DB9430', 0, -11); for (const x of [-330, -160, 160, 330]) fill(ell(x, -1, 6), '#B8741F'); }); shade(ell(PV[0], PV[1], 25), '#5F95CF', '#27507F', -6, -6);
         /* helium: ringan, jadi terpental */

@@ -7,7 +7,6 @@ tokoh**. Aturan umum gaya panggung (satu panggung per adegan, nol caption, palet
 | Kebutuhan                                               | Starter                                                                        |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Kartun bertokoh, makhluk kecil, akting, lelucon         | **`starter-explainer-panggung-lentur.html`**                                   |
-| Sama, tapi tokohnya dari generator gambar (bertekstur)  | `starter-explainer-panggung-lentur-gambar.html`, lihat "Tokoh gambar" di bawah |
 | Tokoh generator gambar + daftar shot dan depth of field | `starter-explainer-panggung-raster.html` + aturan gerak di bawah               |
 | Harus jadi After Effects lewat ekspor JSX               | `starter-explainer-panggung.html` (SVG/GSAP; canvas tidak ikut terekspor)      |
 
@@ -211,7 +210,7 @@ Periksa visual di browser dengan `?debug=1` (panel scrub, kecepatan 0,25× bila 
 ## Tokoh gambar: bagian tubuh dari generator gambar
 
 Pilihan di samping tokoh vektor, **bukan bawaan**. Mesin, aksi, kamera, dan cara menulis ceritanya sama persis; yang berganti
-hanya gambarnya. Mulai dari `assets/starter-explainer-panggung-lentur-gambar.html` (siapkan `tokoh-gambar.js` berisi metadata dan `src` gambar potongan tokohmu).
+hanya gambarnya. *(Catatan: starter `-lentur-gambar.html` telah dihapus karena tidak menyertakan `tokoh-gambar.js`; gunakan `starter-explainer-panggung-lentur.html` untuk tokoh vektor bawaan, atau ikuti spesifikasi di bawah bila ingin membuat varian tokoh gambar sendiri.)*
 
 |                  | Tokoh vektor (bawaan)                       | Tokoh gambar                                                 |
 | ---------------- | ------------------------------------------- | ------------------------------------------------------------ |

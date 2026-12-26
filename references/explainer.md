@@ -1,21 +1,20 @@
 # Explainer — cerita bergambar, bukan promo
 
 Panduan ini mencakup **tiga gaya explainer** di repo ini:
-1. **Kartun kolase** (`assets/starter-explainer-kartun.html`) — dibahas langsung di dokumen ini.
+1. **Aksi kontinu** (`assets/starter-explainer.html`) — dibahas langsung di dokumen ini (lihat bagian **Aksi kontinu** di bawah).
 2. **Kartun panggung** (`assets/starter-explainer-panggung*.html`) — lihat [kartun-panggung.md](kartun-panggung.md) dan [kartun-lentur.md](kartun-lentur.md).
 3. **Peta satelit** (`assets/starter-explainer-peta.html`) — lihat [peta-satelit.md](peta-satelit.md).
 
 Jumlah kalimat tidak menentukan jumlah shot; lebih banyak gerak kamera juga
-bukan otomatis lebih menarik. Bagian resep kolase di bawah adalah opsi untuk
-kartun kolase, bukan pola wajib bagi semua gaya.
+bukan otomatis lebih menarik.
 
-|             | Kartun kolase + VO                                                  | Kartun panggung                                              | Peta satelit                                                     |
+|             | Aksi kontinu (vektor)                                               | Kartun panggung                                              | Peta satelit                                                     |
 | ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Cocok untuk | sains/edukasi, topik ringan, ±60–75 dtk                             | sains/sosial berkarakter, proses & dampak, cerita            | geografi, perdagangan, rute, sejarah penjelajahan                |
-| Latar       | kertas krem bertekstur + noda warna                                 | panggung flat cerah, tanpa tekstur                           | citra satelit NASA + batas wilayah Natural Earth (WebGL)         |
-| Gambar      | ilustrasi flat digenerate → latar dihapus menjadi cutout            | tubuh & dunia vektor (atau tokoh raster dari generator)      | wilayah menyala, jalur + muatan berjalan, pin berkartu           |
-| Teks        | Bricolage Grotesque tebal + Caveat (tulisan tangan)                 | nol caption; label diegetik saja                             | label tempat & kartu ringkas di dalam peta                       |
-| Aksen       | pill warna (oranye/teal/merah/mustard), coretan spidol              | animasi benda hidup, pegas, kamera mengikuti subjek          | transisi bola dunia ↔ peta datar, glow wilayah                   |
+| Cocok untuk | kecepatan, rute, transportasi, olahraga, proses, ±60–75 dtk         | sains/sosial berkarakter, proses & dampak, cerita            | geografi, perdagangan, rute, sejarah penjelajahan                |
+| Latar       | dunia mengalir (strip parallax dari profil kecepatan)               | panggung flat cerah, tanpa tekstur                           | citra satelit NASA + batas wilayah Natural Earth (WebGL)         |
+| Gambar      | 100 % SVG digambar, satu subjek yang tidak pernah berhenti          | tubuh & dunia vektor (atau tokoh raster dari generator)      | wilayah menyala, jalur + muatan berjalan, pin berkartu           |
+| Teks        | angka & label di dalam dunia, sudut pandang berganti                | nol caption; label diegetik saja                             | label tempat & kartu ringkas di dalam peta                       |
+| Aksen       | speedometer, simulasi peta rute, profil ketinggian, whip ganti view | animasi benda hidup, pegas, kamera mengikuti subjek          | transisi bola dunia ↔ peta datar, glow wilayah                   |
 | Suara       | VO diikat ke timeline (atau tanpa suara + naskah VO)                | VO narator atau dialog tokoh                                 | VO mengikuti urutan lokasi                                       |
 
 Explainer **mengantar satu argumen**. Hukum anti-PPT tetap berlaku, tapi dengan
@@ -30,11 +29,11 @@ menulis apa pun, ajukan SATU pertanyaan (pakai mekanisme tanya-jawab agenmu
 bila ada; kalau tidak, tulis daftarnya dan tunggu jawaban) berisi empat hal.
 Lewati bagian yang sudah disebut user.
 
-**Gaya** (sertakan satu baris rekomendasi: topik ringan/sains anak → 1; sains/edukasi berkarakter/cerita → 2; geografi, perdagangan, rute antarnegara → 3):
+**Gaya** (sertakan satu baris rekomendasi: kecepatan/rute/proses → 1; sains/edukasi berkarakter/cerita → 2; geografi, perdagangan, rute antarnegara → 3):
 
 | # | Gaya | Rasanya | Cocok untuk | Aset |
 | --- | --- | --- | --- | --- |
-| 1 | Kartun kolase | kertas krem, cutout ilustrasi flat, pill warna, tulisan tangan | edukasi sains/anak, topik ringan | ilustrasi digenerate → latar dihapus |
+| 1 | Aksi kontinu (vektor) | dunia mengalir, satu subjek yang tidak pernah berhenti, angka di dalam dunia, sudut pandang berganti | kecepatan, rute, transportasi, olahraga, proses | 100 % SVG digambar, tanpa generate |
 | 2 | Kartun panggung | flat cerah, satu panggung per adegan, tokoh beraksi, mesin/air/tanaman hidup, tanpa caption | edukasi sains/sosial berkarakter, proses & dampak, cerita | tubuh & dunia vektor (atau tokoh raster dari generator) |
 | 3 | Peta satelit | satu peta satelit yang disusuri kamera, bola dunia ↔ peta datar, wilayah menyala bercahaya, jalur + muatan berjalan, pin berkartu | geografi, perdagangan/komoditas, rute, sejarah penjelajahan, perbandingan negara | citra NASA + batas Natural Earth; benda digenerate → latar dihapus |
 
@@ -77,20 +76,13 @@ Naskah yang sama disimpan sebagai `vo-script.md`. Jangan hanya menulis
 ## Mulai dari starter yang benar
 
 Explainer SELALU dimulai dari starter gayanya (folder `assets/`):
-- **Kartun kolase** → `assets/starter-explainer-kartun.html` (kamera menyusuri aset diam di atas kertas krem: `into` → `settle` → `look` → `home`).
-- **Kartun panggung** → `assets/starter-explainer-panggung-lentur.html` (Canvas 2D dengan mesin tokohnya sendiri; bawaan bila ada tokoh), `-lentur-gambar.html` (tokoh dari generator gambar), `-raster.html` (tokoh raster bersendi + daftar shot), atau `starter-explainer-panggung.html` (SVG/GSAP). Lihat [kartun-panggung.md](kartun-panggung.md) & [kartun-lentur.md](kartun-lentur.md).
+- **Aksi kontinu** → `assets/starter-explainer.html` (strip parallax mengalir dari profil kecepatan, subjek diam di frame, sudut pandang berganti via whip).
+- **Kartun panggung** → `assets/starter-explainer-panggung-lentur.html` (Canvas 2D dengan mesin tokohnya sendiri; bawaan bila ada tokoh), `-raster.html` (tokoh bersendi + daftar shot, default vektor inline), atau `starter-explainer-panggung.html` (SVG/GSAP). Lihat [kartun-panggung.md](kartun-panggung.md) & [kartun-lentur.md](kartun-lentur.md).
 - **Peta satelit** → `assets/starter-explainer-peta.html` (kamera = keyframe lintang-bujur di atas peta WebGL; lihat [peta-satelit.md](peta-satelit.md)).
-
-Starter kolase sudah berisi contoh koreografi wajib:
-mulai close-up aset A → `look` ke aset B → `home` (zoom out selesai) → baru
-`say` kalimat + `draw` anotasi + label → `unsay` → `into`/`settle`
-push-through ke adegan 2 yang letaknya di luar frame (bukan section
-di-fade).
 
 Jebakan scrub: `tl.pause(t)` GSAP menekan callback (`suppressEvents`), jadi
 `onUpdate: applyCam` tidak jalan saat snapshot/scrub walau saat diputar
-normal jalan. `seek` harus `tl.pause(t,false)` lalu `applyCam()`. Yang tidak boleh: menulis dari nol atau dari starter
-opener — hampir pasti berujung "section yang di-fade".
+normal jalan. `seek` harus `tl.pause(t,false)` lalu `applyCam()`. Yang tidak boleh: menulis dari nol — hampir pasti berujung "section yang di-fade".
 
 ## Default yang sering salah dikira
 
@@ -384,3 +376,117 @@ tidak ditampilkan — tulis klaim kualitatifnya saja.
 | Cutout tetap berwarna padahal diberi grayscale | `blurTween` menimpa `filter` pembungkus        | filter warna di `<img>`                                  |
 | Titik merah nyasar sebelum coretan digambar    | linecap bulat pada dash length 0               | `opacity:0` sampai `draw` mulai                          |
 | Latar kanvas WebGL tidak diperlukan            | explainer 2D                                   | lewati Three.js; cukup rig `#world` + tint + grain       |
+
+## Gaya kelima: "aksi kontinu" — satu subjek yang tidak pernah berhenti
+
+Obat untuk explainer yang "terasa slide PPT" walau kameranya sudah
+berkoreografi. Contoh polanya: explainer olahraga kecepatan tinggi (ilustrasi
+flat, 16:9): semua fakta disampaikan TANPA menghentikan aksinya. Bisa 100 %
+vektor SVG yang digambar prosedural di JS (tanpa gambar generate) — justru
+itu yang memberi rasa motion graphic After Effects.
+
+Prinsip (urutan penting):
+
+1. **Satu pahlawan, dari detik 0 sampai akhir.** Subjek utama (atlet, kereta,
+   motor, kurir) tidak pernah keluar frame. Yang berganti adalah DUNIA di
+   sekitarnya, bukan subjeknya. Kalau ada 10 adegan, pahlawan hadir di 10-nya.
+2. **Selalu bergerak.** Latar mengalir (parallax 2–3 lapis, looping), ada
+   garis kecepatan, percikan/debu/asap partikel, subjek sendiri bergoyang
+   halus. Tidak ada satu detik pun yang diam total — bahkan saat angka besar
+   sedang dibaca.
+3. **Angka adalah properti panggung, bukan overlay.** Angka besar berdiri di
+   dalam dunia (di belakang subjek, dengan kedalaman parallax), lalu subjek
+   MELINTAS DI DEPANNYA dan menyapu angka itu keluar. Angka yang berubah
+   (35 → 43) berputar seperti odometer di tempat, bukan fade in/out.
+4. **Sudut pandang berganti, subjek tetap di tengah.** Samping → depan
+   (head-on) → miring mengikuti tikungan (seluruh dunia di-rotate 8–15°) →
+   atas (top-down). Pergantian sudut = pergantian adegan; tidak perlu cut.
+5. **Perubahan palet = perubahan tempo.** Saat cerita naik (kecepatan,
+   bahaya), latar berganti warna dalam 0,3 dtk + blur gerak; subjek tetap.
+   Kembali ke palet awal saat tempo turun.
+6. **Perbandingan tetap di dalam dunia yang sama** (angka pembanding
+   berdiri di latar, objek pembanding lewat di jalur lain), bukan layar
+   dibelah jadi panel — membelah layar terasa "template" dan menghentikan
+   dunia.
+7. **Teks hanya dua tingkat: angka besar + label dunia.** Tanpa subtitle
+   (lihat "Default yang sering salah dikira"); tidak ada kicker/body/badge.
+
+Resep teknis (HTML + GSAP):
+
+- Pahlawan = beberapa lapisan PNG (badan, kepala/helm, kendaraan, bayangan)
+  dalam satu `#hero` supaya tiap bagian bisa punya goyangan sendiri
+  (`yoyo` ±6–10 px dengan periode berbeda) + `#hero` di-nudge ±25 px.
+- Latar = 2–3 strip lebar (`width:300%`) yang di-`x` looping
+  (`repeat:-1`, `ease:'none'`); kecepatan lapisan belakang ½ dari depan.
+  Ganti "tempat" dengan mengganti isi strip saat berada di luar frame.
+- Angka dunia: elemen di lapisan `.deep` (skala .9, gerak ¾ kecepatan
+  latar depan) sehingga subjek yang di depan menutupinya saat melintas.
+  Odometer: dua `<span>` bertumpuk dalam `overflow:hidden`, tween `y`.
+- Ganti sudut: siapkan 2–3 set gambar pahlawan (samping/depan/atas) yang
+  digenerate satu batch dengan gaya sama; saat ganti, whip 0,25 dtk
+  (blur gerak arah + geser 60 px) lalu set berikutnya sudah bergerak.
+- Tikungan: `rotate` seluruh `#world` 8–15° selama 1,5 dtk, subjek ikut
+  miring sedikit lebih banyak (lead 3–5°).
+- Palet: semua warna lewat CSS variable; tween `--bg`, `--ink` dengan gsap
+  (registerPlugin tidak perlu; tween objek lalu `style.setProperty`).
+- Objek dunia diberi `t0` (masuk) dan `t1` (dibuang) supaya gunung/portal
+  yang sudah "ditembus" tidak tetap tergambar di depan subjek.
+- Menyembunyikan satu view dengan `visibility:hidden` TIDAK menyembunyikan
+  anak SVG yang punya atribut `visibility="visible"` sendiri — atribut anak
+  mengalahkan induk, objeknya "tembus" ke view lain (penanda peta muncul di
+  atas kereta samping, dan tampak blur karena view lama masih ber-filter).
+  Untuk menampilkan anak, HAPUS atributnya (`removeAttribute('visibility')`),
+  jangan set 'visible'.
+- Bangunan/peron yang "melayang": kanopi + tiang tipis saja tanpa dinding di
+  belakang subjek dan lantai di depan roda. Beri dinding berjendela di lapisan
+  belakang dan lantai peron di lapisan depan yang menutup bogie.
+- Grup SVG yang diskalakan/diputar dari titik (0,0) lokalnya (kereta yang
+  mendekat, subjek yang miring): tulis atribut `transform` langsung
+  (`translate(x y) scale(s)`), jangan `gsap.set` — `transformOrigin` GSAP
+  diukur dari kotak pembatas elemen dan `svgOrigin` dari koordinat global,
+  sehingga objek melompat atau hilang saat kecil.
+- Ukuran teks tetap mengikuti aturan "Keterbacaan di ponsel".
+
+**Sudut pandang WAJIB berganti.** "Subjek dari samping + teks" dari awal
+sampai akhir terasa statis dan monoton walau latar mengalir dan kamera
+bergerak. Aturan: tidak ada tiga adegan berturut-turut dengan
+sudut yang sama, dan tiap fakta baru idealnya dapat "instrumen" sendiri.
+Katalog sudut yang sudah terbukti (semua vektor, semua dari rig yang sama):
+
+| Fakta | Sudut / instrumen |
+|---|---|
+| pembuka & penutup | samping (jangkar visual — hanya di sini subjek boleh "hanya lewat") |
+| kecepatan | kabin pengemudi: jarum speedometer menyapu + angka digital ikut, rel mengalir di kaca depan |
+| rute / jarak / titik henti | simulasi peta: rute tergambar, penanda berjalan, titik pop, kamera zoom awal → seluruh rute |
+| medan / terowongan / tanjakan | profil ketinggian (grafik kontur), rute memotong bukit, terowongan sebagai segmen berongga, yang terpanjang disorot lalu di-zoom |
+| perbandingan waktu | balapan di peta: tiga penanda berangkat bersamaan di jalurnya masing-masing, satu jam tempuh berjalan, pemenang tiba saat yang lain baru ¼ jalan — bukan panel |
+| jumlah / kapasitas | interior: lorong kabin perspektif, deretan kursi menyala berurutan, jendela dengan pemandangan mengalir |
+| kedekatan / skala | tampak depan: subjek mendekat dari titik hilang sampai memenuhi frame |
+
+Urutan yang enak: samping → kabin → peta → profil → balapan peta → depan →
+interior → samping. Tiap view = satu `<div class="view">` berisi SVG
+sendiri, diganti dengan whip (blur + geser 0,3 dtk); render tiap view tetap
+fungsi murni dari waktu & jarak dunia yang sama, jadi sinkron VO tidak
+terganggu saat view diganti.
+
+Pemecah monotoni paling murah kalau hanya sempat satu: **simulasi peta
+rute**. Peta vektor bergaya (garis pantai, sungai, waduk, ikon gunung, jalan
+tol tipis, blob kota, kompas + skala), rute digambar dengan
+`stroke-dasharray = panjang` dan `dashoffset` mengikuti progres; penanda
+subjek bergerak lewat `getPointAtLength` dan diputar mengikuti tangen;
+stasiun/titik "pop" (scale 0→1 dengan sedikit overshoot) saat progres
+melewati fraksi panjangnya; kamera peta mulai zoom 2–2,5× di titik awal,
+mengikuti penanda, lalu melonggar ke seluruh rute (`translate(pusat)
+scale(z) translate(-cx -cy)` dihitung dari progres). Angka total (jarak,
+waktu) muncul setelah zoom out. Tanpa ini, "subjek + teks" dari awal
+sampai akhir tetap terasa statis walau latar mengalir.
+
+Kamera samping juga harus "bernapas": rangkaian keyframe
+`[t, zoom, cx, cy]` (dorong masuk 1,06–1,12× pada momen penting: angka
+besar, portal terowongan, kedatangan) + osilasi ±0,6 % lambat, diterapkan
+pada satu `<g>` pembungkus isi SVG — bukan pada teks HTML yang menempel di
+kamera.
+
+Jebakan: kalau pahlawan berganti gambar tiap adegan (pose baru, warna baru),
+efek "satu subjek" hilang — jaga siluet, warna, dan posisi di frame. Dan
+jangan hentikan latar untuk membaca teks; perlambat ke 40 % saja.

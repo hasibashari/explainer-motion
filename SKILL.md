@@ -1,6 +1,6 @@
 ---
 name: explainer-motion
-description: Membangun video explainer animasi di browser (16:9 atau 9:16) memakai HTML + CSS + GSAP / Canvas / WebGL dalam tiga gaya utama: kartun kolase (kertas krem, cutout ilustrasi, pill warna, tulisan tangan), kartun panggung (satu panggung per adegan, tokoh bersendi/lentur yang beraksi, nol caption), dan peta satelit (bola dunia ↔ peta datar, wilayah menyala, jalur & muatan berjalan, pin berkartu). Hasil berupa satu file `index.html` yang bergerak seperti video sungguhan — bukan slide presentasi.
+description: Membangun video explainer animasi di browser (16:9 atau 9:16) memakai HTML + CSS + GSAP / Canvas / WebGL dalam tiga gaya utama: aksi kontinu (vektor mengalir, satu subjek yang tidak pernah berhenti, sudut pandang berganti), kartun panggung (satu panggung per adegan, tokoh bersendi/lentur yang beraksi, nol caption), dan peta satelit (bola dunia ↔ peta datar, wilayah menyala, jalur & muatan berjalan, pin berkartu). Hasil berupa satu file `index.html` yang bergerak seperti video sungguhan — bukan slide presentasi.
 license: MIT
 metadata:
   author: Bang Tutorial
@@ -14,7 +14,7 @@ metadata:
 **v1.53.1 · by [Bang Tutorial](https://youtube.com/bangtutorial) · MIT.** Riwayat perubahan di `CHANGELOG.md`; ringkasan proyek di `README.md`.
 
 Repo ini difokuskan pada **tiga gaya explainer**:
-1. **Kartun kolase** (`assets/starter-explainer-kartun.html`)
+1. **Aksi kontinu** (`assets/starter-explainer.html`)
 2. **Kartun panggung** (`assets/starter-explainer-panggung*.html`)
 3. **Peta satelit** (`assets/starter-explainer-peta.html`)
 
@@ -35,14 +35,13 @@ Default deliverable: **tanpa panel/player apa pun di layar**, langsung memutar s
 
 Sebelum menyerahkan, cek kode:
 
-1. **Jangan membuat slide deck `<section>` yang di-fade.** Adegan harus berganti karena dunia/kamera bergerak (kartun kolase & peta satelit). Pengecualian yang sah: **kartun panggung** (`references/kartun-panggung.md`) memakai cut/geser 96 px antar panggung — boleh, karena tiap panggung hidup penuh (≥10 benda beraksi), bukan gambar diam yang di-fade.
-2. **Benang merah visual harus bertahan:** satu dunia kolase/kertas yang disusuri kamera (kartun kolase), satu peta satelit kontinu (peta satelit), atau panggung-panggung hidup dengan gaya konsisten (kartun panggung).
+1. **Jangan membuat slide deck `<section>` yang di-fade.** Adegan harus berganti karena dunia/kamera bergerak (aksi kontinu & peta satelit). Pengecualian yang sah: **kartun panggung** (`references/kartun-panggung.md`) memakai cut/geser 96 px antar panggung — boleh, karena tiap panggung hidup penuh (≥10 benda beraksi), bukan gambar diam yang di-fade.
+2. **Benang merah visual harus bertahan:** satu subjek yang tidak pernah berhenti di dunia mengalir (aksi kontinu), satu peta satelit kontinu (peta satelit), atau panggung-panggung hidup dengan gaya konsisten (kartun panggung).
 3. **Batas tingkat teks per adegan:** maksimum dua tingkat (mis. satu kalimat besar + satu label dunia). Di kartun panggung, default **nol caption** (hanya label diegetik jika perlu).
 4. **Miniatur adalah slide.** Di kartun panggung, kamera zoom ≥ 1,08 agar karakter mengisi porsi layar yang kuat; jangan membangun satu peta raksasa yang diperkecil menjadi miniatur (`references/kartun-panggung.md` Hukum 1).
 5. **Selalu mulai dari starter gayanya**, bukan dari nol:
-   - **Kartun kolase** → `assets/starter-explainer-kartun.html`
+   - **Aksi kontinu** → `assets/starter-explainer.html`
    - **Kartun panggung (bawaan bila ada tokoh)** → `assets/starter-explainer-panggung-lentur.html` (Canvas 2D, tokoh badan penuh, tangan lima jari, aksi berlapis; baca `references/kartun-lentur.md`)
-   - **Kartun panggung (tokoh dari generator gambar, sambungan lentur)** → `assets/starter-explainer-panggung-lentur-gambar.html`
    - **Kartun panggung (tokoh raster bersendi + daftar shot / DoF)** → `assets/starter-explainer-panggung-raster.html`
    - **Kartun panggung (SVG/GSAP)** → `assets/starter-explainer-panggung.html`
    - **Peta satelit** → `assets/starter-explainer-peta.html`
@@ -51,14 +50,14 @@ Sebelum menyerahkan, cek kode:
 
 | Gaya | Rasanya | Cocok untuk | Panduan | Starter |
 |---|---|---|---|---|
-| **Kartun kolase** | kertas krem, cutout ilustrasi flat, pill warna, tulisan tangan | edukasi sains/anak, topik ringan | `references/explainer.md` | `assets/starter-explainer-kartun.html` |
-| **Kartun panggung** | flat cerah, satu panggung per adegan, tokoh beraksi, mesin/air/tanaman hidup, tanpa caption | edukasi sains/sosial berkarakter, proses & dampak, cerita | `references/kartun-panggung.md` + `references/kartun-lentur.md` | `assets/starter-explainer-panggung-lentur.html` (atau varian `-lentur-gambar`, `-raster`, polos) |
+| **Aksi kontinu** | dunia mengalir, satu subjek yang tidak pernah berhenti, angka di dalam dunia, sudut pandang berganti | kecepatan, rute, transportasi, olahraga, proses | `references/explainer.md` | `assets/starter-explainer.html` |
+| **Kartun panggung** | flat cerah, satu panggung per adegan, tokoh beraksi, mesin/air/tanaman hidup, tanpa caption | edukasi sains/sosial berkarakter, proses & dampak, cerita | `references/kartun-panggung.md` + `references/kartun-lentur.md` | `assets/starter-explainer-panggung-lentur.html` (atau varian `-raster`, polos) |
 | **Peta satelit** | satu peta satelit yang disusuri kamera, bola dunia ↔ peta datar, wilayah menyala, jalur + muatan berjalan, pin berkartu | geografi, perdagangan/komoditas, rute, sejarah penjelajahan, perbandingan negara | `references/peta-satelit.md` | `assets/starter-explainer-peta.html` |
 
 ## Alur kerja
 
 1. **Pastikan 4 hal di awal** (lewati yang sudah disebut user):
-   - **Gaya**: kartun kolase / kartun panggung / peta satelit
+   - **Gaya**: aksi kontinu / kartun panggung / peta satelit
    - **Rasio**: `16:9` (default) / `9:16` / `1:1`
    - **Durasi**: `30` / `60` (default) / `90` dtk
    - **Suara**: tanpa suara (default, naskah VO tetap ditulis) / VO dikirim user nanti / musik saja
@@ -71,13 +70,12 @@ Sebelum menyerahkan, cek kode:
 
 | Berkas | Isi |
 |---|---|
-| `references/explainer.md` | Panduan umum explainer, default rasio/durasi, kartun kolase, sinkron VO |
+| `references/explainer.md` | Panduan umum explainer, default rasio/durasi, aksi kontinu, sinkron VO |
 | `references/kartun-panggung.md` | Hukum 1–8 kartun panggung (satu panggung per adegan, kamera, gerak hidup, rig sendi) |
 | `references/kartun-lentur.md` | Mesin tokoh lentur Canvas 2D: proporsi, aksi, tangan lima jari, kamera, tokoh gambar |
 | `references/peta-satelit.md` | Explainer peta satelit WebGL: bola dunia ↔ peta datar, wilayah menyala, jalur & muatan |
-| `assets/starter-explainer-kartun.html` | Starter kartun kolase |
+| `assets/starter-explainer.html` | Starter aksi kontinu (vektor mengalir) |
 | `assets/starter-explainer-panggung-lentur.html` | Starter bawaan kartun panggung bertokoh (Canvas 2D) |
-| `assets/starter-explainer-panggung-lentur-gambar.html` | Starter kartun panggung lentur dengan tokoh raster |
-| `assets/starter-explainer-panggung-raster.html` | Starter kartun panggung raster bersendi + daftar shot |
+| `assets/starter-explainer-panggung-raster.html` | Starter kartun panggung bersendi + daftar shot (fallback vektor inline) |
 | `assets/starter-explainer-panggung.html` | Starter kartun panggung SVG/GSAP |
 | `assets/starter-explainer-peta.html` | Starter peta satelit (WebGL) |

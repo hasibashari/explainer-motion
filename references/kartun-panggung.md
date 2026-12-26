@@ -19,7 +19,7 @@ kalimat; gambar membawa makna; **tidak ada caption**.
 
 Bedakan dari mode lain di skill ini:
 
-|                   | Kartun kolase (`starter-explainer-kartun`) | Kartun panggung (`starter-explainer-panggung*`) |
+|                   | Gaya kolase (kertas krem + cutout diam) | Kartun panggung (`starter-explainer-panggung*`) |
 | ----------------- | ------------------------------------------ | ----------------------------------------------- |
 | Dunia             | satu kertas besar berisi cutout diam       | banyak panggung, tiap panggung satu frame       |
 | Gerak utama       | kamera menyusuri aset diam                 | isi panggung beraksi; kamera menemani           |

@@ -9,7 +9,7 @@ Cocok untuk: geografi, rute dan perjalanan, perdagangan/komoditas (ekspor-impor,
 penjelajahan, perbandingan antarnegara, isu wilayah. Kurang cocok untuk detail tingkat kota (citra tidak
 cukup tajam — pakai gaya jurnalisme foto) dan untuk topik yang tidak punya "tempat".
 
-Starter: `assets/starter-explainer-peta.html`. *(Skrip helper pengunduh data tidak disertakan di repo ini; siapkan citra NASA + batas wilayah Natural Earth sesuai kebutuhan atau pakai data yang sudah tersedia.)*
+Starter: `assets/starter-explainer-peta.html`. _(Skrip helper pengunduh data tidak disertakan di repo ini; siapkan citra NASA + batas wilayah Natural Earth sesuai kebutuhan atau pakai data yang sudah tersedia.)_
 
 ## Yang membuatnya terbaca sebagai video peta
 
@@ -35,7 +35,7 @@ warna kedua untuk pembanding) — bukan dari video referensi. Token di starter s
 
 ## Data peta: dari mana dan seberapa tajam
 
-*(Catatan: skrip `scripts/peta-siapkan.py` tidak disertakan di repo ini. Jika diperlukan untuk mengunduh/menyiapkan citra NASA Blue Marble dan batas Natural Earth, siapkan secara terpisah atau minta izin user sebelum mengunduh aset eksternal.)*
+_(Catatan: skrip `scripts/peta-siapkan.py` tidak disertakan di repo ini. Jika diperlukan untuk mengunduh/menyiapkan citra NASA Blue Marble dan batas Natural Earth, siapkan secara terpisah atau minta izin user sebelum mengunduh aset eksternal.)_
 
 | Sumber                                               | Isi                                                                                   | Lisensi       |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------- |

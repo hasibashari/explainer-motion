@@ -25,7 +25,7 @@
     tanpa wajah (benda, tangan saja, kartu). DEPTH OF FIELD: tiap panggung punya 4 lapis (far/yard/front/near, tiap lapis <svg>
     sendiri, layerize()) yang diblur + diredupkan per shot dengan filter CSS; vignette per shot; kartu() = kartu angka layar.
   Ganti: KV (folder part), PI_ (berkas + ukuran), RIG (titik sendi diukur di gambar), LIGHTS, panggung + timeline demo.
-  Memendekkan part: scripts/pampat-pita.py (pampat pita tengah, ujung utuh) — jangan skala-y seluruh potongan.
+  Memendekkan part: mampatkan pita tengah saja (ujung manset/keliman/tangan/sepatu tetap utuh) — jangan skala-y seluruh potongan.
   Semua visual fungsi murni dari tl.time(): ambient di AMB(t), kamera camAt(t), beat = tween GSAP berhingga.
   Autoplay + loop tanpa player. ?debug=1 panel scrub. ?clean=1 tahan (snapshot). ?proporsi=1 tabel proporsi. R ulang, Spasi jeda.
 -->
@@ -227,8 +227,10 @@
     }
 
     /* ---------- TOKOH RASTER BERSENDI: part hasil generate di rig J(); wajah kode; CAHAYA PER TUBUH; tutup siku; cek proporsi ---------- */
-    const KV = 'contoh-tokoh/', INK = '#2A211E';
-    /* name: [berkas tanpa .png, lebar, tinggi] — part contoh "you" (GPT Image 2.5, paha/betis sudah dipampatkan pita tengahnya) */
+    /* KV = folder berisi potongan part PNG transparan proyekmu (deskripsi visual 12 part standar ada di references/kartun-panggung.md) */
+    const USE_RASTER = false; // ubah ke true bila memakai file PNG raster di folder KV
+    const KV = 'karakter/', INK = '#2A211E';
+    /* name: [berkas tanpa .png, lebar, tinggi] — skema part "you" (head, torso, uparm, forearm, 5 pose tangan, thigh, shin, shoe) */
     const PI_ = {
       you_head: ['you/head', 375, 475], you_torso: ['you/torso', 429, 494], you_uparm: ['you/uparm', 189, 495], you_forearm: ['you/forearm', 184, 473],
       you_hand_open: ['you/hand_open', 291, 418], you_hand_point: ['you/hand_point', 225, 413], you_hand_fist: ['you/hand_fist', 239, 348],
@@ -240,9 +242,9 @@
        cap = [warna pangkal lengan bawah, lebar pangkal px] (tutup siku). Skala paha/betis SERAGAM; paha selebar pinggul. */
     const RIG = {
       you: {
-        type: 'full', H: 540, head: ['you_head', 187, 428, 1.22], face: { cx: 186.5, fw: 241, eyeY: 287, eyeDX: 53, mouthY: 384, brow: '#6E4426' },
+        type: 'full', H: 540, head: ['you_head', 187, 428, 1.22], face: { cx: 186.5, fw: 241, eyeY: 282, eyeDX: 58, mouthY: 378, brow: '#3E171D' },
         torso: ['you_torso', 213, 505, 1], neck: [213, 44], sh: [[60, 160], [368, 160]], hip: [[152, 500], [274, 500]],
-        up: ['you_uparm', 94, 90, .65, .65], upEnd: [94, 415], fore: ['you_forearm', 92, 60, .7, .57], foreEnd: [92, 428], handS: .45, cap: ['#A3CAFA', 131],
+        up: ['you_uparm', 94, 90, .65, .65], upEnd: [94, 415], fore: ['you_forearm', 92, 60, .7, .57], foreEnd: [92, 428], handS: .36, cap: ['#FAD0C1', 120],
         hands: { open: ['you_hand_open', 145, 42], point: ['you_hand_point', 110, 42], fist: ['you_hand_fist', 120, 40], grip: ['you_hand_grip', 104, 40], wave: ['you_hand_wave', 150, 400, 180] },
         thigh: ['you_thigh', 111, 80, .84, .84], thighEnd: [111, 384], shin: ['you_shin', 90, 62, .84, .84], shinEnd: [92, 379], shoe: ['you_shoe', 140, 58, .45, .45], shoeBottom: 201
       }
@@ -381,13 +383,123 @@
       }
       const r = R(x, y, w, h, `url(#${fill})`, 0, p); if (before) p.insertBefore(r, before.nextSibling); return r;
     }
-    /* satu potongan raster di sendi j: titik gambar (ax,ay) duduk di sendi; flip mencerminkan; rot memutar.
-       TANPA gradasi per potongan — cahaya dipasang sekali per tubuh (bodyLight). */
+    /* satu potongan di sendi j: secara default memakai part vektor inline (USE_RASTER=false) agar langsung tampil tanpa file PNG.
+       Ubah USE_RASTER=true untuk memuat PNG dari folder KV. TANPA gradasi per potongan berlebih — cahaya dipasang sekali per tubuh (bodyLight). */
+    function drawVectorPart(n, w, h, g) {
+      /* gaya flat modern sesuai referensi: rambut cokelat-burgundy berjambul, kulit peach hangat, kaos hitam,
+         tas selempang biru-slate, sabuk cokelat, chino khaki/beige, sneakers hitam bersol putih */
+      const SKIN = '#FAD0C1', SKIN_S = '#E7AC9C', HAIR = '#3E171D', HAIR_D = '#2B0F14', HAIR_H = '#6A3038';
+      const SHIRT = '#8EC0FA', SHIRT_S = '#76ACEC', SHIRT_D = '#5C93DA';
+      const KHAKI = '#EDD2A6', KHAKI_S = '#D8BA88', BELT = '#6E3E22', BUCKLE = '#C8A35F';
+      const BAG = '#203B50', BAG_FLAP = '#2C4F6A', STRAP = '#192E40';
+      const SHOE = '#232C35', SOLE = '#F5F3EE';
+      const P = (d, fill, attrs = {}) => N('path', { d, fill, ...attrs }, g);
+      if (n === 'you_head') {
+        // telinga + bayangan dalam
+        EL(56, 278, 28, 42, SKIN, g); EL(320, 278, 28, 42, SKIN, g);
+        EL(60, 280, 13, 22, SKIN_S, g, { opacity: .65 }); EL(316, 280, 13, 22, SKIN_S, g, { opacity: .65 });
+        // bentuk wajah proporsional (dahi tidak terlalu tinggi!)
+        P('M64,200 C60,126 106,74 188,74 C270,74 316,126 312,200 C310,266 304,336 276,386 C250,432 220,448 188,448 C156,448 126,432 100,386 C72,336 66,266 64,200 Z', SKIN);
+        // rona pipi hangat & hidung kecil halus
+        EL(110, 326, 24, 12, '#F29B92', g, { opacity: .34 });
+        EL(266, 326, 24, 12, '#F29B92', g, { opacity: .34 });
+        LN('M186,314 Q202,332 184,344', SKIN_S, 6, g, { opacity: .88 });
+        // rambut tebal berjambul ke atas kanan yang menutup dahi & pelipis rapi (tanpa garis melintang aneh)
+        P('M50,248 C34,158 58,76 138,54 C170,22 232,14 252,40 C278,24 306,36 302,74 C338,100 344,174 326,250 L306,248 C306,204 298,170 282,162 C252,186 206,198 158,194 C118,190 92,174 78,162 C70,180 68,214 68,248 Z', HAIR);
+        P('M116,96 C158,66 218,60 264,76 C236,86 184,96 140,96 Z', HAIR_H, { opacity: .45 });
+      } else if (n === 'you_torso') {
+        // leher + bayangan dagu
+        P('M170,12 L256,12 L262,130 L164,130 Z', SKIN);
+        P('M168,70 Q213,102 258,70 L256,42 L170,42 Z', SKIN_S, { opacity: .45 });
+        // tas selempang navy jelas terlihat di samping pinggul kiri
+        R(8, 384, 78, 126, BAG, 18, g);
+        P('M6,384 L88,384 L88,448 Q47,466 6,448 Z', BAG_FLAP);
+        R(39, 434, 16, 22, '#A7B8C8', 4, g);
+        // kaos biru muda ramping berkerah bundar dengan bahu membulat halus
+        P('M48,118 C70,96 102,86 142,84 L286,84 C326,86 358,96 380,118 C404,142 406,186 386,218 L358,236 L344,424 L84,424 L70,236 L42,218 C22,186 24,142 48,118 Z', SHIRT);
+        P('M344,226 L360,226 L346,420 L328,420 Z', SHIRT_S, { opacity: .65 });
+        P('M144,86 Q214,154 284,86 L270,86 Q214,136 158,86 Z', SHIRT_D);
+        // kantong dada minimalis
+        LN('M114,224 L172,224', SHIRT_D, 9, g);
+        // tali tas selempang menyilang rapi menuju tas
+        P('M298,94 L322,102 L92,418 L70,408 Z', STRAP);
+        LN('M310,98 L81,413', BAG_FLAP, 5, g, { opacity: .55 });
+        // pangkal celana chino beige + sabuk kulit cokelat + saku
+        P('M84,420 L344,420 L356,494 L72,494 Z', KHAKI);
+        P('M82,418 L346,418 L350,452 L78,452 Z', BELT);
+        R(184, 414, 60, 42, BUCKLE, 8, g); R(198, 424, 32, 22, BELT, 4, g);
+        [118, 160, 268, 308].forEach(bx => R(bx, 415, 14, 40, '#4F2B16', 3, g));
+        LN('M88,470 Q126,482 142,452', KHAKI_S, 7, g); LN('M340,470 Q302,482 286,452', KHAKI_S, 7, g);
+      } else if (n === 'you_uparm') {
+        // tutup bahu bulat (deltoid) tepat di poros sendi + lengan kaos biru muda + lengan kulit ramping
+        CI(94, 90, 64, SHIRT, g);
+        P('M30,90 L158,90 L156,246 C156,266 32,266 32,246 Z', SHIRT);
+        R(30, 228, 128, 22, SHIRT_D, 10, g, { opacity: .7 });
+        P('M46,248 L142,248 L138,420 C138,464 50,464 50,420 Z', SKIN);
+        CI(94, 415, 44, SKIN, g);
+      } else if (n === 'you_forearm') {
+        CI(92, 60, 52, SKIN, g);
+        P('M40,60 L144,60 L128,428 C128,460 56,460 56,428 Z', SKIN);
+      } else if (n === 'you_hand_open') {
+        // tangan rileks tampak punggung/3/4 (TIDAK menampilkan telapak terbuka lebar ke kamera saat diam/jalan)
+        const F = (d, fill = SKIN) => N('path', { d, fill }, g);
+        // ibu jari rileks di sisi dalam (agak menekuk ke dalam/depan, tidak mencuat kaku)
+        F('M186,120 L232,194 C244,218 220,242 200,224 L164,174 Z', SKIN_S);
+        // 4 jari meruncing santai membentuk busur alami (tengah terpanjang, kelingking terpendek)
+        F('M162,158 L184,316 C188,342 152,346 146,320 L132,172 Z');
+        F('M124,168 L138,346 C140,374 102,374 100,346 L96,172 Z');
+        F('M86,162 L88,328 C88,354 54,352 54,326 L58,166 Z');
+        F('M56,152 L48,278 C46,302 16,298 18,274 L30,152 Z');
+        // punggung tangan mulus (tanpa garis lipatan telapak menghadap kamera)
+        F('M98,10 L188,10 C206,68 206,136 186,184 C156,214 90,218 54,186 C34,154 46,78 98,10 Z');
+        LN('M64,176 Q124,188 182,172', SKIN_S, 4.5, g, { opacity: .28 });
+      } else if (n === 'you_hand_wave') {
+        // khusus melambai: telapak tangan menghadap penonton
+        const hg = G({ transform: `translate(0,${h}) scale(1,-1)` }, g);
+        const F = (d, fill = SKIN) => N('path', { d, fill }, hg);
+        EL(184, 152, 56, 68, SKIN, hg);
+        F('M204,132 L262,210 C278,234 248,262 226,238 L178,176 Z', SKIN_S);
+        F('M170,156 L208,342 C214,372 170,378 164,348 L140,180 Z');
+        F('M124,166 L150,382 C152,414 108,414 106,382 L98,172 Z');
+        F('M84,160 L90,358 C90,388 48,386 48,356 L56,166 Z');
+        F('M52,148 L40,298 C36,326 -2,318 4,290 L28,150 Z');
+        F('M98,12 L192,12 C216,74 218,144 196,192 C164,228 90,232 52,196 C28,162 42,84 98,12 Z');
+        LN('M88,152 Q138,178 186,144', SKIN_S, 6, hg, { opacity: .45 });
+      } else if (n === 'you_hand_point') {
+        // telunjuk lurus di sisi ibu jari, 3 jari lain menekuk rapi di belakang/samping
+        P('M68,12 L154,12 C176,72 176,136 156,182 C130,214 78,218 52,186 C36,154 46,82 68,12 Z', SKIN);
+        P('M126,152 L148,376 C148,408 106,408 104,376 L98,156 Z', SKIN);
+        R(48, 160, 42, 68, SKIN_S, 20, g, { opacity: .65 });
+        R(86, 164, 38, 62, SKIN_S, 18, g, { opacity: .55 });
+        P('M152,124 C180,140 192,172 178,200 C166,220 138,220 122,202 L112,172 Z', SKIN_S);
+        LN('M54,162 L134,158', SKIN_S, 5, g, { opacity: .4 });
+      } else if (n === 'you_hand_fist' || n === 'you_hand_grip') {
+        P('M76,12 L166,12 C192,70 202,130 186,178 L62,178 C46,130 56,70 76,12 Z', SKIN);
+        P('M52,138 L206,138 C220,164 218,224 202,262 C188,294 156,308 118,308 C76,308 42,290 32,256 C24,224 30,164 52,138 Z', SKIN);
+        [72, 110, 148, 182].forEach(x => R(x - 14, 196, 28, 72, SKIN_S, 14, g, { opacity: .42 }));
+        R(138, 126, 72, 42, SKIN_S, 20, g, { opacity: .65 });
+      } else if (n === 'you_thigh') {
+        // chino khaki/beige ramping
+        P('M32,78 C32,20 190,20 190,78 L174,394 C174,436 48,436 48,394 Z', KHAKI);
+        P('M152,86 L190,86 L174,392 L146,392 Z', KHAKI_S, { opacity: .35 });
+      } else if (n === 'you_shin') {
+        P('M32,60 C32,12 148,12 148,60 L132,374 C132,408 48,408 48,374 Z', KHAKI);
+        // lipatan manset chino di pergelangan kaki
+        R(38, 336, 104, 46, KHAKI_S, 16, g);
+      } else if (n === 'you_shoe') {
+        // pergelangan kaki tipis + sneakers hitam bersol putih + tali
+        R(60, 0, 140, 48, SKIN_S, 18, g);
+        P('M40,56 C50,28 178,24 230,50 C286,80 398,108 430,146 C444,162 442,190 422,196 L32,196 C12,196 10,164 18,128 Z', SHOE);
+        P('M16,166 L436,166 C440,186 432,202 414,202 L34,202 C16,202 12,186 16,166 Z', SOLE);
+        R(224, 62, 62, 16, '#F5F3EE', 8, g); R(258, 88, 62, 16, '#F5F3EE', 8, g);
+      }
+    }
     const PIECES = [];
     function piece(j, ch, n, ax, ay, sx = 1, sy = sx, { flip = false, rot = 0 } = {}) {
       const [f, w, h] = PI_[n], href = KV + f + '.png', fx = flip ? -1 : 1;
       const g = G({ transform: `rotate(${rot}) scale(${fx * sx},${sy}) translate(${-ax},${-ay})` }, j.el);
-      IMG(href, 0, 0, w, h, g);
+      if (USE_RASTER) IMG(href, 0, 0, w, h, g);
+      else drawVectorPart(n, w, h, g);
       const pc = { g, j, ch, n, w, h, on: true }; PIECES.push(pc); return pc;
     }
     /* ---- puppet builder ---- */
@@ -488,9 +600,9 @@
       const g = G({}, pc.g), fe = { F, g, eyes: [] };
       for (const s of [-1, 1]) {
         const cp = N('clipPath', { id: 'ce' + (++UID) }, defsS), cr = R(0, 0, 1, 1, '#000', 0, cp), eg = G({ 'clip-path': `url(#ce${UID})` }, g);
-        fe.eyes.push({ s, cr, el: EL(0, 0, 1, 1, INK, eg), hl: CI(0, 0, 1, '#FFFFFF', eg), lid: LN('', INK, F.fw * .026, g), cl: LN('', INK, F.fw * .03, g), br: LN('', F.brow, F.fw * .042, g) });
+        fe.eyes.push({ s, cr, sc: EL(0, 0, 1, 1, '#FFFFFF', eg), ir: EL(0, 0, 1, 1, '#3BA47E', eg), el: EL(0, 0, 1, 1, '#1A2428', eg), hl: CI(0, 0, 1, '#FFFFFF', eg), lid: LN('', INK, F.fw * .026, g), cl: LN('', INK, F.fw * .03, g), br: LN('', F.brow, F.fw * .042, g) });
       }
-      fe.mouth = PA('', '#7A2E2E', g, { stroke: INK, 'stroke-width': F.fw * .03, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }); ch.fe = fe;
+      fe.mouth = PA('', '#9E323A', g, { stroke: '#7A242A', 'stroke-width': F.fw * .022, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }); ch.fe = fe;
     }
     function drawFace(ch, t) {
       const fe = ch.fe, F = fe.F, P = evalTrack(ch.ex, t), Bw = evalTrack(ch.ex, t + .1); let [lx, ly] = evalTrack(ch.lk, t);
@@ -498,25 +610,29 @@
       const k = Math.floor(t / .9 + ch.seed), q = ease((t / .9 + ch.seed - k) / .09), js = n => (hash(n * 1.37 + ch.seed) - .5) * .12; lx += js(k - 1) + (js(k) - js(k - 1)) * q; ly += (js(k + 50) - js(k + 49)) * q * .5 + js(k + 49) * .5;
       const bl = blinkAt(ch, t), [eo, lid, sq, , , mW, cur, op0, rd] = P, browY = Bw[3], browIn = Bw[4];
       const op = op0 + .035 * Math.pow(Math.max(0, Math.sin(TAU * (t + ch.seed) / 3.3)), 6);   /* breath */
-      const fsx = lx * F.fw * .05, fsy = ly * F.fw * .03, rx0 = F.fw * .058, ry0 = F.fw * .095;
+      const fsx = lx * F.fw * .05, fsy = ly * F.fw * .03, rx0 = F.fw * .088, ry0 = F.fw * .098;
       for (const e of fe.eyes) {
-        const ex = F.cx + e.s * F.eyeDX + fsx + lx * F.fw * .035, ey = F.eyeY + fsy + ly * F.fw * .03, ry = ry0 * eo, rx = rx0 * (.92 + .08 * eo), L = Math.max(lid, bl);
+        const ex = F.cx + e.s * F.eyeDX + fsx + lx * F.fw * .035, ey = F.eyeY + fsy + ly * F.fw * .03, ry = ry0 * eo, rx = rx0 * (.94 + .06 * eo), L = Math.max(lid, bl);
         const top = ey - ry + 2 * ry * L, bot = ey + ry - 2 * ry * sq * .62, vis = bot - top;
         if (vis < ry * .24) {
-          e.el.setAttribute('ry', .01); e.hl.setAttribute('r', .01); e.lid.setAttribute('d', '');
+          e.sc.setAttribute('ry', .01); e.ir.setAttribute('ry', .01); e.el.setAttribute('ry', .01); e.hl.setAttribute('r', .01); e.lid.setAttribute('d', '');
           const happy = sq > .3 && sq >= lid * .8 && bl < .5, yy = ey + ry * .1;
           e.cl.setAttribute('d', happy ? `M ${ex - rx * 1.15} ${yy + ry * .25} Q ${ex} ${yy - ry * .55} ${ex + rx * 1.15} ${yy + ry * .25}` : `M ${ex - rx * 1.15} ${yy - ry * .05} Q ${ex} ${yy + ry * .42} ${ex + rx * 1.15} ${yy - ry * .05}`);
         }
         else {
-          e.cl.setAttribute('d', ''); e.el.setAttribute('cx', ex); e.el.setAttribute('cy', ey); e.el.setAttribute('rx', rx); e.el.setAttribute('ry', ry);
+          const px = ex + lx * rx * .18, py = ey + ly * ry * .12;
+          e.cl.setAttribute('d', '');
+          e.sc.setAttribute('cx', ex); e.sc.setAttribute('cy', ey); e.sc.setAttribute('rx', rx); e.sc.setAttribute('ry', ry);
+          e.ir.setAttribute('cx', px); e.ir.setAttribute('cy', py); e.ir.setAttribute('rx', rx * .66); e.ir.setAttribute('ry', rx * .66);
+          e.el.setAttribute('cx', px); e.el.setAttribute('cy', py); e.el.setAttribute('rx', rx * .36); e.el.setAttribute('ry', rx * .36);
           e.cr.setAttribute('x', ex - rx - 4); e.cr.setAttribute('y', top); e.cr.setAttribute('width', 2 * rx + 8); e.cr.setAttribute('height', vis);
-          e.hl.setAttribute('cx', ex - rx * .3); e.hl.setAttribute('cy', ey - ry * .36); e.hl.setAttribute('r', rx * (eo > 1.1 ? .36 : .27));
+          e.hl.setAttribute('cx', px - rx * .26); e.hl.setAttribute('cy', py - rx * .28); e.hl.setAttribute('r', rx * (eo > 1.1 ? .28 : .22));
           if (L > .06) { const kk = clamp01b((top - ey) / ry), hw = rx * Math.sqrt(1 - kk * kk) + 3; e.lid.setAttribute('d', `M ${ex - hw} ${top + 1} Q ${ex} ${top - 2} ${ex + hw} ${top + 1}`); } else e.lid.setAttribute('d', '');
         }
-        /* brows: inner end RAISED when worried (browIn>0), lowered when cross (browIn<0) */
-        const bw = F.fw * .085, by = F.eyeY + fsy + ly * F.fw * .02 - ry0 * 1.55 - browY * ry0 * .62, bx = F.cx + e.s * F.eyeDX + fsx * 1.1, ox = bx + e.s * bw * .55, ix = bx - e.s * bw * .5,
-          iy = by - browIn * ry0 * .6, oy = by + browIn * ry0 * .12;
-        e.br.setAttribute('d', `M ${ox} ${oy} Q ${bx} ${(oy + iy) / 2 - ry0 * .22} ${ix} ${iy}`);
+        /* brows: lebar & melengkung alami (tidak pendek/kaku) */
+        const bw = F.fw * .135, by = F.eyeY + fsy + ly * F.fw * .02 - ry0 * 1.48 - browY * ry0 * .62, bx = F.cx + e.s * F.eyeDX + fsx * 1.1, ox = bx + e.s * bw * .52, ix = bx - e.s * bw * .48,
+          iy = by - browIn * ry0 * .6, oy = by + browIn * ry0 * .14;
+        e.br.setAttribute('d', `M ${ox} ${oy} Q ${bx} ${(oy + iy) / 2 - ry0 * .34} ${ix} ${iy}`);
       }
       const MW = F.fw * .30, hw = Math.max(.08, mW) * MW / 2, mx = F.cx + fsx * 1.15, my = F.mouthY + fsy, yc = my - cur * MW * .2, yU = my + cur * MW * .11 - op * MW * .2, yL = my + cur * MW * .18 + op * MW * .58, kx = .5 + .45 * rd;
       const cU = (8 * yU - 2 * yc) / 6, cL = (8 * yL - 2 * yc) / 6;
@@ -587,11 +703,13 @@
     function kartu(t0, t1, { label, value, pre = '', suf = '', dec = 0, src = '', paper = C.cream, labelColor = '#1E6E47', numColor = '#22855A' }) {
       const g = G({ style: 'display:none' }, LU), tg = G({}, g), tj = J(tg, 960, -40);   /* pivot = the string's top above the frame (pendulum) */
       const hw = Math.max(380, label.length * 13.5 + 90), TAG = `M ${-hw} 400 L ${-hw + 130} 290 L ${hw - 130} 290 L ${hw} 400 L ${hw} 790 Q ${hw} 820 ${hw - 30} 820 L ${-hw + 30} 820 Q ${-hw} 820 ${-hw} 790 Z`;
-      PA(TAG, '#06101C', tg, { opacity: .28, transform: 'translate(12,16)' }); PA(TAG, paper, tg); PA(`M ${-hw + 24} 792 L ${hw - 24} 792`, null, tg, { stroke: '#F0E2C2', 'stroke-width': 10, opacity: .8 });
-      CI(0, 335, 30, '#EADBB8', tg); CI(0, 335, 17, '#3B4A42', tg, { opacity: .8 }); PA('M 0 0 L 0 335', null, tg, { stroke: '#EFE6D2', 'stroke-width': 6, 'stroke-linecap': 'round' });
-      TX(0, 446, label, 38, labelColor, tg, { 'letter-spacing': 4 }); PA(`M ${-hw + 70} 480 L ${hw - 70} 480`, null, tg, { stroke: '#D2C29E', 'stroke-width': 5, 'stroke-dasharray': '1 15', 'stroke-linecap': 'round' });
-      const ng = G({}, tg), nj = J(ng, 0, 690), n2 = TX(6, 8, '', 220, labelColor, ng, { opacity: .16 }), nt = TX(0, 0, '', 220, numColor, ng, { 'font-variant-numeric': 'tabular-nums' });
-      const st = src ? TX(0, 764, src, 27, '#8A7B5E', tg, { 'font-weight': 700, opacity: 0 }) : null; UI.cards.push({ t0, t1, g, tj, nj, nt, n2, st, value, pre, suf, dec });
+      PA(TAG, '#06101C', tg, { opacity: .28, transform: 'translate(12,16)' }); PA(TAG, paper, tg);
+      PA(`M ${-hw + 22} 410 L ${-hw + 140} 312 L ${hw - 140} 312 L ${hw - 22} 410 L ${hw - 22} 782 Q ${hw - 22} 800 ${hw - 40} 800 L ${-hw + 40} 800 Q ${-hw + 22} 800 ${-hw + 22} 782 Z`, null, tg, { stroke: '#DFCEAD', 'stroke-width': 3.5, opacity: .85 });
+      PA(`M ${-hw + 24} 792 L ${hw - 24} 792`, null, tg, { stroke: '#F0E2C2', 'stroke-width': 10, opacity: .8 });
+      CI(0, 335, 32, '#DFCEAD', tg); CI(0, 335, 17, '#3B4A42', tg, { opacity: .85 }); PA('M 0 0 L 0 335', null, tg, { stroke: '#EFE6D2', 'stroke-width': 6, 'stroke-linecap': 'round' });
+      TX(0, 448, label, 40, labelColor, tg, { 'letter-spacing': 5 }); PA(`M ${-hw + 70} 484 L ${hw - 70} 484`, null, tg, { stroke: '#CFC09A', 'stroke-width': 5, 'stroke-dasharray': '1 15', 'stroke-linecap': 'round' });
+      const ng = G({}, tg), nj = J(ng, 0, 686), n2 = TX(6, 8, '', 232, labelColor, ng, { opacity: .14 }), nt = TX(0, 0, '', 232, numColor, ng, { 'font-variant-numeric': 'tabular-nums' });
+      const st = src ? TX(0, 766, src, 28, '#7A6C50', tg, { 'font-weight': 700, opacity: 0, 'letter-spacing': 1 }) : null; UI.cards.push({ t0, t1, g, tj, nj, nt, n2, st, value, pre, suf, dec });
     }
     /* wipe(at,{color,band,dIn,dOut}): slanted panel sweeps in right to left (dIn), the cut happens at `at` under it, then the panel
        leaves the same way (dOut) revealing the next shot. Use for section changes / the channel ident, not for every cut. */
@@ -626,24 +744,48 @@
       const sunC = CI(0, 0, 64, C.gold, sun); amb(t => { rays.setAttribute('transform', `rotate(${t * 14})`); sunC.setAttribute('r', 64 + 2.5 * Math.sin(t * 2.1)); });
       const cloud = (x, y, s) => { const g = G({}, p); for (const [dx, dy, r] of [[0, 0, 46], [50, -18, 56], [104, 0, 44], [52, 14, 40]]) CI(dx * s, dy * s, r * s, C.white, g); return g; };
       const c1 = cloud(300, 150, 1), c2 = cloud(1000, 95, .8); amb(t => { c1.setAttribute('transform', `translate(${300 + t * 18},150)`); c2.setAttribute('transform', `translate(${1000 - t * 12},95)`); });
-      PA('M-600 760 L-200 640 L300 700 L800 590 L1300 690 L1800 610 L2500 700 L2500 1400 L-600 1400 Z', C.hill, p);
-      R(-600, 880, 3200, 600, C.grass, 0, p); R(-600, 880, 3200, 18, C.grass2, 0, p); R(-600, 940, 3200, 90, C.walk, 0, p); R(-600, 1030, 3200, 12, C.walk2, 0, p);
+      PA('M-600 770 C-240 600 180 710 560 585 C940 460 1320 690 1740 575 C2080 480 2320 620 2600 660 L2600 1400 L-600 1400 Z', C.hill2, p);
+      PA('M-600 810 C-180 680 260 760 720 665 C1140 580 1500 750 1940 665 C2240 610 2420 710 2600 730 L2600 1400 L-600 1400 Z', C.hill, p);
+      /* siluet pohon jauh & semak latar agar cakrawala tidak terasa kosong */
+      [-120, 60, 1140, 1210, 1680, 1760, 1980].forEach((tx, i) => {
+        const ty = 790 + (i % 3) * 14;
+        R(tx - 5, ty - 20, 10, 100, '#8FA88D', 4, p);
+        CI(tx, ty - 34, 30 + (i % 2) * 10, i % 2 ? '#A6C0A2' : '#96B593', p);
+      });
+      R(-600, 880, 3200, 600, C.grass, 0, p); R(-600, 880, 3200, 18, C.grass2, 0, p);
+      /* pagar kayu rendah sebagai struktur latar tengah */
+      for (let fx = -480; fx < 2480; fx += 150) { R(fx, 818, 14, 66, '#C4A682', 4, p); }
+      R(-500, 832, 3000, 10, '#D2B694', 4, p); R(-500, 858, 3000, 9, '#B79873', 4, p);
+      R(-600, 940, 3200, 90, C.walk, 0, p); R(-600, 940, 3200, 9, C.walk2, 0, p); R(-600, 1030, 3200, 14, C.walk2, 0, p);
+      /* garis nat trotoar mengikuti perspektif 1-titik hilang (VP = 960, 560):
+         tengah lurus vertikal, kiri miring ke kiri-bawah, kanan miring ke kanan-bawah */
+      for (let wx = -560; wx < 2560; wx += 140) {
+        const vx = 960, vy = 560, tPersp = (1030 - vy) / (940 - vy);
+        const wx2 = vx + (wx - vx) * tPersp;
+        PA(`M ${wx} 940 L ${wx2.toFixed(1)} 1030`, null, p, { stroke: C.walk2, 'stroke-width': 3, opacity: .55 });
+      }
       stageLight(p, LIGHTS.siang, null, { area: [-600, -600, 3200, 2000] });   /* lapisan cahaya panggung: di atas langit/bukit/tanah, di bawah benda */
       /* pohon: mahkota bernapas, dua daun gugur */
       const tree = G({ transform: 'translate(330,880)' }, p); R(-22, -300, 44, 300, C.trunk, 8, tree); const crown = G({ transform: 'translate(0,-330)' }, tree);
       for (const [dx, dy, r, c] of [[-70, 10, 110, C.leaf2], [60, -10, 120, C.leaf], [0, -90, 120, C.leaf]]) CI(dx, dy, r, c, crown);
       amb(t => crown.setAttribute('transform', `translate(0,-330) rotate(${1.6 * Math.sin(t * 1.3)})`));
       [0, 1].forEach(i => { const lf = EL(0, 0, 14, 7, C.leaf2, p); amb(t => { const q = ((t + i * 3.1) / 4.2) % 1; lf.setAttribute('transform', `translate(${330 + 60 * Math.sin(q * 9 + i) + i * 80},${560 + q * 330}) rotate(${q * 400})`); lf.setAttribute('opacity', q < .92 ? 1 : (1 - q) / .08); }); });
-      /* papan diegetik untuk ditunjuk */
-      const sg = G({ transform: 'translate(1330,880)' }, p); R(-8, -210, 16, 210, C.trunk, 4, sg); R(-120, -300, 240, 110, C.teal, 16, sg); TX(0, -228, '35–44', 64, C.white, sg);
+      /* papan diegetik berhierarki jelas untuk ditunjuk */
+      const sg = G({ transform: 'translate(1330,880)' }, p);
+      EL(0, 4, 46, 9, C.ink, sg, { opacity: .16 });
+      R(-10, -214, 20, 214, C.trunk, 5, sg);
+      R(-134, -314, 268, 124, '#184F52', 20, sg);
+      R(-124, -304, 248, 104, C.teal, 14, sg);
+      R(-124, -304, 248, 14, C.gold, 7, sg);
+      TX(0, -230, '35–44', 66, C.white, sg, { 'letter-spacing': 2 });
       /* burung + kupu-kupu */
       const bird = LN('M -16 0 Q -8 -10 0 0 Q 8 -10 16 0', C.ink, 4, p); amb(t => bird.setAttribute('transform', `translate(${-100 + ((t * 160) % 2300)},${200 + 12 * Math.sin(t * 3)}) scale(1,${.6 + .4 * Math.sin(t * 14)})`));
       const bfl = [];[0, 1].forEach(i => {
         const b = G({}, p); bfl.push(b); const w1 = EL(-8, 0, 10, 7, i ? C.coral : C.gold, b), w2 = EL(8, 0, 10, 7, i ? C.coral : C.gold, b);
         amb(t => { b.setAttribute('transform', `translate(${900 + i * 500 + 120 * Math.sin(t * .7 + i * 2)},${820 + 30 * Math.sin(t * 1.9 + i)})`); const s = .35 + .65 * Math.abs(Math.sin(t * 16 + i)); w1.setAttribute('rx', 10 * s); w2.setAttribute('rx', 10 * s); });
       });
-      /* rumput bergoyang */
-      const grs = []; for (let i = 0; i < 14; i++) { const x = -200 + i * 170 + hash(i) * 60, gb = LN('M 0 0 Q 4 -22 2 -40', C.grass2, 5, p); grs.push(gb); amb(t => gb.setAttribute('transform', `translate(${x},${884}) rotate(${6 * Math.sin(t * 2.2 + i)})`)); }
+      /* rumput rumpun alami (bukan satu garis lurus) */
+      const grs = []; for (let i = 0; i < 14; i++) { const x = -200 + i * 170 + hash(i) * 60, gb = LN('M -10 0 Q -14 -16 -18 -24 M 0 0 Q 2 -24 5 -32 M 10 0 Q 14 -14 18 -22', C.grass2, 4.5, p); grs.push(gb); amb(t => gb.setAttribute('transform', `translate(${x},${884}) rotate(${6 * Math.sin(t * 2.2 + i)})`)); }
       Y = puppet(p, 760, 960, 1, 'you', { light: LIGHTS.siang, sc: P });
       /* cahaya latar = cahaya tokoh: satu gradasi + rim per BENDA (kelompokkan bentuk satu benda dalam satu <g> dulu) */
       [tree, sg].forEach(el => lightObj(el, LIGHTS.siang));
@@ -691,7 +833,7 @@
       sc.addEventListener('pointerdown', () => { drag = true; tl.pause(); }); addEventListener('pointerup', () => drag = false);
       sc.addEventListener('input', () => { tl.pause(); tl.time(sc.value / 1000 * DUR, false); frame(); if (audioOn) vo.pause(); }); $('#dPlay').onclick = () => { if (tl.paused()) { tl.play(); if (hasVO) { vo.currentTime = tl.time(); vo.play().then(() => audioOn = true).catch(() => { }); } } else { tl.pause(); vo.pause(); } };
     }
-    const IMGS = Object.values(PI_).map(v => KV + v[0] + '.png');
+    const IMGS = USE_RASTER ? Object.values(PI_).map(v => KV + v[0] + '.png') : [];
     const imgReady = Promise.all(IMGS.map(s => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = s; })));
     Promise.all([document.fonts.load('800 80px "Baloo 2"').catch(() => { }), document.fonts.ready, imgReady]).then(() => {
       tl.time(0, false); frame(); window.OPENER.ready = true; if (q.has('clean')) return; if (!hasVO) { start(); return; }
