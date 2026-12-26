@@ -257,10 +257,15 @@ harus ditutup. Selain itu, **mulai dari `assets/starter-explainer-panggung-raste
 vektor). Mesin yang sudah teruji tertanam di sana: `puppet()` raster, wajah kode,
 CAHAYA PER TUBUH (`bodyLight`/`lightBodies`), tutup siku (`RIG.cap`), batas siku (`waveO`,
 `bend`), IK dua tulang, `cekProporsi()` + `?proporsi=1`, ambient sebagai fungsi murni `AMB(t)`
-(tanpa tween `repeat:-1`). Contoh part lengkap di `assets/contoh-tokoh/you/` (salin ke proyek
-bersama starter). Yang diganti: `KV`, `PI_`, `RIG` (titik sendi diukur di gambar), `LIGHTS`,
+(tanpa tween `repeat:-1`). Yang diganti: `KV`, `PI_`, `RIG` (titik sendi diukur di gambar), `LIGHTS`,
 panggung dan timeline demo. Jangan menambahkan gradasi per potongan kembali.
 
+- **Daftar & deskripsi visual part raster standar (12 berkas PNG transparan, gaya ilustrasi flat-bergradasi lembut tanpa outline tebal):**
+  - `head.png` — kepala lonjong warna kulit persik hangat dengan dua telinga di samping, **wajah polos total tanpa mata/alis/mulut**, rambut cokelat belah samping yang menyatu di bagian atas dan pelipis.
+  - `torso.png` — kemeja biru langit berkerah dengan empat kancing putih di tengah dan satu saku dada di kiri, leher kulit di atas, potongan bahu membulat tanpa lengan, bagian bawah terselip ke celana krem/khaki berikat pinggang cokelat gesper logam.
+  - `uparm.png`, `forearm.png` — potongan lengan atas (berlengan kemeja biru) dan lengan bawah kulit, dipisah di sendi siku.
+  - `thigh.png`, `shin.png`, `shoe.png` — potongan paha & betis celana krem/khaki dan sepatu terpisah di sendi lutut & mata kaki.
+  - Pose tangan kulit polos lima jari (pergelangan lurus di atas, jari membulat lembut ke bawah): `hand_open.png` (telapak terbuka, lima jari merentang), `hand_fist.png` (mengepal), `hand_grip.png` (menggenggam), `hand_point.png` (menunjuk), `hand_wave.png` (melambai).
 - **Lembar part** di latar magenta, satu potong per sel: kepala POLOS (tanpa mata/alis/
   mulut, tanpa leher di bawah dagu), badan tanpa lengan/kepala, lengan atas (berlengan
   baju), lengan bawah, 4–5 bentuk tangan, paha, betis, sepatu tampak samping. Tokoh

@@ -15,7 +15,7 @@ metadata:
 
 Repo ini difokuskan pada **tiga gaya explainer**:
 1. **Kartun kolase** (`assets/starter-explainer-kartun.html`)
-2. **Kartun panggung** (`assets/starter-explainer-panggung*.html` + `assets/contoh-tokoh/`)
+2. **Kartun panggung** (`assets/starter-explainer-panggung*.html`)
 3. **Peta satelit** (`assets/starter-explainer-peta.html`)
 
 Patuhi panduan di bawah dan dokumen di `references/` sebelum menulis kode.
@@ -81,5 +81,3 @@ Sebelum menyerahkan, cek kode:
 | `assets/starter-explainer-panggung-raster.html` | Starter kartun panggung raster bersendi + daftar shot |
 | `assets/starter-explainer-panggung.html` | Starter kartun panggung SVG/GSAP |
 | `assets/starter-explainer-peta.html` | Starter peta satelit (WebGL) |
-| `assets/contoh-tokoh/` | Contoh potongan tokoh (`lentur/` dan `you/`) untuk starter tokoh gambar/raster |
-| `docs/gallery/` | Preview gambar untuk ketiga gaya (`11-cartoon-collage.jpg`, `06-cartoon-stage.jpg`, `13-satellite-map.jpg`) |

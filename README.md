@@ -12,7 +12,7 @@ Built as a single `index.html` that plays like video, not like slides — focuse
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Cursor-7a5af5?style=flat-square)](#install)
 
-[What you can make](#what-you-can-make) · [Style gallery](#style-gallery) · [Workflow](#recommended-workflow) · [Example prompts](#example-prompts) · [Install](#install) · [Repository layout](#repository-layout) · [FAQ](#faq)
+[What you can make](#what-you-can-make) · [Style overview](#style-overview) · [Workflow](#recommended-workflow) · [Example prompts](#example-prompts) · [Install](#install) · [Repository layout](#repository-layout) · [FAQ](#faq)
 
 </div>
 
@@ -32,19 +32,7 @@ Ask an AI agent for "an explainer video" and you usually get **slides**: one sec
 
 Every deliverable is a single `index.html`: double-click to play, autoplay + loop, `?debug=1` for a scrub bar.
 
-## Style gallery
-
-> Each frame below is a preview built with fictional data. The cartoon cutouts were generated with GPT Image 2.5; the cartoon stage frame is a still from its starter's Canvas demo; the satellite map uses NASA Blue Marble imagery and Natural Earth borders.
-
-<table>
-<tr>
-<td width="33%"><img src="docs/gallery/11-cartoon-collage.jpg" alt="Cartoon collage explainer"><br><b>Cartoon collage</b> · explainer<br><sub>Cream paper, flat illustration cutouts, color pills, handwriting. Science, education.</sub></td>
-<td width="33%"><img src="docs/gallery/06-cartoon-stage.jpg" alt="Cartoon stage explainer"><br><b>Cartoon stage</b> · explainer<br><sub>One living stage per scene, springy characters that act, a camera that follows them. Education with characters.</sub></td>
-<td width="33%"><img src="docs/gallery/13-satellite-map.jpg" alt="Satellite map explainer"><br><b>Satellite map</b> · explainer<br><sub>One globe the camera flies over, regions that glow when named, routes with moving cargo, pinned cards. Geography, trade, exploration history.</sub></td>
-</tr>
-</table>
-
-### The three explainer styles
+## Style overview
 
 | Style | Look | Best for | Starter |
 |---|---|---|---|
@@ -121,11 +109,6 @@ assets/
                                                same engine, characters from generated part sheets
   starter-explainer-panggung-raster.html       cartoon stage with generated, jointed characters + shot list
   starter-explainer-peta.html                  satellite map starter (WebGL)
-  contoh-tokoh/                                sample character sheets and parts (lentur/ and you/)
-docs/gallery/
-  06-cartoon-stage.jpg                         cartoon stage preview
-  11-cartoon-collage.jpg                       cartoon collage preview
-  13-satellite-map.jpg                         satellite map preview
 ```
 
 ## FAQ

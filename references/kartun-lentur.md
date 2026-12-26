@@ -211,8 +211,7 @@ Periksa visual di browser dengan `?debug=1` (panel scrub, kecepatan 0,25× bila 
 ## Tokoh gambar: bagian tubuh dari generator gambar
 
 Pilihan di samping tokoh vektor, **bukan bawaan**. Mesin, aksi, kamera, dan cara menulis ceritanya sama persis; yang berganti
-hanya gambarnya. Mulai dari `assets/starter-explainer-panggung-lentur-gambar.html` (salin bersama
-`assets/contoh-tokoh/lentur/tokoh-gambar.js`, lalu sesuaikan `src`-nya).
+hanya gambarnya. Mulai dari `assets/starter-explainer-panggung-lentur-gambar.html` (siapkan `tokoh-gambar.js` berisi metadata dan `src` gambar potongan tokohmu).
 
 |                  | Tokoh vektor (bawaan)                       | Tokoh gambar                                                 |
 | ---------------- | ------------------------------------------- | ------------------------------------------------------------ |
@@ -233,8 +232,7 @@ Butuh generator gambar yang bisa menerima gambar acuan dan menghasilkan **latar 
    _arms clearly shorter than legs, wrists at hip height, thumbs toward the body, five well-formed fingers, no outlines_.
    Minta user menyetujui rupa tokohnya di tahap ini; sesudahnya setiap perubahan berarti membuat ulang semua lembar.
 2. **Lembar badan** per tokoh, acuan = gambar 1.
-3. **Lembar lengan** per tokoh: tujuh lengan lurus, hanya tangannya yang berbeda. Acuan = `contoh-tokoh/lentur/anak-lengan.webp`
-   (untuk susunan dan pose) + gambar 1 (untuk baju dan kulit).
+3. **Lembar lengan** per tokoh: tujuh lengan lurus, hanya tangannya yang berbeda. Acuan = susunan tujuh pose lengan + gambar 1 (untuk baju dan kulit).
 4. **Lembar telapak** per tokoh: tiga lengan yang sama dilihat dari sisi telapak. Acuan = lembar 3 tokoh itu.
 
 Kerangka prompt lembar badan (ganti yang di dalam `<…>`):
@@ -274,9 +272,56 @@ di kiri, muka benar-benar polos. Yang gagal dibuat ulang; menambal di kode selal
 
 ### 2. Potong
 
-Potong tiap lembar menjadi potongan transparan terpisah, lalu siapkan metadata ukuran dan warna kulit (contoh jadi: `assets/contoh-tokoh/lentur/tokoh.json` dan `assets/contoh-tokoh/lentur/tokoh-gambar.js`). _(Skrip `scripts/potong-tokoh.py` tidak disertakan di repo ini.)_
+Potong tiap lembar menjadi potongan transparan terpisah, lalu siapkan metadata ukuran dan warna kulit di `tokoh.json` dan `tokoh-gambar.js`. _(Skrip `scripts/potong-tokoh.py` tidak disertakan di repo ini.)_
 
-`tokoh.json`:
+### Deskripsi visual acuan tokoh gambar (pengganti file gambar)
+
+Gaya lukis **bertekstur lembut seperti boneka clay/kain 2.5D tanpa garis tepi (no outline)**, pencahayaan halus dari atas-kiri, latar belakang transparan polos, semua wajah **polos tanpa mata/alis/mulut** (ekspresi digambar oleh kode):
+
+- **Contoh 1 — `anak` (anak laki-laki):**
+  - *Lembar badan (grid 2 baris, terpisah rapi tanpa bersentuhan):*
+    - Baris atas: (1) kepala bulat oval kulit sawo matang hangat dengan dua telinga, **wajah polos total**; (2) rambut jabrik ungu-gelap/cokelat tua bertekstur helai kuas sebagai potongan depan terpisah; (3) kaus kuning mustard berkerah rib krem dengan dua garis putih mendatar di dada, leher kulit menonjol di atas, tanpa lengan.
+    - Baris bawah: (1) celana pendek denim biru tua dengan jahitan kuning & kancing logam; (2) satu tungkai lurus berdiri (potongan paha celana denim → betis kulit → kaus kaki rib krem di bawah); (3) sepatu kets kanvas merah bertali putih tampak samping; (4) sepatu kets merah tampak depan.
+  - *Lembar lengan (7 lengan lurus sejajar mendatar, pangkal membulat di atas dengan lengan kaus kuning bermanset krem, menghadap ke bawah, semua lima jari, jempol di sisi kiri):*
+    1. Tangan menggantung rileks (jari agak rapat).
+    2. Mengepal (fist).
+    3. Terbuka lebar / melambai (lima jari merentang).
+    4. Menunjuk ke bawah (telunjuk lurus).
+    5. Acung jempol (jempol menghadap samping).
+    6. Pose mencubit / OK (ujung jempol & telunjuk bertemu).
+    7. Tangan rileks sedikit miring (variasi santai).
+- **Contoh 2 — `kakak` (perempuan dewasa berkerudung):**
+  - *Lembar badan (grid 2 baris):*
+    - Baris atas: (1) kepala berkerudung hijau teal berlipit lembut dengan oval wajah kulit **polos total**; (2) lipatan kain/syal kerudung bagian dada berwarna teal senada sebagai potongan terpisah (untuk menutupi bahu di atas lengan); (3) sweater rajut krem bertekstur garis vertikal dengan kerah & keliman rib.
+    - Baris bawah: (1) rok lipit panjang berwarna terakota/merah bata; (2) sepatu kets kanvas biru dongker bertali putih dengan kaus kaki rib biru tampak samping; (3) sepatu kets yang sama tampak depan.
+  - *Lembar lengan & telapak:* mengikuti susunan 7 pose lengan + 3 pose telapak menghadap depan (`grip`, `point`, `pinch`) dengan lengan sweater panjang bermanset rajut krem.
+
+Susunan berkas referensi tokoh gambar (format `.webp` transparan):
+
+- Per tokoh: `<nama>-badan.webp`, `<nama>-lengan.webp`, `<nama>-telapak.webp`
+- Metadata: `tokoh.json` + `tokoh-gambar.js`
+
+Contoh `tokoh.json` (untuk tokoh anak dan tokoh dewasa berkerudung):
+
+```json
+{
+  "anak": {
+    "dasar": "anak",
+    "badan": "anak-badan.webp",
+    "lengan": ["anak-lengan.webp", "anak-telapak.webp"]
+  },
+  "kakak": {
+    "dasar": "dewasa",
+    "badan": "kakak-badan.webp",
+    "lengan": ["kakak-lengan.webp", "kakak-telapak.webp"],
+    "kepala": "kerudung",
+    "bawah": "rok",
+    "lengan_baju": "panjang"
+  }
+}
+```
+
+Contoh skema `tokoh.json`:
 
 ```json
 {
