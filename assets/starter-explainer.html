@@ -55,6 +55,7 @@
     body {
       margin: 0;
       height: 100%;
+      height: 100dvh;
       background: #0a0f1e;
       overflow: hidden
     }
@@ -71,8 +72,9 @@
       color: var(--ink)
     }
 
-    /* diposisikan absolut + translate(-50%,-50%): grid center akan terpotong */
-    #stage svg {
+    /* diposisikan absolut + translate(-50%,-50%): grid center akan terpotong.
+       Selector dibatasi ke SVG langsung milik .view agar SVG grafik di dalam kartu (.cut) tidak ikut tertimpa inset:0! */
+    #stage > .view > svg {
       position: absolute;
       inset: 0;
       width: 1920px;
@@ -121,9 +123,8 @@
       gap: 18px;
       padding: 8px 26px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .78);
-      box-shadow: 0 6px 24px rgba(10, 15, 30, .1);
-      backdrop-filter: blur(6px)
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 6px 24px rgba(10, 15, 30, .1)
     }
 
     .kick::before,
@@ -170,7 +171,11 @@
       opacity: 0;
       box-shadow: 0 28px 60px rgba(23, 37, 66, .16), 0 4px 12px rgba(23, 37, 66, .08);
       border: 3px solid rgba(23, 37, 66, .08);
-      overflow: visible
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 38px 24px;
+      box-sizing: border-box
     }
 
     .cut-tape {
@@ -187,37 +192,42 @@
     }
 
     .cut-head {
-      position: absolute;
-      left: 34px;
-      top: 30px;
       font-weight: 800;
-      font-size: 22px;
-      letter-spacing: .14em;
+      font-size: 26px;
+      letter-spacing: .1em;
+      line-height: 1.15;
       color: var(--ink-soft);
       text-transform: uppercase
     }
 
     .cut-title {
-      position: absolute;
-      left: 34px;
-      top: 60px;
+      margin-top: 8px;
       font-family: 'Unbounded', sans-serif;
       font-weight: 900;
-      font-size: 44px;
+      font-size: 40px;
       color: var(--ink);
       letter-spacing: -.02em;
-      line-height: 1.1
+      line-height: 1.15
+    }
+
+    .cut-chart {
+      display: block;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-top: 18px;
+      overflow: visible
     }
 
     .hand {
       position: absolute;
-      left: 290px;
-      top: 790px;
+      left: 240px;
+      top: 815px;
       opacity: 0;
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 18px 30px;
+      gap: 20px;
+      padding: 20px 34px;
       border-radius: 18px;
       background: #fffdf6;
       border: 3px solid var(--accent);
@@ -233,18 +243,19 @@
     }
 
     .hand-main {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 800;
       color: var(--ink);
       letter-spacing: -.01em;
-      line-height: 1.05
+      line-height: 1.15
     }
 
     .hand-sub {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--accent);
-      margin-top: 4px;
+      margin-top: 8px;
+      line-height: 1.2;
       letter-spacing: .02em
     }
 
@@ -347,41 +358,41 @@
           <circle cx="1100" cy="490" r="10" fill="#d7262c" />
         </svg>
         <!-- aset kolase: cutout PNG / foto / SVG, posisi absolut di panggung 1920x1080; boleh lebih besar dari frame -->
-        <div class="cut" id="cutA" style="left:240px;top:210px;width:580px;height:520px;background:#ffffff">
+        <div class="cut" id="cutA" style="left:240px;top:185px;width:580px;height:560px;background:#ffffff">
           <div class="cut-tape"></div>
           <div class="cut-head">Profil Elevasi</div>
           <div class="cut-title">Rute Datar</div>
-          <svg viewBox="0 0 580 340" style="position:absolute;left:0;bottom:0;width:580px;height:340px">
-            <path d="M40 250 L540 250" stroke="#d9e1ed" stroke-width="2" stroke-dasharray="8 8" />
-            <path d="M40 190 L540 190" stroke="#d9e1ed" stroke-width="2" stroke-dasharray="8 8" />
-            <path d="M40 265 C140 260 190 140 290 145 C390 150 440 225 540 210 L540 300 L40 300 Z" fill="#cfe0f5"
+          <svg class="cut-chart" viewBox="0 0 504 340" preserveAspectRatio="xMidYMid meet">
+            <path d="M12 225 L492 225" stroke="#d9e1ed" stroke-width="2" stroke-dasharray="8 8" />
+            <path d="M12 165 L492 165" stroke="#d9e1ed" stroke-width="2" stroke-dasharray="8 8" />
+            <path d="M12 240 C112 235 156 115 252 120 C348 125 392 200 492 185 L492 275 L12 275 Z" fill="#cfe0f5"
               opacity=".75" />
-            <path d="M40 265 C140 260 190 140 290 145 C390 150 440 225 540 210" fill="none" stroke="#172542"
+            <path d="M12 240 C112 235 156 115 252 120 C348 125 392 200 492 185" fill="none" stroke="#172542"
               stroke-width="6" stroke-linecap="round" />
-            <circle cx="290" cy="145" r="11" fill="#d7262c" stroke="#fff" stroke-width="4" />
-            <text x="290" y="118" text-anchor="middle" font-size="24" font-weight="800" fill="#d7262c"
+            <circle cx="252" cy="120" r="11" fill="#d7262c" stroke="#fff" stroke-width="4" />
+            <text x="252" y="84" text-anchor="middle" font-size="24" font-weight="800" fill="#d7262c"
               font-family="Plus Jakarta Sans,sans-serif">Puncak 140 m</text>
-            <text x="44" y="324" font-size="20" font-weight="700" fill="#5b6d8f"
+            <text x="12" y="314" font-size="22" font-weight="700" fill="#5b6d8f"
               font-family="Plus Jakarta Sans,sans-serif">0 km</text>
-            <text x="536" y="324" text-anchor="end" font-size="20" font-weight="700" fill="#5b6d8f"
+            <text x="492" y="314" text-anchor="end" font-size="22" font-weight="700" fill="#5b6d8f"
               font-family="Plus Jakarta Sans,sans-serif">142 km</text>
           </svg>
         </div>
         <div class="cut" id="cutB"
-          style="left:1080px;top:270px;width:620px;height:470px;background:#eef5e4;border-color:rgba(115,165,95,.28)">
+          style="left:1080px;top:215px;width:620px;height:530px;background:#eef5e4;border-color:rgba(115,165,95,.28)">
           <div class="cut-tape" style="transform:translateX(-50%) rotate(2.5deg)"></div>
           <div class="cut-head" style="color:#456c35">Perbandingan Waktu</div>
           <div class="cut-title" style="color:#172542">3× Lebih Cepat</div>
-          <svg viewBox="0 0 620 290" style="position:absolute;left:0;bottom:0;width:620px;height:290px">
-            <text x="44" y="76" font-size="24" font-weight="800" fill="#3d4f73"
+          <svg class="cut-chart" viewBox="0 0 544 310" preserveAspectRatio="xMidYMid meet">
+            <text x="4" y="48" font-size="24" font-weight="800" fill="#3d4f73"
               font-family="Plus Jakarta Sans,sans-serif">Kereta Cepat</text>
-            <rect x="44" y="96" width="210" height="44" rx="14" fill="#d7262c" />
-            <text x="272" y="128" font-size="30" font-weight="900" fill="#d7262c" font-family="Unbounded,sans-serif">45
-              mnt</text>
-            <text x="44" y="196" font-size="24" font-weight="800" fill="#5b6d8f"
+            <rect x="4" y="68" width="210" height="44" rx="14" fill="#d7262c" />
+            <text x="234" y="101" font-size="30" font-weight="900" fill="#d7262c"
+              font-family="Unbounded,sans-serif">45 mnt</text>
+            <text x="4" y="176" font-size="24" font-weight="800" fill="#5b6d8f"
               font-family="Plus Jakarta Sans,sans-serif">Jalur Darat</text>
-            <rect x="44" y="216" width="490" height="44" rx="14" fill="#8fa883" opacity=".65" />
-            <text x="44" y="280" font-size="22" font-weight="700" fill="#456c35"
+            <rect x="4" y="196" width="490" height="44" rx="14" fill="#8fa883" opacity=".65" />
+            <text x="4" y="278" font-size="23" font-weight="700" fill="#456c35"
               font-family="Plus Jakarta Sans,sans-serif">Estimasi 2 jam 15 mnt</text>
           </svg>
         </div>
@@ -425,8 +436,9 @@
     function fit() { const s = Math.min(innerWidth / W, innerHeight / H); $('#stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
     addEventListener('resize', fit); fit();
 
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* ---------- profil kecepatan (px/dtk di bidang subjek) → jarak D(t); semuanya fungsi waktu ---------- */
-    const VK = [[0, 600], [1.2, 900], [15, 900], [19, 0], [DUR + 1, 0]];   // [detik, kecepatan]; ubah untuk berhenti/melaju
+    const VK = [[0, 600], [1.2, 900], [15, 900], [17.2, 420], [19, 0], [DUR + 1, 0]];   // [detik, kecepatan]; deselerasi bertahap seperti inersia nyata
     const vAt = t => { for (let i = 1; i < VK.length; i++) { if (t <= VK[i][0]) { const [t0, v0] = VK[i - 1], [t1, v1] = VK[i]; return v0 + (v1 - v0) * (t - t0) / (t1 - t0); } } return 0; };
     const DT = 1 / 240, DA = [0]; for (let i = 1; i <= (DUR + 1) / DT; i++)DA[i] = DA[i - 1] + vAt(i * DT) * DT;
     const D = t => { const i = Math.max(0, Math.min(DA.length - 2, t / DT)), k = Math.floor(i); return DA[k] + (DA[k + 1] - DA[k]) * (i - k); };
@@ -563,8 +575,8 @@
       const p = S('g', { transform: `translate(${x} ${y})` }, mapArt);
       S('circle', { r: 22, fill: 'var(--accent)', opacity: .2 }, p);
       S('circle', { r: 11, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 5 }, p);
-      S('rect', { x: align === 'end' ? -180 : -90, y: dy - 30, width: 180, height: 36, rx: 18, fill: '#fff', opacity: .92 }, p);
-      T(label, align === 'end' ? -90 : 0, dy - 5, { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, 'letter-spacing': '.1em', fill: 'var(--ink)' }, p);
+      S('rect', { x: align === 'end' ? -220 : -110, y: dy - 38, width: 220, height: 48, rx: 24, fill: '#fff', opacity: .94 }, p);
+      T(label, align === 'end' ? -110 : 0, dy - 4, { 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, 'letter-spacing': '.06em', fill: 'var(--ink)' }, p);
     };
     pin(460, 330, 'STASIUN A', 'middle', -30);
     pin(1560, 790, 'STASIUN B', 'middle', 58);
@@ -586,11 +598,11 @@
     const home = (at, dur = 1.2) => look(at, 960, 540, 1, dur, 'power2.inOut');                                              // zoom out, lalu DIAM
     const into = (cutAt, x, y, z) => tl.to(C, { x, y, z, duration: .9, ease: 'power2.in', onUpdate: applyCam }, cutAt - .9);          // push-through sebelum cut
     const settle = (cutAt, x, y, z) => tl.to(C, { x, y, z: z * .94, duration: 1.1, ease: 'power3.out', onUpdate: applyCam }, cutAt);   // mendarat setelah cut
-    /* aset masuk dengan blur berarah lalu TETAP hidup (ayunan +-25 px / 1,5 dtk + putaran) */
-    function fly(at, sel, { from = 'left', dur = .7 } = {}) {
+    /* aset masuk dengan blur berarah lalu drift halus yang menjaga keterbacaan kartu data (data card ≠ boneka) */
+    function fly(at, sel, { from = 'left', dur = .7, idle = true } = {}) {
       const dx = from === 'left' ? -260 : from === 'right' ? 260 : 0, dy = from === 'top' ? -220 : from === 'bottom' ? 220 : 0;
       tl.fromTo(sel, { opacity: 0, x: dx, y: dy, filter: 'blur(14px)', rotation: from === 'left' ? -6 : 6 }, { opacity: 1, x: 0, y: 0, filter: 'blur(0px)', rotation: 0, duration: dur, ease: 'power4.out' }, at);
-      tl.to(sel, { y: '+=25', rotation: '+=1.5', duration: 1.5, yoyo: true, repeat: -1, ease: 'sine.inOut' }, at + dur);
+      if (idle && !REDUCED_MOTION) tl.to(sel, { y: '+=5', duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut' }, at + dur);
     }
     const flyOut = (at, sel) => tl.to(sel, { opacity: 0, y: -120, filter: 'blur(12px)', duration: .4, ease: 'power2.in' }, at);
 
@@ -618,29 +630,41 @@
     tl.fromTo('#noteA', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4 }, 19.5);   // teks setelah zoom out SELESAI
     tl.to({}, { duration: .01 }, DUR);
 
-    /* ---------- render: fungsi murni dari tl.time() ---------- */
+    /* ---------- render: fungsi murni dari tl.time() (transform langsung tanpa gsap.set di loop 60fps) ---------- */
     function render() {
       const t = tl.time(), d = D(t);
-      for (const s of strips) gsap.set(s.el, { x: -mod(d * s.f, P) });
+      for (const s of strips) s.el.setAttribute('transform', `translate(${(-mod(d * s.f, P)).toFixed(2)} 0)`);
       for (const o of objs) {
         if (t < o.t0 || t > o.t1) { o.el.setAttribute('visibility', 'hidden'); continue; } const x = o.x0 - (d - o.d0) * o.f;
-        if (x + o.w < -100 || x > W + 240) { o.el.setAttribute('visibility', 'hidden'); continue; } o.el.removeAttribute('visibility'); gsap.set(o.el, { x });
+        if (x + o.w < -100 || x > W + 240) { o.el.setAttribute('visibility', 'hidden'); continue; } o.el.removeAttribute('visibility'); o.el.setAttribute('transform', `translate(${x.toFixed(2)} 0)`);
       }   // removeAttribute, bukan 'visible' (menembus view yang disembunyikan)
-      hero.setAttribute('transform', `translate(${HX} ${HY + Math.sin(t * 9) * 2.5}) rotate(${Math.sin(t * 3.1) * .25})`);   // atribut transform langsung: titik asal (0,0) lokal
-      const spd = vAt(t) / 900; speedLines.setAttribute('opacity', (.5 * spd).toFixed(3));
-      speedLines.setAttribute('transform', `translate(${-mod(d * 1.35, W) + 400} 0)`);
-      const rot = (d / 18) * 57.3; wheels.forEach(w => { if (!w.__b) w.__b = w.getAttribute('transform'); w.setAttribute('transform', `${w.__b} rotate(${rot % 360})`); });
-      const [z, cx, cy] = camAt(t); $('#sideCam').setAttribute('transform', `translate(960 540) scale(${z * (1 + Math.sin(t * .9) * .006)}) translate(${-cx} ${-cy})`);
+      const bounce = REDUCED_MOTION ? 0 : Math.sin(t * 9) * 2.2, pitch = REDUCED_MOTION ? 0 : Math.sin(t * 3.1) * .2;
+      hero.setAttribute('transform', `translate(${HX} ${(HY + bounce).toFixed(2)}) rotate(${pitch.toFixed(3)})`);   // atribut transform langsung: titik asal (0,0) lokal
+      const spd = vAt(t) / 900; speedLines.setAttribute('opacity', (REDUCED_MOTION ? 0 : .5 * spd).toFixed(3));
+      speedLines.setAttribute('transform', `translate(${(-mod(d * 1.35, W) + 400).toFixed(2)} 0)`);
+      const rot = (d / 18) * 57.3; wheels.forEach(w => { if (!w.__b) w.__b = w.getAttribute('transform'); w.setAttribute('transform', `${w.__b} rotate(${(rot % 360).toFixed(1)})`); });
+      const [z, cx, cy] = camAt(t), breath = REDUCED_MOTION ? 1 : 1 + Math.sin(t * .9) * .006;
+      $('#sideCam').setAttribute('transform', `translate(960 540) scale(${(z * breath).toFixed(4)}) translate(${-cx} ${-cy})`);
       renderMap(t);
     }
     gsap.ticker.add(render);
 
-    /* ---------- kontrol: autoplay + loop, tanpa player. ?debug=1 = panel scrub, ?clean=1 = untuk export (tidak autoplay) ---------- */
+    /* ---------- kontrol: autoplay + loop via ticker (aman terhadap tween repeat:-1), tanpa player. ?debug=1 = panel scrub, ?clean=1 = untuk export ---------- */
     const q = new URLSearchParams(location.search), vo = $('#vo'), hasVO = !!vo.getAttribute('src'); let audioOn = false;
     function start() { tl.play(0); if (hasVO) { vo.currentTime = 0; vo.play().then(() => audioOn = true).catch(() => { }); } }
-    tl.eventCallback('onComplete', () => start());                 // loop
-    gsap.ticker.add(() => { if (!audioOn || tl.paused()) return; if (Math.abs(vo.currentTime - tl.time()) > .12) vo.currentTime = tl.time(); });
-    window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(t, false); applyCam(); render(); }, play: start };
+    const loopTick = () => {
+      if (tl.paused()) return;
+      if (tl.time() >= DUR) { start(); return; }
+      if (audioOn && hasVO) { const d = vo.currentTime - tl.time(); if (Math.abs(d) > .3) vo.currentTime = tl.time(); }
+    };
+    gsap.ticker.add(loopTick);
+    const onKey = e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? tl.play() : tl.pause(); } };
+    window.OPENER = {
+      W, H, DURATION: DUR, tl, ready: false,
+      seek(t) { tl.pause(t, false); applyCam(); render(); },
+      play: start,
+      destroy() { gsap.ticker.remove(render); gsap.ticker.remove(loopTick); removeEventListener('resize', fit); removeEventListener('keydown', onKey); tl.kill(); }
+    };
     /* ================= FOOTAGE — layer video yang terikat timeline (seperti footage di After Effects) =================
        Markup : <div class="clipbox"><video class="clip" src="assets/klip.mp4" muted playsinline preload="auto"></video></div>
        Pasang : const k = clip($('#v1'), {at:4, in:1.5, out:6, rate:1, hold:false});
@@ -687,15 +711,16 @@
     gsap.ticker.add(function () { if (CLIPS.length) syncClips(window.OPENER.tl.time(), !window.OPENER.tl.paused()); });
     window.OPENER.clipsReady = function () { return CLIPS.every(function (c) { return c.el.readyState >= 2; }); };
     window.OPENER.seekFrame = function (t) { window.OPENER.seek(t); return seekClips(t); };   // ekspor/snap: tunggu frame klip
-    addEventListener('keydown', e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? tl.play() : tl.pause(); } });
+    addEventListener('keydown', onKey);
     if (q.has('debug')) {
       const dbg = $('#dbg'); dbg.style.display = 'flex'; const sc = $('#dScrub'), ck = $('#dClock'); let drag = false;
+      $('#dPlay').setAttribute('aria-label', 'Putar atau jeda animasi'); sc.setAttribute('aria-label', 'Posisi waktu');
       gsap.ticker.add(() => { if (!drag) sc.value = String(tl.time() / DUR * 1000); ck.textContent = tl.time().toFixed(2) + 's'; $('#dPlay').textContent = tl.paused() ? 'Play' : 'Pause'; });
       sc.addEventListener('pointerdown', () => { drag = true; tl.pause(); }); addEventListener('pointerup', () => drag = false);
       sc.addEventListener('input', () => { tl.pause(); tl.time(sc.value / 1000 * DUR); }); $('#dPlay').onclick = () => tl.paused() ? tl.play() : tl.pause();
     }
     document.fonts.ready.then(() => {
-      render(); window.OPENER.ready = true; if (q.has('clean')) return;
+      render(); window.OPENER.ready = true; if (q.has('clean') || REDUCED_MOTION) return;
       if (!hasVO) { start(); return; }
       /* ada suara: coba mulai langsung; bila autoplay diblokir, tahan frame 0 dan mulai pada klik/tombol pertama (tanpa teks petunjuk) */
       vo.play().then(() => { audioOn = true; vo.currentTime = 0; tl.play(0); }).catch(() => { const go = () => { removeEventListener('pointerdown', go); removeEventListener('keydown', go); start(); }; addEventListener('pointerdown', go); addEventListener('keydown', go); });

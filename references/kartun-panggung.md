@@ -20,13 +20,13 @@ kalimat; gambar membawa makna; **tidak ada caption**.
 Bedakan dari mode lain di skill ini:
 
 |                   | Gaya kolase (kertas krem + cutout diam) | Kartun panggung (`starter-explainer-panggung*`) |
-| ----------------- | ------------------------------------------ | ----------------------------------------------- |
-| Dunia             | satu kertas besar berisi cutout diam       | banyak panggung, tiap panggung satu frame       |
-| Gerak utama       | kamera menyusuri aset diam                 | isi panggung beraksi; kamera menemani           |
-| Pergantian adegan | push-through kamera                        | cut / geser 96 px                               |
-| Latar             | kertas krem + grain + noda                 | flat cerah, tanpa tekstur                       |
-| Teks              | kalimat + pill highlighter                 | nol caption; label diegetik saja                |
-| Aset              | ilustrasi generate → cutout                | vektor digambar + kepala raster bersendi        |
+| ----------------- | --------------------------------------- | ----------------------------------------------- |
+| Dunia             | satu kertas besar berisi cutout diam    | banyak panggung, tiap panggung satu frame       |
+| Gerak utama       | kamera menyusuri aset diam              | isi panggung beraksi; kamera menemani           |
+| Pergantian adegan | push-through kamera                     | cut / geser 96 px                               |
+| Latar             | kertas krem + grain + noda              | flat cerah, tanpa tekstur                       |
+| Teks              | kalimat + pill highlighter              | nol caption; label diegetik saja                |
+| Aset              | ilustrasi generate → cutout             | vektor digambar + kepala raster bersendi        |
 
 ## Hukum 1 — Satu panggung per adegan, kamera tidak pernah wide
 

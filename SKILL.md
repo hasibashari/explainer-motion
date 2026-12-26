@@ -27,9 +27,11 @@ Deliverable (`index.html`) hanya butuh browser modern + internet untuk CDN (GSAP
 - Verifikasi visual lewat `?debug=1` (panel scrub).
 - Untuk ekspor MP4 manual tanpa script tambahan: rekam layar (OBS / rekam tab browser).
 
-## Player — tidak ada, autoplay, loop
+## Player — tidak ada, autoplay, loop, aksesibilitas
 
-Default deliverable: **tanpa panel/player apa pun di layar**, langsung memutar saat dibuka, dan mengulang dari awal saat selesai (`onComplete → play(0)`; bila ada suara, audio ikut diulang). Kontrol tersembunyi: `R` ulang, `Space` jeda. Panel scrub/jam hanya muncul dengan `?debug=1` (alat review), dan `?clean=1` menahan autoplay untuk perekaman. Jika ada suara yang diblokir browser, tahan di frame 0 dan mulai pada klik pertama — tanpa teks "ketuk untuk mulai".
+Default deliverable: **tanpa panel/player apa pun di layar**, langsung memutar saat dibuka, dan mengulang dari awal saat selesai lewat **pengecekan ticker eksplisit** (`if (tl.time() >= DUR) start()`, **bukan** `onComplete` saja — karena tween `repeat:-1` membuat `onComplete` GSAP tidak pernah terpicu). Bila ada suara, audio ikut diulang dan disinkronkan halus (hard-seek hanya bila selisih `> 0,3 dtk`). Kontrol tersembunyi: `R` ulang, `Space` jeda. Panel scrub/jam hanya muncul dengan `?debug=1` (alat review, diberi `aria-label`), dan `?clean=1` menahan autoplay untuk perekaman. Jika ada suara yang diblokir browser, tahan di frame 0 dan mulai pada klik pertama — tanpa teks "ketuk untuk mulai".
+
+**Reduced motion:** wajib hormati `prefers-reduced-motion: reduce` (hentikan autoplay / kurangi gerak ambient ke frame tenang; pengguna tetap bisa memutar manual lewat `Space` atau `?debug=1`).
 
 ## Larangan struktural — uji PPT yang bisa diperiksa mekanis
 
@@ -54,6 +56,27 @@ Sebelum menyerahkan, cek kode:
 | **Kartun panggung** | flat cerah, satu panggung per adegan, tokoh beraksi, mesin/air/tanaman hidup, tanpa caption | edukasi sains/sosial berkarakter, proses & dampak, cerita | `references/kartun-panggung.md` + `references/kartun-lentur.md` | `assets/starter-explainer-panggung-lentur.html` (atau varian `-raster`, polos) |
 | **Peta satelit** | satu peta satelit yang disusuri kamera, bola dunia ↔ peta datar, wilayah menyala, jalur + muatan berjalan, pin berkartu | geografi, perdagangan/komoditas, rute, sejarah penjelajahan, perbandingan negara | `references/peta-satelit.md` | `assets/starter-explainer-peta.html` |
 
+## Pemilihan teknologi
+
+Jangan menambahkan pustaka yang tidak dibutuhkan:
+
+| Kebutuhan | Teknologi utama | Catatan |
+|---|---|---|
+| Transisi UI ringan, hover, fade/geser sederhana | **CSS Transitions / Keyframes** | Nol dependency, compositor-friendly (`transform`, `opacity`) |
+| Timeline kompleks terkoordinasi, stagger, sinkron beat/VO | **GSAP** | Pisahkan grup penempatan & grup animasi pada SVG; hindari `gsap.set()` di dalam loop `rAF` |
+| Tokoh lentur, banyak partikel/deformasi, nol CDN | **Canvas 2D + `requestAnimationFrame`** | Dipakai `starter-explainer-panggung-lentur.html` (bebas dependency, cepat offline) |
+| Grafik vektor, rute, diagram, path morph/draw | **SVG** | `stroke-dasharray`/`dashoffset` atau `getPointAtLength`; tulis `transform` langsung pada sendi |
+| Peta dunia ↔ datar, shader, 3D, lighting kamera | **WebGL2 / Three.js** | Tangani `webglcontextlost`, skala `devicePixelRatio` (maks 2), sediakan `dispose()` |
+
+## Standar kualitas animasi (ringkas)
+
+Sebelum dan sesudah membangun, pastikan:
+
+- **Prinsip gerak:** tentukan profil **timing & easing** (ancang-ancang sebelum aksi besar, burst cepat lalu pulih halus, follow-through/overlap pada bagian sekunder). Kartu data/teks memakai drift halus (`≤ 5 px`, tanpa rotasi) agar tetap terbaca — jangan disamakan dengan idle karakter.
+- **Konsistensi visual:** arah cahaya & bayangan selaras dengan sumber cahaya di panggung; skala & proporsi tokoh lolos cek angka (`cekProporsi()` / `?proporsi=1`); **minimum ukuran teks `≥ 30 px`** pada kanvas `1080` px (atau setara setelah safe-scale).
+- **Performa & lifecycle:** di dalam loop 60 fps (`render()`), pakai atribut `transform` langsung (hindari `gsap.set()`), hindari animasi `backdrop-filter`, gunakan overscan `64 px` pada lapis yang di-blur, dan sediakan `destroy()` pada `window.OPENER` untuk melepas listener/`rAF`/WebGL.
+- **Keterandalan browser:** gunakan `height: 100dvh` (fallback `100%`), uji di rasio target, dan beri peringatan konsol/UI bila aset eksternal gagal dimuat.
+
 ## Alur kerja
 
 1. **Pastikan 4 hal di awal** (lewati yang sudah disebut user):
@@ -62,9 +85,10 @@ Sebelum menyerahkan, cek kode:
    - **Durasi**: `30` / `60` (default) / `90` dtk
    - **Suara**: tanpa suara (default, naskah VO tetap ditulis) / VO dikirim user nanti / musik saja
 2. **Baca panduan gaya yang dipilih** (`references/explainer.md`, `references/kartun-panggung.md`, `references/kartun-lentur.md`, atau `references/peta-satelit.md`).
-3. **Salin dan bangun dari starter gayanya.** Ganti seluruh isi demo (tokoh, warna, benda, panggung, data peta) agar sesuai naskah user.
-4. **Cek visual** di browser dengan `?debug=1` pada detik-detik kunci (awal, tengah tiap adegan, transisi, akhir).
-5. **Serahkan `index.html` + naskah VO** langsung di dalam pesan penutup (dan simpan sebagai `vo-script.md` bila diminta). Jika user mengirim rekaman VO, sinkronkan ulang timing ke audio tersebut.
+3. **Susun Motion Spec singkat** sebelum mengedit kode: palet & arah cahaya, hierarki teks (`≥ 30 px`), kurva easing & beat timing per adegan, serta teknologi yang benar-benar diperlukan.
+4. **Salin dan bangun dari starter gayanya.** Ganti seluruh isi demo (tokoh, warna, benda, panggung, data peta) agar sesuai naskah user.
+5. **Validasi kualitas** di browser dengan `?debug=1` (dan `?proporsi=1` bila bertokoh): cek detik kunci (awal, tengah, transisi, akhir), uji wrap-around loop, cek tidak ada teks `< 30 px`, cek `prefers-reduced-motion`, dan cek konsol bebas error/simbol tak terdefinisi.
+6. **Serahkan `index.html` + naskah VO** langsung di dalam pesan penutup (dan simpan sebagai `vo-script.md` bila diminta). Jika user mengirim rekaman VO, sinkronkan ulang timing ke audio tersebut.
 
 ## Peta berkas
 

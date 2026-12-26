@@ -38,6 +38,7 @@
     body {
       margin: 0;
       height: 100%;
+      height: 100dvh;
       background: #0a0b0c;
       overflow: hidden
     }
@@ -221,9 +222,9 @@
     .pin .kartu span {
       display: block;
       font-weight: 700;
-      font-size: 26px;
+      font-size: 31px;
       line-height: 1.15;
-      letter-spacing: .06em;
+      letter-spacing: .05em;
       text-transform: uppercase;
       color: var(--utama);
       opacity: .92;
@@ -494,17 +495,23 @@ void main(){vec2 dX=dFdx(vLL),dY=dFdy(vLL);float lo=lonN(vLL.x),la=vLL.y;
     function bikinPeta(cv) {
       const gl = cv.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
       if (!gl) throw new Error('WebGL2 tidak tersedia di browser ini');
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const onContextLost = e => { e.preventDefault(); console.warn('[peta-satelit] WebGL context lost'); };
+      cv.addEventListener('webglcontextlost', onContextLost, false);
+      const TEX_LIST = [], BUF_LIST = [];
       const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      const pr = gl.createProgram(); const vsS = sh(gl.VERTEX_SHADER, VS), fsS = sh(gl.FRAGMENT_SHADER, FS);
+      gl.attachShader(pr, vsS); gl.attachShader(pr, fsS); gl.linkProgram(pr);
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
       const NX = 360, NY = 180, v = new Float32Array((NX + 1) * (NY + 1) * 2); let k = 0;
       for (let j = 0; j <= NY; j++) { const ph = -Math.PI / 2 + Math.PI * j / NY; for (let i = 0; i <= NX; i++) { v[k++] = -Math.PI + 2 * Math.PI * i / NX; v[k++] = ph; } }
       const ix = new Uint32Array(NX * NY * 6); k = 0;
       for (let j = 0; j < NY; j++)for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; ix[k++] = a; ix[k++] = c; ix[k++] = b; ix[k++] = b; ix[k++] = c; ix[k++] = d; }
       const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+      const vb = gl.createBuffer(); BUF_LIST.push(vb); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'aLL'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+      const ib = gl.createBuffer(); BUF_LIST.push(ib); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
       const U = {};['uLam0', 'uPhi0', 'uR', 'uG', 'uC', 'uView', 'uSepia', 'uDim', 'uSweep', 'uAnyHi', 'tW', 'tD1', 'tD2', 'mW', 'mD1', 'mD2', 'uHi', 'uD1', 'uD2'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
       const ani = gl.getExtension('EXT_texture_filter_anisotropic'), maxT = gl.getParameter(gl.MAX_TEXTURE_SIZE);
       const ambil = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
@@ -513,7 +520,8 @@ void main(){vec2 dX=dFdx(vLL),dY=dFdy(vLL);float lo=lonN(vLL.x),la=vLL.y;
         c.width = Math.round(im.width * q); c.height = Math.round(im.height * q); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c;
       };
       function tex(unit, im, { mask = false, ulang = false } = {}) {
-        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        const tx = gl.createTexture(); TEX_LIST.push(tx);
+        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx);
         gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, mask ? gl.NONE : gl.BROWSER_DEFAULT_WEBGL); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
         if (!im) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); return; }
         if (mask) {
@@ -536,13 +544,19 @@ void main(){vec2 dX=dFdx(vLL),dY=dFdy(vLL);float lo=lonN(vLL.x),la=vLL.y;
       }
       const hb = new Float32Array(256);
       function gambar(c, u) {
-        gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniform1f(U.uLam0, c.lon * D2R); gl.uniform1f(U.uPhi0, c.lat * D2R); gl.uniform1f(U.uR, c.R); gl.uniform1f(U.uG, c.g); gl.uniform2f(U.uC, c.cx, c.cy); gl.uniform2f(U.uView, W, H);
         gl.uniform4fv(U.uD1, kotak[0]); gl.uniform4fv(U.uD2, kotak[1]); gl.uniform1f(U.uSepia, u.sepia); gl.uniform1f(U.uDim, u.dim); gl.uniform1f(U.uSweep, u.sweep);
         let mx = 0; for (let i = 0; i < 64; i++) { const h = WARNA_WIL[i], a = u.hi[i]; hb[i * 4] = h[0]; hb[i * 4 + 1] = h[1]; hb[i * 4 + 2] = h[2]; hb[i * 4 + 3] = a; mx = Math.max(mx, a); }
         gl.uniform4fv(U.uHi, hb); gl.uniform1f(U.uAnyHi, mx); gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0);
       }
-      return { muat, gambar };
+      function dispose() {
+        cv.removeEventListener('webglcontextlost', onContextLost, false);
+        TEX_LIST.forEach(tx => gl.deleteTexture(tx));
+        BUF_LIST.forEach(bf => gl.deleteBuffer(bf));
+        gl.deleteVertexArray(vao); gl.deleteProgram(pr); gl.deleteShader(vsS); gl.deleteShader(fsS);
+      }
+      return { muat, gambar, dispose };
     }
 
     /* ================= SOROTAN WILAYAH: sorot('IDN', [[t,kuat],...], warna) =================
@@ -601,7 +615,7 @@ void main(){vec2 dX=dFdx(vLL),dY=dFdy(vLL);float lo=lonN(vLL.x),la=vLL.y;
       window.WILAYAH = { IDN: { i: 1 }, SGP: { i: 2 }, JPN: { i: 3 } };
       window.TEKSTUR = { dunia: c.toDataURL('image/png'), mDunia: m.toDataURL('image/png'), detail: [null, null] };
     }
-    if (!window.TEKSTUR) siapkanPetaFallback();
+    if (!window.TEKSTUR) { console.warn('[peta-satelit] aset/tekstur.js tidak ditemukan; memakai peta fallback prosedural.'); siapkanPetaFallback(); }
     const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const rgb = hex => { const m = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(m.substr(i, 2), 16) / 255); };
     const UTAMA = rgb(css('--utama')), KEDUA = rgb(css('--kedua'));
@@ -728,24 +742,28 @@ void main(){vec2 dX=dFdx(vLL),dY=dFdy(vLL);float lo=lonN(vLL.x),la=vLL.y;
     }
 
     /* ================= KONTROL: autoplay + loop tanpa player; suara + SFX sinkron ================= */
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const q = new URLSearchParams(location.search), AUD = [$('#vo'), $('#sfx')].filter(a => a.getAttribute('src')); let audioOn = false;
     const audPlay = () => Promise.all(AUD.map(a => { a.currentTime = tl.time(); return a.play(); })), audPause = () => AUD.forEach(a => a.pause());
     function start() { tl.play(0); audPlay().then(() => audioOn = true).catch(() => { }); }
-    gsap.ticker.add(() => {
+    const loopTick = () => {
       if (!window.OPENER.ready) return; render(tl.time()); if (tl.paused()) return; if (tl.time() >= DUR - .001) { start(); return; }
-      if (audioOn) AUD.forEach(a => { if (Math.abs(a.currentTime - tl.time()) > .12) a.currentTime = tl.time(); });
-    });
-    window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(t, false); render(t); }, play: start, seekFrame(t) { this.seek(t); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); } };
-    addEventListener('keydown', e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? (tl.play(), audPlay().catch(() => { })) : (tl.pause(), audPause()); } });
+      if (audioOn) AUD.forEach(a => { if (Math.abs(a.currentTime - tl.time()) > .3) a.currentTime = tl.time(); });
+    };
+    gsap.ticker.add(loopTick);
+    const onKey = e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? (tl.play(), audPlay().catch(() => { })) : (tl.pause(), audPause()); } };
+    window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(t, false); render(t); }, play: start, seekFrame(t) { this.seek(t); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, destroy() { gsap.ticker.remove(loopTick); removeEventListener('resize', fit); removeEventListener('keydown', onKey); peta.dispose(); tl.kill(); } };
+    addEventListener('keydown', onKey);
     if (q.has('debug')) {
       const dbg = $('#dbg'); dbg.style.display = 'flex'; const sc = $('#dScrub'), ck = $('#dClock'); let drag = false;
+      $('#dPlay').setAttribute('aria-label', 'Putar atau jeda animasi'); sc.setAttribute('aria-label', 'Posisi waktu');
       gsap.ticker.add(() => { if (!drag) sc.value = String(tl.time() / DUR * 1000); ck.textContent = tl.time().toFixed(2) + 's'; $('#dPlay').textContent = tl.paused() ? 'Play' : 'Pause'; });
       sc.addEventListener('pointerdown', () => { drag = true; tl.pause(); audPause(); }); addEventListener('pointerup', () => drag = false); sc.addEventListener('input', () => { tl.pause(); tl.time(sc.value / 1000 * DUR); });
       $('#dPlay').onclick = () => { if (tl.paused()) { tl.play(); audPlay().then(() => audioOn = true).catch(() => { }); } else { tl.pause(); audPause(); } };
     }
     const gambarSiap = () => Promise.all($$('img').map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     Promise.all([document.fonts.ready, peta.muat(), gambarSiap()]).then(() => {
-      $('#muat').remove(); tl.pause(0, false); window.OPENER.ready = true; render(0); if (q.has('clean')) return;
+      $('#muat').remove(); tl.pause(0, false); window.OPENER.ready = true; render(0); if (q.has('clean') || REDUCED_MOTION) return;
       tl.time(0); audPlay().then(() => { audioOn = true; tl.play(0); AUD.forEach(a => a.currentTime = 0); }).catch(() => {
         if (!AUD.length) { start(); return; }
         const go = () => { removeEventListener('pointerdown', go); removeEventListener('keydown', go); start(); }; addEventListener('pointerdown', go); addEventListener('keydown', go);

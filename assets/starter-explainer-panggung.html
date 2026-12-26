@@ -21,6 +21,7 @@
     body {
       margin: 0;
       height: 100%;
+      height: 100dvh;
       background: #1D303C;
       overflow: hidden
     }
@@ -37,7 +38,7 @@
 
     #world {
       position: absolute;
-      inset: 0;
+      inset: -64px;
       will-change: filter
     }
 
@@ -70,7 +71,7 @@
 
 <body>
   <div id="stage">
-    <div id="world"><svg id="scene" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0"
+    <div id="world"><svg id="scene" width="2048" height="1208" viewBox="-64 -64 2048 1208" style="position:absolute;inset:0"
         font-family="system-ui,sans-serif"></svg></div>
     <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span
         id="dClock">0.00s</span></div>
@@ -380,10 +381,16 @@
     /* swayO(): ayunan idle/overlap di channel ro/yo agar TIDAK pernah bertabrakan dengan rot()/walk() */
     const swayO = (j, at, v, dur) => tl.to(j, { ro: v, duration: dur, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: j.apply }, at);
     const spin = (j, at, period) => tl.fromTo(j, { r: 0 }, { r: 360, duration: period, ease: 'none', repeat: -1, onUpdate: j.apply, immediateRender: false }, at);
-    /* partikel: satu tween gerak + satu tween opacity berkeyframe (dua tween opacity tak-hingga saling menimpa) */
+    /* partikel: satu tween gerak + satu tween opacity berkeyframe (dua tween opacity tak-hingga saling menimpa).
+       Tanpa transformOrigin GSAP pada SVG agar tidak melanggar Hukum 5; skala ditulis dari pusat lokal elemen. */
     const drift = (el, at, { y = -200, scale = null, dur = 3, peak = .8 } = {}) => {
-      const to = { y, duration: dur, ease: 'sine.out', repeat: -1, immediateRender: false }; if (scale != null) to.scale = scale;
-      tl.fromTo(el, { y: 0, scale: scale != null ? .5 : 1, transformOrigin: '50% 50%' }, to, at); tl.to(el, { keyframes: { opacity: [0, peak, peak, 0], easeEach: 'none' }, duration: dur, repeat: -1, ease: 'none' }, at);
+      const cx0 = +(el.getAttribute('cx') || 0), cy0 = +(el.getAttribute('cy') || 0), o = { q: 0 };
+      const applyP = () => {
+        const q = o.q, e = 1 - Math.pow(1 - q, 2), dy = y * e, sc = scale != null ? .5 + (scale - .5) * e : 1;
+        el.setAttribute('transform', `translate(${cx0.toFixed(1)},${(cy0 + dy).toFixed(1)}) scale(${sc.toFixed(3)}) translate(${(-cx0).toFixed(1)},${(-cy0).toFixed(1)})`);
+      };
+      tl.fromTo(o, { q: 0 }, { q: 1, duration: dur, ease: 'none', repeat: -1, onUpdate: applyP, immediateRender: false }, at);
+      tl.to(el, { keyframes: { opacity: [0, peak, peak, 0], easeEach: 'none' }, duration: dur, repeat: -1, ease: 'none' }, at);
     };
     /* tetes mengikuti jalur pipa (parametrik) */
     function flowAlong(drops, pathD, at, period) {
@@ -701,13 +708,21 @@
       tl.play(0);
       if (hasVO) { vo.currentTime = 0; vo.play().then(() => audioOn = true).catch(() => { }); }
     }
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* loop eksplisit via ticker: wajib karena tween ambient memakai repeat:-1 sehingga onComplete GSAP tidak akan pernah terpicu */
-    gsap.ticker.add(() => {
+    const loopTick = () => {
       if (tl.paused()) return;
       if (tl.time() >= DUR) { start(); return; }
-      if (audioOn && Math.abs(vo.currentTime - tl.time()) > .12) vo.currentTime = tl.time();
-    });
-    window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(t, false); applyAll(); if (gsap.ticker.tick) gsap.ticker.tick(); }, play: start };
+      if (audioOn && hasVO && Math.abs(vo.currentTime - tl.time()) > .3) vo.currentTime = tl.time();
+    };
+    gsap.ticker.add(loopTick);
+    const onKey = e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? tl.play() : tl.pause(); } };
+    window.OPENER = {
+      W, H, DURATION: DUR, tl, ready: false,
+      seek(t) { tl.pause(t, false); applyAll(); if (gsap.ticker.tick) gsap.ticker.tick(); },
+      play: start,
+      destroy() { gsap.ticker.remove(loopTick); removeEventListener('resize', fit); removeEventListener('keydown', onKey); tl.kill(); }
+    };
     /* ================= FOOTAGE — layer video yang terikat timeline (seperti footage di After Effects) =================
        Markup : <div class="clipbox"><video class="clip" src="assets/klip.mp4" muted playsinline preload="auto"></video></div>
        Pasang : const k = clip($('#v1'), {at:4, in:1.5, out:6, rate:1, hold:false});
@@ -754,15 +769,16 @@
     gsap.ticker.add(function () { if (CLIPS.length) syncClips(window.OPENER.tl.time(), !window.OPENER.tl.paused()); });
     window.OPENER.clipsReady = function () { return CLIPS.every(function (c) { return c.el.readyState >= 2; }); };
     window.OPENER.seekFrame = function (t) { window.OPENER.seek(t); return seekClips(t); };   // ekspor/snap: tunggu frame klip
-    addEventListener('keydown', e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? tl.play() : tl.pause(); } });
+    addEventListener('keydown', onKey);
     if (q.has('debug')) {
       const dbg = $('#dbg'); dbg.style.display = 'flex'; const sc = $('#dScrub'), ck = $('#dClock'); let drag = false;
+      $('#dPlay').setAttribute('aria-label', 'Putar atau jeda animasi'); sc.setAttribute('aria-label', 'Posisi waktu');
       gsap.ticker.add(() => { if (!drag) sc.value = String(tl.time() / DUR * 1000); ck.textContent = tl.time().toFixed(2) + 's'; $('#dPlay').textContent = tl.paused() ? 'Play' : 'Pause'; });
       sc.addEventListener('pointerdown', () => { drag = true; tl.pause(); }); addEventListener('pointerup', () => drag = false);
       sc.addEventListener('input', () => { tl.pause(); tl.time(sc.value / 1000 * DUR); }); $('#dPlay').onclick = () => tl.paused() ? tl.play() : tl.pause();
     }
     document.fonts.ready.then(() => {
-      applyAll(); window.OPENER.ready = true; if (q.has('clean')) return; if (!hasVO) { start(); return; }
+      applyAll(); window.OPENER.ready = true; if (q.has('clean') || REDUCED_MOTION) return; if (!hasVO) { start(); return; }
       vo.play().then(() => { audioOn = true; vo.currentTime = 0; tl.play(0); }).catch(() => { const go = () => { removeEventListener('pointerdown', go); removeEventListener('keydown', go); start(); }; addEventListener('pointerdown', go); addEventListener('keydown', go); });
     });
   </script>

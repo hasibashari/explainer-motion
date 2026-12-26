@@ -188,7 +188,7 @@ konstanta yang sama untuk akting, kamera, dan `CUE`. Menggeser satu angka mengge
 
 Periksa visual di browser dengan `?debug=1` (panel scrub, kecepatan 0,25× bila perlu) pada detik-detik kunci:
 
-1. **Badan penuh saat berdiri diam** (`tokoh:badan:detik`): lengan + tangan lebih pendek dari kaki, tidak ada bulatan di bahu, jempol di sisi badan.
+1. **Badan penuh saat berdiri diam** (`tokoh:badan:detik` atau `?proporsi=1` / `cekProporsi()`): lengan + tangan lebih pendek dari kaki, tidak ada bulatan di bahu, jempol di sisi badan.
 2. **Tangan dari dekat di setiap pose**, termasuk 2–3 frame di tengah pergantian pose. Lembar kontak kecil menyembunyikan jari yang rusak.
 3. **Wajah** tidak tertutup tangan, benda, atau partikel pada saat ekspresinya penting.
 4. **Kaki** satu siklus jalan penuh (6 potret berjarak 0,1 dtk): ada kaki yang menapak di setiap potret.

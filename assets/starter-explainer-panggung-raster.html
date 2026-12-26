@@ -37,6 +37,7 @@
     body {
       margin: 0;
       height: 100%;
+      height: 100dvh;
       background: #0F1A24;
       overflow: hidden
     }
@@ -823,12 +824,16 @@
     const q = new URLSearchParams(location.search), vo = $('#vo'), hasVO = !!vo.getAttribute('src'); let audioOn = false;
     function start() { tl.pause(); tl.time(0, false); frame(); tl.play(); if (hasVO) { vo.currentTime = 0; vo.play().then(() => audioOn = true).catch(() => { }); } }
     tl.eventCallback('onComplete', () => setTimeout(start, 0));
-    gsap.ticker.add(() => { if (!audioOn || tl.paused()) return; if (Math.abs(vo.currentTime - tl.time()) > .12) vo.currentTime = tl.time(); });
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const syncTick = () => { if (!audioOn || tl.paused()) return; if (Math.abs(vo.currentTime - tl.time()) > .3) vo.currentTime = tl.time(); };
+    gsap.ticker.add(syncTick);
     if (new URLSearchParams(location.search).has('proporsi')) setTimeout(() => { const r = cekProporsi(), d = document.createElement('pre'); d.style.cssText = 'position:fixed;left:8px;top:8px;z-index:99;background:#111c;color:#fff;font:14px/1.4 monospace;padding:8px 10px;border-radius:6px'; const NL = String.fromCharCode(10); d.textContent = 'rig     legs  wrist   upFore shoe  hasil' + NL + r.map(x => [x.rig.padEnd(7), String(x.legs).padEnd(5), String(x.wrist).padEnd(7), String(x.upFore).padEnd(6), String(x.shoe).padEnd(5), x.ok].join(' ')).join(NL); document.body.appendChild(d); }, 400);
-    window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(); tl.time(t, false); frame(); }, play: start, minZ: () => MINZ };
-    addEventListener('keydown', e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? tl.play() : tl.pause(); } });
+    const onKey = e => { if (/^[rR]$/.test(e.key)) start(); if (e.code === 'Space') { e.preventDefault(); tl.paused() ? tl.play() : tl.pause(); } };
+    window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(); tl.time(t, false); frame(); }, play: start, minZ: () => MINZ, destroy() { gsap.ticker.remove(syncTick); removeEventListener('resize', fit); removeEventListener('keydown', onKey); tl.kill(); } };
+    addEventListener('keydown', onKey);
     if (q.has('debug')) {
       const dbg = $('#dbg'); dbg.style.display = 'flex'; const sc = $('#dScrub'), ck = $('#dClock'); let drag = false;
+      $('#dPlay').setAttribute('aria-label', 'Putar atau jeda animasi'); sc.setAttribute('aria-label', 'Posisi waktu');
       gsap.ticker.add(() => { if (!drag) sc.value = String(tl.time() / DUR * 1000); ck.textContent = tl.time().toFixed(2) + 's'; $('#dPlay').textContent = tl.paused() ? 'Play' : 'Pause'; });
       sc.addEventListener('pointerdown', () => { drag = true; tl.pause(); }); addEventListener('pointerup', () => drag = false);
       sc.addEventListener('input', () => { tl.pause(); tl.time(sc.value / 1000 * DUR, false); frame(); if (audioOn) vo.pause(); }); $('#dPlay').onclick = () => { if (tl.paused()) { tl.play(); if (hasVO) { vo.currentTime = tl.time(); vo.play().then(() => audioOn = true).catch(() => { }); } } else { tl.pause(); vo.pause(); } };
@@ -836,7 +841,7 @@
     const IMGS = USE_RASTER ? Object.values(PI_).map(v => KV + v[0] + '.png') : [];
     const imgReady = Promise.all(IMGS.map(s => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = s; })));
     Promise.all([document.fonts.load('800 80px "Baloo 2"').catch(() => { }), document.fonts.ready, imgReady]).then(() => {
-      tl.time(0, false); frame(); window.OPENER.ready = true; if (q.has('clean')) return; if (!hasVO) { start(); return; }
+      tl.time(0, false); frame(); window.OPENER.ready = true; if (q.has('clean') || REDUCED_MOTION) return; if (!hasVO) { start(); return; }
       vo.play().then(() => { audioOn = true; vo.currentTime = 0; tl.play(0); }).catch(() => { const go = () => { removeEventListener('pointerdown', go); removeEventListener('keydown', go); start(); }; addEventListener('pointerdown', go); addEventListener('keydown', go); });
     });
   </script>

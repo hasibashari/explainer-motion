@@ -9,7 +9,7 @@ Cocok untuk: geografi, rute dan perjalanan, perdagangan/komoditas (ekspor-impor,
 penjelajahan, perbandingan antarnegara, isu wilayah. Kurang cocok untuk detail tingkat kota (citra tidak
 cukup tajam — pakai gaya jurnalisme foto) dan untuk topik yang tidak punya "tempat".
 
-Starter: `assets/starter-explainer-peta.html`. _(Skrip helper pengunduh data tidak disertakan di repo ini; siapkan citra NASA + batas wilayah Natural Earth sesuai kebutuhan atau pakai data yang sudah tersedia.)_
+Starter: `assets/starter-explainer-peta.html` (default starter = `9:16` / `1080×1920`; untuk `16:9` default skill, ubah `W/H`, ukuran `#stage`/`#peta`, dan `cx` di `camAt()`). WebGL2 mendukung `devicePixelRatio` hingga 2×, event `webglcontextlost`, dan `window.OPENER.dispose()`. _(Skrip helper pengunduh data tidak disertakan di repo ini; siapkan citra NASA + batas wilayah Natural Earth sesuai kebutuhan atau pakai data yang sudah tersedia.)_
 
 ## Yang membuatnya terbaca sebagai video peta
 

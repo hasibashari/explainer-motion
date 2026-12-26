@@ -295,12 +295,7 @@ Dua kebiasaan yang membuat video terasa "itu-itu saja":
 
 ## Aset harus terasa hidup
 
-Ayunan cutout ±10 px selama 2 dtk terlihat statis. Minimum:
-ayunan ±22–28 px dengan durasi 1,3–1,8 dtk (`sine.inOut`, yoyo), ditambah
-putaran kecil ±1,5° dan pertumbuhan skala 1→1,06 pelan sepanjang adegan,
-serta geser x beberapa belas px. Beri fase/durasi berbeda per objek supaya
-tidak serempak. Untuk objek besar (kapal, kota) tambahkan gerak arah
-(berlayar, dorong kamera) dengan `ease:'none'`.
+Ayunan cutout ±10 px selama 2 dtk terlihat statis **untuk ilustrasi/karakter dekoratif**. Untuk ilustrasi atau cutout non-teks: ayunan ±18–26 px dengan durasi 1,4–1,9 dtk (`sine.inOut`, yoyo), ditambah putaran kecil ±1,5° dan pertumbuhan skala 1→1,05 pelan sepanjang adegan. Beri fase/durasi berbeda per objek supaya tidak serempak. Untuk **kartu data, grafik, atau blok teks**, gunakan micro-drift tenang (`±2–5 px`, durasi `2,5–3,2 dtk`, tanpa rotasi) agar keterbacaan tidak terganggu. Untuk objek besar (kapal, kota) tambahkan gerak arah (berlayar, dorong kamera) dengan `ease:'none'`. Hormati `prefers-reduced-motion: reduce` dengan mematikan ayunan ambient.
 
 ## Resep kamera kolase: close-up → meluncur → zoom out
 
@@ -351,10 +346,7 @@ transform-origin:50% 45%}` → margin atas ±190 px, bawah ±230 px pada
   gestur (juga di `file://`), dan user menganggap "suara tidak muncul"
   sebagai bug. Dua lapis:
   1. Di halaman: coba `vo.play()`; bila berhasil → play dari 0 bersuara.
-  2. Bila ditolak: **JANGAN mulai tanpa suara** — tahan di frame awal dengan
-     petunjuk kecil "ketuk / tekan tombol apa pun", lalu gestur pertama
-     memulai video + suara bersamaan dari 0. (Memutar visual dulu lalu
-     restart saat diketuk terasa seperti suara hilang.)
+  2. Bila ditolak: **JANGAN mulai tanpa suara** — tahan di frame awal **tanpa teks "ketuk untuk mulai"** (selaras dengan `SKILL.md`), lalu gestur pertama (klik/tombol) memulai video + suara bersamaan dari 0. (Memutar visual dulu lalu restart saat diketuk terasa seperti suara hilang.)
      Jangan membuat file peluncur (`.cmd`, `.bat`, skrip shell) untuk memaksa
      autoplay — deliverable cukup `index.html` (+ `assets/`). Trik
      play-muted-lalu-unmute juga tidak bekerja: unmute tanpa gestur tetap
