@@ -1,6 +1,7 @@
 # Explainer — cerita bergambar, bukan promo
 
 Panduan ini mencakup **tiga gaya explainer** di repo ini:
+
 1. **Aksi kontinu** (`assets/starter-explainer.html`) — dibahas langsung di dokumen ini (lihat bagian **Aksi kontinu** di bawah).
 2. **Kartun panggung** (`assets/starter-explainer-panggung*.html`) — lihat [kartun-panggung.md](kartun-panggung.md) dan [kartun-lentur.md](kartun-lentur.md).
 3. **Peta satelit** (`assets/starter-explainer-peta.html`) — lihat [peta-satelit.md](peta-satelit.md).
@@ -8,14 +9,14 @@ Panduan ini mencakup **tiga gaya explainer** di repo ini:
 Jumlah kalimat tidak menentukan jumlah shot; lebih banyak gerak kamera juga
 bukan otomatis lebih menarik.
 
-|             | Aksi kontinu (vektor)                                               | Kartun panggung                                              | Peta satelit                                                     |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Cocok untuk | kecepatan, rute, transportasi, olahraga, proses, ±60–75 dtk         | sains/sosial berkarakter, proses & dampak, cerita            | geografi, perdagangan, rute, sejarah penjelajahan                |
-| Latar       | dunia mengalir (strip parallax dari profil kecepatan)               | panggung flat cerah, tanpa tekstur                           | citra satelit NASA + batas wilayah Natural Earth (WebGL)         |
-| Gambar      | 100 % SVG digambar, satu subjek yang tidak pernah berhenti          | tubuh & dunia vektor (atau tokoh raster dari generator)      | wilayah menyala, jalur + muatan berjalan, pin berkartu           |
-| Teks        | angka & label di dalam dunia, sudut pandang berganti                | nol caption; label diegetik saja                             | label tempat & kartu ringkas di dalam peta                       |
-| Aksen       | speedometer, simulasi peta rute, profil ketinggian, whip ganti view | animasi benda hidup, pegas, kamera mengikuti subjek          | transisi bola dunia ↔ peta datar, glow wilayah                   |
-| Suara       | VO diikat ke timeline (atau tanpa suara + naskah VO)                | VO narator atau dialog tokoh                                 | VO mengikuti urutan lokasi                                       |
+|             | Aksi kontinu (vektor)                                               | Kartun panggung                                         | Peta satelit                                             |
+| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------- |
+| Cocok untuk | kecepatan, rute, transportasi, olahraga, proses, ±60–75 dtk         | sains/sosial berkarakter, proses & dampak, cerita       | geografi, perdagangan, rute, sejarah penjelajahan        |
+| Latar       | dunia mengalir (strip parallax dari profil kecepatan)               | panggung flat cerah, tanpa tekstur                      | citra satelit NASA + batas wilayah Natural Earth (WebGL) |
+| Gambar      | 100 % SVG digambar, satu subjek yang tidak pernah berhenti          | tubuh & dunia vektor (atau tokoh raster dari generator) | wilayah menyala, jalur + muatan berjalan, pin berkartu   |
+| Teks        | angka & label di dalam dunia, sudut pandang berganti                | nol caption; label diegetik saja                        | label tempat & kartu ringkas di dalam peta               |
+| Aksen       | speedometer, simulasi peta rute, profil ketinggian, whip ganti view | animasi benda hidup, pegas, kamera mengikuti subjek     | transisi bola dunia ↔ peta datar, glow wilayah           |
+| Suara       | VO diikat ke timeline (atau tanpa suara + naskah VO)                | VO narator atau dialog tokoh                            | VO mengikuti urutan lokasi                               |
 
 Explainer **mengantar satu argumen**. Hukum anti-PPT tetap berlaku, tapi dengan
 dua kelonggaran: satu adegan boleh punya kalimat + satu angka/anotasi, dan
@@ -31,11 +32,11 @@ Lewati bagian yang sudah disebut user.
 
 **Gaya** (sertakan satu baris rekomendasi: kecepatan/rute/proses → 1; sains/edukasi berkarakter/cerita → 2; geografi, perdagangan, rute antarnegara → 3):
 
-| # | Gaya | Rasanya | Cocok untuk | Aset |
-| --- | --- | --- | --- | --- |
-| 1 | Aksi kontinu (vektor) | dunia mengalir, satu subjek yang tidak pernah berhenti, angka di dalam dunia, sudut pandang berganti | kecepatan, rute, transportasi, olahraga, proses | 100 % SVG digambar, tanpa generate |
-| 2 | Kartun panggung | flat cerah, satu panggung per adegan, tokoh beraksi, mesin/air/tanaman hidup, tanpa caption | edukasi sains/sosial berkarakter, proses & dampak, cerita | tubuh & dunia vektor (atau tokoh raster dari generator) |
-| 3 | Peta satelit | satu peta satelit yang disusuri kamera, bola dunia ↔ peta datar, wilayah menyala bercahaya, jalur + muatan berjalan, pin berkartu | geografi, perdagangan/komoditas, rute, sejarah penjelajahan, perbandingan negara | citra NASA + batas Natural Earth; benda digenerate → latar dihapus |
+| #   | Gaya                  | Rasanya                                                                                                                           | Cocok untuk                                                                      | Aset                                                               |
+| --- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 1   | Aksi kontinu (vektor) | dunia mengalir, satu subjek yang tidak pernah berhenti, angka di dalam dunia, sudut pandang berganti                              | kecepatan, rute, transportasi, olahraga, proses                                  | 100 % SVG digambar, tanpa generate                                 |
+| 2   | Kartun panggung       | flat cerah, satu panggung per adegan, tokoh beraksi, mesin/air/tanaman hidup, tanpa caption                                       | edukasi sains/sosial berkarakter, proses & dampak, cerita                        | tubuh & dunia vektor (atau tokoh raster dari generator)            |
+| 3   | Peta satelit          | satu peta satelit yang disusuri kamera, bola dunia ↔ peta datar, wilayah menyala bercahaya, jalur + muatan berjalan, pin berkartu | geografi, perdagangan/komoditas, rute, sejarah penjelajahan, perbandingan negara | citra NASA + batas Natural Earth; benda digenerate → latar dihapus |
 
 **Tiga hal lain dalam pertanyaan yang sama:**
 
@@ -76,6 +77,7 @@ Naskah yang sama disimpan sebagai `vo-script.md`. Jangan hanya menulis
 ## Mulai dari starter yang benar
 
 Explainer SELALU dimulai dari starter gayanya (folder `assets/`):
+
 - **Aksi kontinu** → `assets/starter-explainer.html` (strip parallax mengalir dari profil kecepatan, subjek diam di frame, sudut pandang berganti via whip).
 - **Kartun panggung** → `assets/starter-explainer-panggung-lentur.html` (Canvas 2D dengan mesin tokohnya sendiri; bawaan bila ada tokoh), `-raster.html` (tokoh bersendi + daftar shot, default vektor inline), atau `starter-explainer-panggung.html` (SVG/GSAP). Lihat [kartun-panggung.md](kartun-panggung.md) & [kartun-lentur.md](kartun-lentur.md).
 - **Peta satelit** → `assets/starter-explainer-peta.html` (kamera = keyframe lintang-bujur di atas peta WebGL; lihat [peta-satelit.md](peta-satelit.md)).
@@ -445,15 +447,15 @@ bergerak. Aturan: tidak ada tiga adegan berturut-turut dengan
 sudut yang sama, dan tiap fakta baru idealnya dapat "instrumen" sendiri.
 Katalog sudut yang sudah terbukti (semua vektor, semua dari rig yang sama):
 
-| Fakta | Sudut / instrumen |
-|---|---|
-| pembuka & penutup | samping (jangkar visual — hanya di sini subjek boleh "hanya lewat") |
-| kecepatan | kabin pengemudi: jarum speedometer menyapu + angka digital ikut, rel mengalir di kaca depan |
-| rute / jarak / titik henti | simulasi peta: rute tergambar, penanda berjalan, titik pop, kamera zoom awal → seluruh rute |
-| medan / terowongan / tanjakan | profil ketinggian (grafik kontur), rute memotong bukit, terowongan sebagai segmen berongga, yang terpanjang disorot lalu di-zoom |
-| perbandingan waktu | balapan di peta: tiga penanda berangkat bersamaan di jalurnya masing-masing, satu jam tempuh berjalan, pemenang tiba saat yang lain baru ¼ jalan — bukan panel |
-| jumlah / kapasitas | interior: lorong kabin perspektif, deretan kursi menyala berurutan, jendela dengan pemandangan mengalir |
-| kedekatan / skala | tampak depan: subjek mendekat dari titik hilang sampai memenuhi frame |
+| Fakta                         | Sudut / instrumen                                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pembuka & penutup             | samping (jangkar visual — hanya di sini subjek boleh "hanya lewat")                                                                                            |
+| kecepatan                     | kabin pengemudi: jarum speedometer menyapu + angka digital ikut, rel mengalir di kaca depan                                                                    |
+| rute / jarak / titik henti    | simulasi peta: rute tergambar, penanda berjalan, titik pop, kamera zoom awal → seluruh rute                                                                    |
+| medan / terowongan / tanjakan | profil ketinggian (grafik kontur), rute memotong bukit, terowongan sebagai segmen berongga, yang terpanjang disorot lalu di-zoom                               |
+| perbandingan waktu            | balapan di peta: tiga penanda berangkat bersamaan di jalurnya masing-masing, satu jam tempuh berjalan, pemenang tiba saat yang lain baru ¼ jalan — bukan panel |
+| jumlah / kapasitas            | interior: lorong kabin perspektif, deretan kursi menyala berurutan, jendela dengan pemandangan mengalir                                                        |
+| kedekatan / skala             | tampak depan: subjek mendekat dari titik hilang sampai memenuhi frame                                                                                          |
 
 Urutan yang enak: samping → kabin → peta → profil → balapan peta → depan →
 interior → samping. Tiap view = satu `<div class="view">` berisi SVG

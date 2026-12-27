@@ -4,11 +4,11 @@ Panduan `assets/starter-explainer-panggung-lentur.html`: **bawaan untuk semua ka
 tokoh**. Aturan umum gaya panggung (satu panggung per adegan, nol caption, palet cerah) tetap di
 `kartun-panggung.md`; berkas ini mengatur apa yang membuatnya bergerak seperti animasi 2D buatan tangan.
 
-| Kebutuhan                                               | Starter                                                                        |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Kartun bertokoh, makhluk kecil, akting, lelucon         | **`starter-explainer-panggung-lentur.html`**                                   |
-| Tokoh generator gambar + daftar shot dan depth of field | `starter-explainer-panggung-raster.html` + aturan gerak di bawah               |
-| Harus jadi After Effects lewat ekspor JSX               | `starter-explainer-panggung.html` (SVG/GSAP; canvas tidak ikut terekspor)      |
+| Kebutuhan                                               | Starter                                                                   |
+| ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Kartun bertokoh, makhluk kecil, akting, lelucon         | **`starter-explainer-panggung-lentur.html`**                              |
+| Tokoh generator gambar + daftar shot dan depth of field | `starter-explainer-panggung-raster.html` + aturan gerak di bawah          |
+| Harus jadi After Effects lewat ekspor JSX               | `starter-explainer-panggung.html` (SVG/GSAP; canvas tidak ikut terekspor) |
 
 Isi starter: satu berkas Canvas 2D, tanpa pustaka, tanpa aset, ±60 fps. Bagian 1–6 dan 8 adalah mesin yang
 dipakai ulang; **bagian 7 (cerita) diganti seluruhnya**. Jangan menyisakan taman, balon, atau dua tokoh demo
@@ -210,7 +210,7 @@ Periksa visual di browser dengan `?debug=1` (panel scrub, kecepatan 0,25× bila 
 ## Tokoh gambar: bagian tubuh dari generator gambar
 
 Pilihan di samping tokoh vektor, **bukan bawaan**. Mesin, aksi, kamera, dan cara menulis ceritanya sama persis; yang berganti
-hanya gambarnya. *(Catatan: starter `-lentur-gambar.html` telah dihapus karena tidak menyertakan `tokoh-gambar.js`; gunakan `starter-explainer-panggung-lentur.html` untuk tokoh vektor bawaan, atau ikuti spesifikasi di bawah bila ingin membuat varian tokoh gambar sendiri.)*
+hanya gambarnya. _(Catatan: starter `-lentur-gambar.html` telah dihapus karena tidak menyertakan `tokoh-gambar.js`; gunakan `starter-explainer-panggung-lentur.html` untuk tokoh vektor bawaan, atau ikuti spesifikasi di bawah bila ingin membuat varian tokoh gambar sendiri.)_
 
 |                  | Tokoh vektor (bawaan)                       | Tokoh gambar                                                 |
 | ---------------- | ------------------------------------------- | ------------------------------------------------------------ |
@@ -278,10 +278,10 @@ Potong tiap lembar menjadi potongan transparan terpisah, lalu siapkan metadata u
 Gaya lukis **bertekstur lembut seperti boneka clay/kain 2.5D tanpa garis tepi (no outline)**, pencahayaan halus dari atas-kiri, latar belakang transparan polos, semua wajah **polos tanpa mata/alis/mulut** (ekspresi digambar oleh kode):
 
 - **Contoh 1 — `anak` (anak laki-laki):**
-  - *Lembar badan (grid 2 baris, terpisah rapi tanpa bersentuhan):*
+  - _Lembar badan (grid 2 baris, terpisah rapi tanpa bersentuhan):_
     - Baris atas: (1) kepala bulat oval kulit sawo matang hangat dengan dua telinga, **wajah polos total**; (2) rambut jabrik ungu-gelap/cokelat tua bertekstur helai kuas sebagai potongan depan terpisah; (3) kaus kuning mustard berkerah rib krem dengan dua garis putih mendatar di dada, leher kulit menonjol di atas, tanpa lengan.
     - Baris bawah: (1) celana pendek denim biru tua dengan jahitan kuning & kancing logam; (2) satu tungkai lurus berdiri (potongan paha celana denim → betis kulit → kaus kaki rib krem di bawah); (3) sepatu kets kanvas merah bertali putih tampak samping; (4) sepatu kets merah tampak depan.
-  - *Lembar lengan (7 lengan lurus sejajar mendatar, pangkal membulat di atas dengan lengan kaus kuning bermanset krem, menghadap ke bawah, semua lima jari, jempol di sisi kiri):*
+  - _Lembar lengan (7 lengan lurus sejajar mendatar, pangkal membulat di atas dengan lengan kaus kuning bermanset krem, menghadap ke bawah, semua lima jari, jempol di sisi kiri):_
     1. Tangan menggantung rileks (jari agak rapat).
     2. Mengepal (fist).
     3. Terbuka lebar / melambai (lima jari merentang).
@@ -290,10 +290,10 @@ Gaya lukis **bertekstur lembut seperti boneka clay/kain 2.5D tanpa garis tepi (n
     6. Pose mencubit / OK (ujung jempol & telunjuk bertemu).
     7. Tangan rileks sedikit miring (variasi santai).
 - **Contoh 2 — `kakak` (perempuan dewasa berkerudung):**
-  - *Lembar badan (grid 2 baris):*
+  - _Lembar badan (grid 2 baris):_
     - Baris atas: (1) kepala berkerudung hijau teal berlipit lembut dengan oval wajah kulit **polos total**; (2) lipatan kain/syal kerudung bagian dada berwarna teal senada sebagai potongan terpisah (untuk menutupi bahu di atas lengan); (3) sweater rajut krem bertekstur garis vertikal dengan kerah & keliman rib.
     - Baris bawah: (1) rok lipit panjang berwarna terakota/merah bata; (2) sepatu kets kanvas biru dongker bertali putih dengan kaus kaki rib biru tampak samping; (3) sepatu kets yang sama tampak depan.
-  - *Lembar lengan & telapak:* mengikuti susunan 7 pose lengan + 3 pose telapak menghadap depan (`grip`, `point`, `pinch`) dengan lengan sweater panjang bermanset rajut krem.
+  - _Lembar lengan & telapak:_ mengikuti susunan 7 pose lengan + 3 pose telapak menghadap depan (`grip`, `point`, `pinch`) dengan lengan sweater panjang bermanset rajut krem.
 
 Susunan berkas referensi tokoh gambar (format `.webp` transparan):
 
